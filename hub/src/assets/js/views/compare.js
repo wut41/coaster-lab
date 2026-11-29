@@ -15,7 +15,7 @@ export async function mount(el, ctx, arg) {
     <header class="page-head">
       <p class="eyebrow">Compare lab</p>
       <h1>Two versions, side by side</h1>
-      <p class="lede">Pick any two stops in Coaster Lab's history. Slide between their first screens, see how the file grew, and what each one added.</p>
+      <p class="lede">Pick any two stops in Coaster Sandbox's history. Slide between their first screens, see how the file grew, and what each one added.</p>
     </header>
     <div class="glass panel cmp-pick">
       <label class="field">Version A<select id="cmp-a">${all.map(v => html`<option value="${v.id}">${v.version} · ${v.title}</option>`)}</select></label>

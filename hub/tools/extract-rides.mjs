@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Coaster Lab Hub — ride data extractor.
+// Coaster Sandbox Hub — ride data extractor.
 //
-// Opens a real Coaster Lab build in headless Chromium and asks the game itself for every ride's numbers, using the
+// Opens a real Coaster Sandbox build in headless Chromium and asks the game itself for every ride's numbers, using the
 // game's own physics trace (the same code that fills the in-game Lab). It also samples the 3D track centre line from
 // the scene so the Hub can draw a rotatable preview, and captures one preview picture per ride.
 //

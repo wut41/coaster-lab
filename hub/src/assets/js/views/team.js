@@ -1,4 +1,4 @@
-// AI team: who works on Coaster Lab. Specific work is credited only where a commit, changelog or file says so.
+// AI team: who works on Coaster Sandbox. Specific work is credited only where a commit, changelog or file says so.
 import { html, render, icon } from '../lib/dom.js';
 
 export async function mount(el, ctx) {
@@ -7,7 +7,7 @@ export async function mount(el, ctx) {
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">The team</p>
-      <h1>Who builds Coaster Lab</h1>
+      <h1>Who builds Coaster Sandbox</h1>
       <p class="lede">${T.intro}</p>
     </header>
     <div class="grid g2">

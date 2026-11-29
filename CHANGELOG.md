@@ -14,6 +14,9 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Repository
+- **Hub renamed to Coaster Sandbox** (2026-11-29, branch `feature/hub-coaster-playground-brand`, awaiting owner
+  review): every Coaster Lab mention in the Hub's pages, titles, meta tags, content and labels now says Coaster
+  Sandbox, and the wordmark stacks on phones so the longer name fits. Archived builds are unchanged. Not deployed.
 - **Coaster Lab Hub** (2026-11-29, branch `feature/coaster-lab-hub`, awaiting owner review): a companion website in
   `hub/` with a Time Machine of 42 archived build files (sanitized, sandboxed, isolation-tested), ride encyclopedia,
   guide, academy, changelog, roadmap, status and a disabled community page; an owner dashboard shell with server-side

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coaster Lab Hub: import the original development screenshots into the Time Machine.
+"""Coaster Sandbox Hub: import the original development screenshots into the Time Machine.
 
     python3 hub/tools/import_shots.py [--project-files /mnt/project-files]
 

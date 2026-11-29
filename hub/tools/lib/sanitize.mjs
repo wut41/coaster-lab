@@ -1,4 +1,4 @@
-// Coaster Lab Hub: turn an archived build into its sandboxed archive copy.
+// Coaster Sandbox Hub: turn an archived build into its sandboxed archive copy.
 //
 // The original file is never changed. The archive copy differs from it in exactly three ways:
 //   1. the build's own Content-Security-Policy meta tag (10.x builds carry one that allows Supabase) is replaced by the

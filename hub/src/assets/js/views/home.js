@@ -19,14 +19,14 @@ export async function mount(el, ctx) {
   const tip = site.tips[Math.floor(Date.now() / 86400000) % site.tips.length];
 
   render(el, html`
-  <section class="hero" aria-label="Coaster Lab">
+  <section class="hero" aria-label="Coaster Sandbox">
     <canvas class="track" aria-hidden="true"></canvas>
     <p class="ride-label">${hero ? html`Track: ${hero.name}, traced from ${R.source.version}` : ''}</p>
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">The official companion</p>
         <h1><span class="grad">Every coaster.</span><br>Every version.</h1>
-        <p class="lede">Ride Coaster Lab as it was on any day of its history, explore all 30 coasters with numbers straight from the game, and learn the physics that makes them fly.</p>
+        <p class="lede">Ride Coaster Sandbox as it was on any day of its history, explore all 30 coasters with numbers straight from the game, and learn the physics that makes them fly.</p>
         <div class="hero-cta">
           ${play0 ? html`<button class="btn primary lg" data-act="launch">${icon('play')}Launch ${latest.version}</button>` : html`<a class="btn primary lg" href="#tm-${latest.id}">${icon('clock')}See ${latest.version}</a>`}
           <a class="btn lg" href="#time-machine">${icon('clock')}Open the Time Machine</a>
@@ -77,7 +77,7 @@ export async function mount(el, ctx) {
       <div class="section-head"><h2 id="h-feat">Featured coasters</h2><p>Numbers come from the game's own physics on ${R.source.version}.</p><span class="spacer"></span><a class="btn sm" href="#rides">All 30 ${icon('arrow')}</a></div>
       <div class="grid g3">${featured.map(r => html`
         <a class="glass tile ride-card" href="#ride-${r.key}">
-          <div class="media"><img src="${r.image}" alt="${r.name} in Coaster Lab ${R.source.version}" loading="lazy" width="768" height="432"></div>
+          <div class="media"><img src="${r.image}" alt="${r.name} in Coaster Sandbox ${R.source.version}" loading="lazy" width="768" height="432"></div>
           <div class="body"><h3>${r.name}</h3><p class="small muted">${r.tagline || r.type || ''}</p>
             <div class="stats"><span><b>${Math.round(r.stats.heightM)}</b> m high</span><span><b>${Math.round(r.stats.topSpeedMs * 3.6)}</b> km/h</span><span><b>${r.stats.inversions}</b> inversions</span></div></div>
         </a>`)}</div>
@@ -138,7 +138,7 @@ export async function mount(el, ctx) {
   el.querySelector('#tz').addEventListener('change', e => { zone = e.target.value; store.set('tz', zone); tick(); });
 
   const launch = el.querySelector('[data-act="launch"]');
-  if (launch) launch.addEventListener('click', () => play({ src: play0.src, title: 'Coaster Lab', version: latest.version, offlineNote: play0.validation && play0.validation.offlineNote }));
+  if (launch) launch.addEventListener('click', () => play({ src: play0.src, title: 'Coaster Sandbox', version: latest.version, offlineNote: play0.validation && play0.validation.offlineNote }));
 
   return { destroy() { clearInterval(timer); if (view) view.destroy(); } };
 }

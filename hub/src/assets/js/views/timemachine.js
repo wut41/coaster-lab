@@ -1,4 +1,4 @@
-// The Time Machine: every version of Coaster Lab on one draggable track. Pick a stop to see what it was, look at
+// The Time Machine: every version of Coaster Sandbox on one draggable track. Pick a stop to see what it was, look at
 // pictures from that day, compare it with the one before, and play it in the sandboxed archive player.
 import { html, render, icon, fmtDate, fmtBytes, fmtInt, signed, $, $$, on, store, reduced, toast } from '../lib/dom.js';
 import { play } from '../lib/player.js';
@@ -25,7 +25,7 @@ export async function mount(el, ctx, arg) {
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Time Machine</p>
-      <h1>Ride any day of Coaster Lab's history</h1>
+      <h1>Ride any day of Coaster Sandbox's history</h1>
       <p class="lede">${counts.total} versions and ${counts.files} build files, from the first prototype to ${ctx.latest.version}. ${counts.playable} can be played right here, offline and sealed off from the live game. Drag the track, or use the arrow keys.</p>
     </header>
     <div class="tm-filters" role="group" aria-label="Filter versions">
@@ -241,7 +241,7 @@ export async function mount(el, ctx, arg) {
   function launch(id) {
     const x = ctx.variants[id];
     if (!x || x.status !== 'playable') { toast('That build is not playable yet.', 'error'); return; }
-    play({ src: x.src, title: `Coaster Lab ${x.ver.version}`, version: x.label, offlineNote: x.validation && x.validation.offlineNote });
+    play({ src: x.src, title: `Coaster Sandbox ${x.ver.version}`, version: x.label, offlineNote: x.validation && x.validation.offlineNote });
   }
 
   const ro = new ResizeObserver(() => layout()); ro.observe(track);

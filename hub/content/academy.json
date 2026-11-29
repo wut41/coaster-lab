@@ -1,5 +1,5 @@
 {
-  "$comment": "Coaster Lab Academy. Lessons explain real physics in plain words; numbers in examples use Earth gravity 9.81 m/s². Progress is kept in this browser only.",
+  "$comment": "Coaster Sandbox Academy. Lessons explain real physics in plain words; numbers in examples use Earth gravity 9.81 m/s². Progress is kept in this browser only.",
   "lessons": [
     { "id": "gravity", "title": "Gravity: the only engine you need", "level": "Beginner", "demo": "energy",
       "body": ["Most coasters have no engine on the track. A lift hill pulls the train up once, and from then on gravity does the work.", "At the top the train has potential energy: mass × gravity × height. As it falls, that energy turns into speed. Without friction, a train dropped from 40 m would reach about 28 m/s at the bottom, whatever its mass.", "That is why every hill after the first has to be lower: the train can never climb higher than the energy it has left."],
@@ -8,12 +8,12 @@
       "body": ["A G-force is how hard the seat pushes on you, compared with sitting still. 1 G is normal; 3 G means you feel three times heavier.", "In the dip at the bottom of a valley the track has to curve the train upwards, so the seat pushes harder: positive G. Over the crest of a fast hill the track drops away and you lift out of your seat: that is airtime, below 0 G.", "Loops are not circles for this reason. A clothoid loop is tighter at the top than at the bottom, so riders are not crushed on the way in."],
       "formula": "G = 1 + v² / (g · r)" },
     { "id": "friction", "title": "Friction: where the energy goes", "level": "Intermediate", "demo": "energy",
-      "body": ["Real wheels, bearings and air steal a little energy every metre. That is why the train slows down over a long ride and needs brakes and a lift to start again.", "Coaster Lab's Track Builder tells you when a design will not make it round: it runs the train through your track with these losses and warns you where it would stall."] },
+      "body": ["Real wheels, bearings and air steal a little energy every metre. That is why the train slows down over a long ride and needs brakes and a lift to start again.", "Coaster Sandbox's Track Builder tells you when a design will not make it round: it runs the train through your track with these losses and warns you where it would stall."] },
     { "id": "momentum", "title": "Momentum and launches", "level": "Intermediate", "demo": "loop",
       "body": ["Momentum is mass × velocity. A heavy, fast train is hard to stop, so brake runs are long.", "Launched coasters skip the lift hill and give the train its speed with motors in seconds. Height then comes from that speed: a 25 m/s launch can climb a hill about 32 m high."],
       "formula": "h = v² / (2 · g)" },
     { "id": "design", "title": "Designing a great ride", "level": "Advanced", "demo": null,
-      "body": ["Good rides change pace: a big drop, then a fast turn, then a moment of airtime, then something slower before the next surprise.", "Banking turns keeps sideways (lateral) G low, which is what makes a ride feel smooth. Coaster Lab rates every ride for thrill, comfort and smoothness; the best rides score well on more than one."] }
+      "body": ["Good rides change pace: a big drop, then a fast turn, then a moment of airtime, then something slower before the next surprise.", "Banking turns keeps sideways (lateral) G low, which is what makes a ride feel smooth. Coaster Sandbox rates every ride for thrill, comfort and smoothness; the best rides score well on more than one."] }
   ],
   "quizzes": [
     { "id": "q1", "lesson": "gravity", "q": "Two identical trains, one empty and one full, roll down the same 40 m drop with no friction. Which is faster at the bottom?", "options": ["The full one", "The empty one", "Both are the same"], "answer": 2, "why": "Mass cancels out: speed depends only on height (v = √(2gh)), about 28 m/s here." },
@@ -21,7 +21,7 @@
     { "id": "q3", "lesson": "acceleration", "q": "Why are coaster loops shaped like a teardrop rather than a circle?", "options": ["It looks better", "To keep the G-force at the bottom bearable", "It uses less steel"], "answer": 1, "why": "A circle tight enough for the top would be far too tight at the bottom, where the train is fastest. The teardrop (clothoid) spreads the force." },
     { "id": "q4", "lesson": "friction", "q": "Why does every hill after the first need to be lower?", "options": ["Friction and air take energy away", "The train gets heavier", "Gravity gets stronger"], "answer": 0, "why": "Energy is lost to friction and air on the way, so the train cannot climb back to its starting height." },
     { "id": "q5", "lesson": "momentum", "q": "A launch gives a train 25 m/s. Roughly how high can it climb with no friction?", "options": ["About 12 m", "About 32 m", "About 62 m"], "answer": 1, "why": "h = v² / 2g = 625 / 19.6 ≈ 32 m." },
-    { "id": "q6", "lesson": "gravity", "q": "In Coaster Lab's Gravity Lab, where would the same track feel slowest?", "options": ["Jupiter", "Earth", "The Moon"], "answer": 2, "why": "The Moon's gravity is about a sixth of Earth's, so the train gathers speed far more slowly." }
+    { "id": "q6", "lesson": "gravity", "q": "In Coaster Sandbox's Gravity Lab, where would the same track feel slowest?", "options": ["Jupiter", "Earth", "The Moon"], "answer": 2, "why": "The Moon's gravity is about a sixth of Earth's, so the train gathers speed far more slowly." }
   ],
   "challenges": [
     { "id": "c-ride", "title": "Ride the classics", "text": "Play any version from before 8.5 in the Time Machine." },
