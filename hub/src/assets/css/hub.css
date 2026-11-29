@@ -1,5 +1,5 @@
-/* Coaster Lab Hub — design system and layout.
- * Tokens first, then base, components, views. No framework. Colours come from the game's own brand (orange LAB,
+/* Coaster Playground Hub — design system and layout.
+ * Tokens first, then base, components, views. No framework. Colours come from the game's own brand (orange PLAYGROUND,
  * cyan COASTER, the magenta track) toned down for long reading. Every animation respects prefers-reduced-motion and
  * the in-page "Reduce motion" switch (html[data-motion="reduce"]). */
 
@@ -121,6 +121,21 @@ kbd { padding: 1px 6px; border: 1px solid var(--line-2); border-bottom-width: 2p
 .brand b { font-weight: 750; }
 .brand .c { color: var(--support); } .brand .l { color: var(--accent); }
 .brand span.hub { color: var(--ink-3); font-weight: 550; }
+.brand { flex: none; }
+.brand .mark { display: inline-flex; align-items: center; gap: .3em; }
+/* The longer Coaster Playground name: between the full nav and the menu layout, drop the extras so the nav still fits. */
+@media (max-width: 1240px) and (min-width: 1061px) {
+  .brand span.hub { display: none; }
+  .top .tools .btn.search-btn span { display: none; }
+}
+/* Phones: stack the wordmark into two short lines so it fits beside the header buttons. */
+@media (max-width: 720px) {
+  .brand .word { display: inline-flex; flex-direction: column; line-height: 1; gap: 3px; }
+  .brand .word .c { font-size: 10px; letter-spacing: .26em; }
+  .brand .word .l { font-size: 15px; letter-spacing: .01em; }
+  .top .tools .btn.search-btn { width: 40px; padding: 0; }
+  .top .tools .btn.search-btn kbd { display: none; }
+}
 .nav { display: flex; gap: 2px; margin-left: 10px; overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a { padding: 7px 11px; border-radius: 999px; font-size: 14px; font-weight: 520; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: background var(--t-fast), color var(--t-fast); }

@@ -1,4 +1,4 @@
-# Coaster Lab owner dashboard. In Netlify set "Base directory" to sites/admin. Protect the site further with Netlify's
+# Coaster Playground owner dashboard. In Netlify set "Base directory" to sites/admin. Protect the site further with Netlify's
 # own password or SSO if you like; the real check is the function below, which verifies every request on the server.
 #   HUB_SUPABASE_URL                https origin of the game's Supabase project
 #   HUB_SUPABASE_PUBLISHABLE_KEY    the publishable (anon) key only; the build refuses a secret or service-role key

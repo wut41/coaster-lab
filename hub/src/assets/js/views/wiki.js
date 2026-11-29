@@ -16,8 +16,8 @@ export async function mount(el, ctx, arg) {
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Player guide</p>
-      <h1>How Coaster Lab works</h1>
-      <p class="lede">Written from Coaster Lab ${W.basedOn}. Every section says which version it arrived in and where that is recorded, so nothing here is a plan or a guess.</p>
+      <h1>How Coaster Playground works</h1>
+      <p class="lede">Written from Coaster Playground ${W.basedOn}. Every section says which version it arrived in and where that is recorded, so nothing here is a plan or a guess.</p>
       <div style="margin-top:16px;max-width:520px"><input type="search" id="w-q" placeholder="Search the guide" aria-label="Search the guide"></div>
     </header>
     <div class="wiki">

@@ -1,4 +1,4 @@
-# Coaster Lab archive (sandboxed historical builds). In Netlify set "Base directory" to sites/archive.
+# Coaster Playground archive (sandboxed historical builds). In Netlify set "Base directory" to sites/archive.
 # Serve this on its own origin, separate from the game and the Hub, and set HUB_SITE_URL here to the Hub's address so
 # only the Hub may frame these pages. Every page is sent with a strict CSP and the "sandbox" directive (see _headers).
 [build]

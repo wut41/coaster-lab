@@ -10,7 +10,7 @@ export async function mount(el, ctx) {
     <header class="page-head">
       <p class="eyebrow">Secrets</p>
       <h1>Hidden in the park</h1>
-      <p class="lede">Coaster Lab hides ${S.length} secret rides. Each card is covered until you choose to look. Spoilers are only for things players can find in the game itself.</p>
+      <p class="lede">Coaster Playground hides ${S.length} secret rides. Each card is covered until you choose to look. Spoilers are only for things players can find in the game itself.</p>
       <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-act="all">Reveal all</button><button class="btn ghost sm" data-act="none">Cover all</button></div>
     </header>
     <div class="grid g2">

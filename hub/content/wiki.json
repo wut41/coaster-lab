@@ -1,12 +1,12 @@
 {
-  "$comment": "The Coaster Lab guide. Only features that exist in a shipped build go here, each with the version it arrived in and where that is written down. Text is for players; never describe owner tools, admin access, debug commands or anything that could be abused.",
+  "$comment": "The Coaster Playground guide. Only features that exist in a shipped build go here, each with the version it arrived in and where that is written down. Text is for players; never describe owner tools, admin access, debug commands or anything that could be abused.",
   "basedOn": "10.10.1",
   "topics": [
     {
       "id": "start", "title": "Getting started", "icon": "flag",
-      "summary": "What Coaster Lab is and how a first visit goes.",
+      "summary": "What Coaster Playground is and how a first visit goes.",
       "sections": [
-        { "h": "What it is", "p": ["Coaster Lab is a roller coaster game that runs in a web browser. You can ride 30 coasters, build your own in the Track Builder, and run a whole theme park in My Park.", "It is one HTML file: nothing to install, and it works on computers, tablets and phones."], "since": "10.0", "source": "README.md" },
+        { "h": "What it is", "p": ["Coaster Playground is a roller coaster game that runs in a web browser. You can ride 30 coasters, build your own in the Track Builder, and run a whole theme park in My Park.", "It is one HTML file: nothing to install, and it works on computers, tablets and phones."], "since": "10.0", "source": "README.md" },
         { "h": "Your first visit", "p": ["A short trailer plays once on your first visit; Escape skips it. The title screen then lets you jump straight onto a ride, open the Track Builder or start a park."], "since": "10.0", "source": "CHANGELOG.md, 10.0 (first-visit trailer)" },
         { "h": "Daily streak", "p": ["Coming back on consecutive days builds a daily streak with rewards. The flame chip shows your streak and lights up when a reward is ready to claim."], "since": "10.0", "source": "docs/changes/CHANGES-STREAK.md" }
       ]
@@ -109,7 +109,7 @@
     },
     {
       "id": "mobile", "title": "Phones and tablets", "icon": "phone",
-      "summary": "Coaster Lab is built to work on touch screens.",
+      "summary": "Coaster Playground is built to work on touch screens.",
       "sections": [
         { "h": "Layouts", "p": ["The game has phone layouts in portrait and landscape, tested down to 320 pixels wide."], "since": "10.0", "source": "docs/reports/REPORT-10.0.md" },
         { "h": "Graphics quality", "p": ["Phones start on a lower graphics quality. You can change it in Settings, along with shadows and advanced effects."], "since": "7.0", "source": "10.10.1 build, Settings" },

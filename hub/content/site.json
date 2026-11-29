@@ -26,8 +26,8 @@
     { "state": "done", "when": "27 Nov 2026", "title": "10.10.1 stability build", "text": "Sign-in run-out protection, the ride-switching memory leak fixed and Codex's performance changes." },
     { "state": "done", "when": "27 Nov 2026", "title": "Repository security hardening", "text": "Locked test dependencies, database checks in CI and branch rules ready for the owner." },
     { "state": "now", "when": "Open", "title": "Import builds 10.2 to 10.10.0 into the repository", "text": "Pull request #8 holds the files. 10.5, 10.6 and 10.9.2 still live only in the project files." },
-    { "state": "now", "when": "Open", "title": "Coaster Lab Hub", "text": "This companion site. Waiting for the owner's review." },
-    { "state": "next", "when": "1 Dec 2026", "title": "Soft launch", "text": "Coaster Lab opens to its first players." },
+    { "state": "now", "when": "Open", "title": "Coaster Playground Hub", "text": "This companion site. Waiting for the owner's review." },
+    { "state": "next", "when": "1 Dec 2026", "title": "Soft launch", "text": "Coaster Playground opens to its first players." },
     { "state": "next", "when": "1 Jan 2027", "title": "Official launch", "text": "Midnight on New Year's Day." }
   ],
   "branches": {

@@ -1,5 +1,5 @@
 {
-  "$comment": "Coaster Lab Time Machine registry. One entry per version; each version lists the build files (variants) that exist for it. Facts here come from builds/README.md (PR #8), CHANGELOG.md, docs/changes, docs/reports, git history and the per-version CHANGELOG/REPORT files kept with the builds. Where a fact is not known it is null and the Hub says so. Versions are listed oldest first and the Hub shows them in this order. Edit this file (not the generated manifest) when a version is added. See docs/hub/ARCHIVE.md.",
+  "$comment": "Coaster Playground Time Machine registry. One entry per version; each version lists the build files (variants) that exist for it. Facts here come from builds/README.md (PR #8), CHANGELOG.md, docs/changes, docs/reports, git history and the per-version CHANGELOG/REPORT files kept with the builds. Where a fact is not known it is null and the Hub says so. Versions are listed oldest first and the Hub shows them in this order. Edit this file (not the generated manifest) when a version is added. See docs/hub/ARCHIVE.md.",
   "eras": [
     { "id": "genesis", "name": "Genesis", "range": "Prototype 01 to 2", "summary": "One looping track, a handful of cameras and the first physics." },
     { "id": "four-rides", "name": "Four Rides", "range": "4.0 to 4.1", "summary": "A ride menu with four coasters and a fixed-step physics engine." },
@@ -8,7 +8,7 @@
     { "id": "fun", "name": "Owner and Fun", "range": "7.0 to 7.1", "summary": "Owner Control Center, Builder 3.0, weather, coins, secrets and secret rides." },
     { "id": "living", "name": "Living Worlds", "range": "8.4 to 8.6", "summary": "Park HQ, the extreme Track Builder, Gravity Lab and Disaster Mode." },
     { "id": "builder5", "name": "Track Builder 5", "range": "9.0", "summary": "Builder levels, closed-circuit sketches and ride fares." },
-    { "id": "mypark", "name": "My Park", "range": "10.0 to 10.1", "summary": "Coaster Lab 3.0: a tycoon park, ten new coasters, accounts and cloud saves." },
+    { "id": "mypark", "name": "My Park", "range": "10.0 to 10.1", "summary": "Coaster Playground 3.0: a tycoon park, ten new coasters, accounts and cloud saves." },
     { "id": "polish", "name": "Polish and Holiday", "range": "10.2 to 10.9", "summary": "Graphics, sculpted riders, visitor life, Holiday Mode and the POV recorder." },
     { "id": "stability", "name": "Stability", "range": "10.9.1 to 10.10.1", "summary": "Save integrity, account isolation, Codex's new look and a memory leak fix." }
   ],
@@ -22,7 +22,7 @@
       "features": ["One looping track", "Four cameras", "Speed estimated from height"],
       "categories": ["rides"],
       "limitations": ["No physics simulation", "One track only", "Placeholder HUD"],
-      "milestone": "The first Coaster Lab file",
+      "milestone": "The first Coaster Playground file",
       "contributors": [],
       "variants": [{ "id": "p01", "label": "Prototype 01", "path": "builds/legacy/coaster_lab_prototype_01.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
     },
@@ -241,7 +241,7 @@
     {
       "id": "v10-0", "version": "10.0", "sort": 10.0, "era": "mypark",
       "date": "2026-11-13", "dateNote": "Development report of 13 Nov 2026.",
-      "title": "Coaster Lab 3.0: My Park",
+      "title": "Coaster Playground 3.0: My Park",
       "summary": "Build and run a park with living visitors, ten new coasters, two rebuilt flagships, eight train types, park sharing, accounts and cloud saves, new sound and art.",
       "features": ["My Park tycoon mode", "Ten new coasters and two rebuilt flagships", "Eight train types", "Park sharing", "Accounts and cloud saves", "Rider screams and park soundscape", "Neon logo and sky art", "First-visit trailer", "Daily streak and rewards"],
       "categories": ["park", "rides", "accounts", "sound", "graphics", "social"],

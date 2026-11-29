@@ -1,4 +1,4 @@
-// Coaster Lab Hub: app shell. Loads the data, routes between views, and runs the header, the command palette,
+// Coaster Playground Hub: app shell. Loads the data, routes between views, and runs the header, the command palette,
 // the theme and motion switches and the toasts. Views live in ./views/ and export render(el, ctx, arg).
 import { $, $$, html, render, icon, store, toast, on, esc } from './lib/dom.js';
 
@@ -55,7 +55,7 @@ async function route() {
   $$('.nav a').forEach(a => a.toggleAttribute('aria-current', false));
   if (!r) {
     render(main, html`<div class="wrap page-head view-enter"><p class="eyebrow">404</p><h1>Nothing at this stop</h1><p class="lede">There is no page called “${arg}”. Try the search, or head back home.</p><p style="margin-top:20px"><a class="btn primary" href="#home">${icon('back')}Home</a></p></div>`);
-    document.title = 'Not found · Coaster Lab Hub';
+    document.title = 'Not found · Coaster Playground Hub';
     current = null; return;
   }
   const link = $(`.nav a[href="#${r.id}"]`); if (link) link.setAttribute('aria-current', 'page');
@@ -69,7 +69,7 @@ async function route() {
     const res = await mod.mount(el, ctx, arg);
     current = { id: r.id, update: res && res.update };
     cleanup = res && res.destroy;
-    document.title = (r.id === 'home' ? 'Coaster Lab Hub' : `${r.label} · Coaster Lab Hub`);
+    document.title = (r.id === 'home' ? 'Coaster Playground Hub' : `${r.label} · Coaster Playground Hub`);
     if (!same) { window.scrollTo({ top: 0, behavior: 'instant' }); const h1 = el.querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); } }
   } catch (e) {
     console.error(e);
@@ -93,7 +93,7 @@ function shell() {
   $('#motion-toggle').addEventListener('change', e => { const m = e.target.checked ? 'reduce' : 'full'; store.set('motion', m); applyMotion(m); toast(e.target.checked ? 'Motion reduced across the Hub.' : 'Full motion on.'); });
   $('#search-btn').addEventListener('click', openPalette);
   const cfg = ctx.data.config;
-  const extra = [cfg.gameUrl && html`<a href="${cfg.gameUrl}" rel="noopener">Play Coaster Lab</a>`, cfg.statusUrl && html`<a href="${cfg.statusUrl}">Status site</a>`, cfg.adminUrl && html`<a href="${cfg.adminUrl}" rel="nofollow">Owner sign-in</a>`].filter(Boolean);
+  const extra = [cfg.gameUrl && html`<a href="${cfg.gameUrl}" rel="noopener">Play Coaster Playground</a>`, cfg.statusUrl && html`<a href="${cfg.statusUrl}">Status site</a>`, cfg.adminUrl && html`<a href="${cfg.adminUrl}" rel="nofollow">Owner sign-in</a>`].filter(Boolean);
   render($('#foot-links'), html`${extra.map(a => html`<span>${a}</span>`)}<span>Hub build ${cfg.commit}</span>`);
 }
 

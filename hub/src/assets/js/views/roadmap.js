@@ -9,7 +9,7 @@ export async function mount(el, ctx) {
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Roadmap</p>
-      <h1>Where Coaster Lab is heading</h1>
+      <h1>Where Coaster Playground is heading</h1>
       <p class="lede">Only work that is finished, open right now or on the calendar. Ideas without a date stay off this page.</p>
     </header>
     <div class="grid split" style="align-items:start" id="rm-grid">

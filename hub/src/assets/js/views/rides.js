@@ -12,7 +12,7 @@ export async function mount(el, ctx, arg) {
   const groups = [
     ['The classics', r => r.index < 4],
     ['Park rides', r => r.index >= 4 && !r.secret && r.era !== '10.0'],
-    ['Coaster Lab 3.0', r => r.era === '10.0' && !r.secret],
+    ['Coaster Playground 3.0', r => r.era === '10.0' && !r.secret],
     ['Secret rides', r => r.secret]
   ];
   let cur = rides.find(r => r.key === arg) || rides.find(r => r.key === 'Titan') || rides[0];
@@ -24,7 +24,7 @@ export async function mount(el, ctx, arg) {
     <header class="page-head">
       <p class="eyebrow">Ride encyclopedia</p>
       <h1>All ${rides.length} coasters</h1>
-      <p class="lede">Every track below is the real centre line from Coaster Lab ${R.source.version}. Drag to turn it, pinch or scroll to zoom. The numbers come from the game's own physics.</p>
+      <p class="lede">Every track below is the real centre line from Coaster Playground ${R.source.version}. Drag to turn it, pinch or scroll to zoom. The numbers come from the game's own physics.</p>
       <div class="row" style="margin-top:14px">
         <div class="seg" role="group" aria-label="Units"><button data-unit="metric" aria-pressed="${unit === 'metric'}">Metric</button><button data-unit="imperial" aria-pressed="${unit === 'imperial'}">Imperial</button></div>
         <label class="switch small"><input type="checkbox" id="r-secret" ${showSecret ? 'checked' : ''}> Show secret rides (spoilers)</label>
@@ -76,7 +76,7 @@ export async function mount(el, ctx, arg) {
         <div class="glass panel"><h3>Elements</h3>
           ${r.elements.length ? html`<div class="els" style="margin-top:12px">${r.elements.map(e => html`<span class="badge plain">${e}</span>`)}</div>` : html`<p class="small muted" style="margin-top:10px">The Research Lab lists no named elements for this ride.</p>`}
           <h4 style="margin-top:18px">History</h4>
-          <p class="small ink2" style="margin-top:6px">${r.index < 4 ? 'One of the four original rides from 4.1.' : r.era === '10.0' ? 'Arrived with Coaster Lab 3.0 (10.0).' : r.secret ? 'A secret ride from the 7.1 Fun Update.' : 'A park ride. The release it first appeared in isn\'t recorded in the ride data yet.'}${r.trainStyle ? ` Default train: ${r.trainStyle}.` : ''}</p>
+          <p class="small ink2" style="margin-top:6px">${r.index < 4 ? 'One of the four original rides from 4.1.' : r.era === '10.0' ? 'Arrived with Coaster Playground 3.0 (10.0).' : r.secret ? 'A secret ride from the 7.1 Fun Update.' : 'A park ride. The release it first appeared in isn\'t recorded in the ride data yet.'}${r.trainStyle ? ` Default train: ${r.trainStyle}.` : ''}</p>
           ${secretInfo ? html`<h4 style="margin-top:18px">How to unlock</h4><p class="small ink2" style="margin-top:6px">${secretInfo.how}</p>` : ''}
           <h4 style="margin-top:18px">Cameras</h4><p class="small ink2" style="margin-top:6px">${(R.cameras || []).map(c => c[1].replace(/^\W+\s*/, '')).join(', ')}, plus Cinema mode.</p>
         </div>
@@ -94,7 +94,7 @@ export async function mount(el, ctx, arg) {
   on(el, 'click', '[data-unit]', (e, b) => { unit = b.dataset.unit; store.set('units', unit); $$('[data-unit]', el).forEach(x => x.setAttribute('aria-pressed', String(x === b))); main(); });
   on(el, 'click', '[data-act]', (e, b) => {
     if (b.dataset.act === 'reset') view && view.reset();
-    if (b.dataset.act === 'launch') play({ src: latestPlay.src, title: 'Coaster Lab', version: ctx.latest.version, offlineNote: `Pick ${cur.name} from the Rides menu in the game.` });
+    if (b.dataset.act === 'launch') play({ src: latestPlay.src, title: 'Coaster Playground', version: ctx.latest.version, offlineNote: `Pick ${cur.name} from the Rides menu in the game.` });
   });
   $('#r-secret', el).addEventListener('change', e => { showSecret = e.target.checked; store.set('showSecretRides', showSecret); if (!showSecret && cur.secret) cur = rides[0]; list(); main(); });
   list(); main();

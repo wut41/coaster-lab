@@ -1,4 +1,4 @@
-# Coaster Lab Hub (main companion site). In Netlify set "Base directory" to sites/hub.
+# Coaster Playground Hub (main companion site). In Netlify set "Base directory" to sites/hub.
 # Nothing here names a domain: set HUB_SITE_URL (and the others below) in the site's environment once one is chosen.
 #   HUB_SITE_URL        https address of this site (for links, sitemap and the archive's frame-ancestors)
 #   HUB_ARCHIVE_ORIGIN  https address of the archive site; leave unset to serve the archive from this site's /archive
