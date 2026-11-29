@@ -1,0 +1,37 @@
+# Coaster Lab Hub checks. Runs only when Hub files change. Read-only: no secrets, no deploys, nothing reaches Supabase.
+name: Hub
+on:
+  pull_request:
+    paths: ['hub/**', 'netlify/**', 'sites/**', 'docs/hub/**', '.github/workflows/hub.yml']
+  push:
+    branches: [develop, main]
+    paths: ['hub/**', 'netlify/**', 'sites/**', '.github/workflows/hub.yml']
+permissions:
+  contents: read
+jobs:
+  hub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check Hub scripts
+        run: |
+          fail=0
+          while IFS= read -r f; do node --check "$f" || { echo "::error file=$f::syntax error"; fail=1; }; done < <(find hub netlify -path '*/node_modules' -prune -o -type f \( -name '*.js' -o -name '*.mjs' \) -print)
+          exit $fail
+      - name: Content files are valid JSON
+        run: for f in hub/content/*.json hub/content/generated/*.json hub/archive/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+      - name: Owner API unit tests
+        run: node --test hub/tests/unit/*.test.mjs
+      - name: Build every site
+        run: |
+          for s in hub archive status admin; do node hub/tools/build.mjs --site "$s"; done
+      - name: The admin build refuses a secret key
+        run: |
+          if HUB_SUPABASE_PUBLISHABLE_KEY=sb_secret_x node hub/tools/build.mjs --site admin; then echo "::error::admin build accepted a secret key"; exit 1; fi

@@ -1,0 +1,489 @@
+{
+ "generatedBy": "hub/tools/import_shots.py",
+ "note": "Original development screenshots, resized. Each one was taken for the version it is listed under.",
+ "versions": {
+  "v10-0": [
+   {
+    "image": "assets/shots/v10-0/v10_park_live.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.0/v10_park_live.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "My Park running with live visitors"
+   },
+   {
+    "image": "assets/shots/v10-0/v10_park_night.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.0/v10_park_night.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "My Park at night"
+   },
+   {
+    "image": "assets/shots/v10-0/v10_park_storm.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.0/v10_park_storm.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "A storm rolls over the park"
+   },
+   {
+    "image": "assets/shots/v10-0/ride_Hydra_orbit.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.0/ride_Hydra_orbit.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "Hydra from the orbit camera"
+   },
+   {
+    "image": "assets/shots/v10-0/v10_nova_giant.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.0/v10_nova_giant.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "Nova, one of the ten new coasters"
+   },
+   {
+    "image": "assets/shots/v10-0/v10_size_844x390.webp",
+    "width": 844,
+    "height": 390,
+    "original": "docs/report-10.0/v10_size_844x390.jpg",
+    "originalSize": [
+     844,
+     390
+    ],
+    "caption": "Phone, landscape"
+   }
+  ],
+  "v10-1": [
+   {
+    "image": "assets/shots/v10-1/v101_builder_1200x800.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.1/v101_builder_1200x800.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "Track Builder 6"
+   },
+   {
+    "image": "assets/shots/v10-1/v101_reports_1200x800.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.1/v101_reports_1200x800.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "Park reports"
+   },
+   {
+    "image": "assets/shots/v10-1/v101_advisor_1200x800.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.1/v101_advisor_1200x800.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "The park advisor"
+   },
+   {
+    "image": "assets/shots/v10-1/v101_visitors_1200x800.webp",
+    "width": 1200,
+    "height": 800,
+    "original": "docs/report-10.1/v101_visitors_1200x800.jpg",
+    "originalSize": [
+     1200,
+     800
+    ],
+    "caption": "Visitors"
+   },
+   {
+    "image": "assets/shots/v10-1/v101_builder_390x844.webp",
+    "width": 390,
+    "height": 844,
+    "original": "docs/report-10.1/v101_builder_390x844.jpg",
+    "originalSize": [
+     390,
+     844
+    ],
+    "caption": "Track Builder on a phone"
+   }
+  ],
+  "v10-3": [
+   {
+    "image": "assets/shots/v10-3/hd_ride_day.webp",
+    "width": 1200,
+    "height": 675,
+    "original": "Claude Duet project files: screenshots/v10_3/hd_ride_day.jpg",
+    "originalSize": [
+     1600,
+     900
+    ],
+    "caption": "Ambient occlusion on a daytime ride"
+   },
+   {
+    "image": "assets/shots/v10-3/hd_ride_desert.webp",
+    "width": 1200,
+    "height": 675,
+    "original": "Claude Duet project files: screenshots/v10_3/hd_ride_desert.jpg",
+    "originalSize": [
+     1600,
+     900
+    ],
+    "caption": "Desert scene with the new shading"
+   },
+   {
+    "image": "assets/shots/v10-3/hd_mypark.webp",
+    "width": 1200,
+    "height": 675,
+    "original": "Claude Duet project files: screenshots/v10_3/hd_mypark.jpg",
+    "originalSize": [
+     1600,
+     900
+    ],
+    "caption": "My Park with ambient occlusion"
+   }
+  ],
+  "v10-4": [
+   {
+    "image": "assets/shots/v10-4/train_before_after_v10_4.webp",
+    "width": 1200,
+    "height": 675,
+    "original": "Claude Duet project files: screenshots/v10_3/train_before_after_v10_4.jpg",
+    "originalSize": [
+     1600,
+     900
+    ],
+    "caption": "Trains before and after 10.4"
+   }
+  ],
+  "v10-5": [
+   {
+    "image": "assets/shots/v10-5/riders_v10_5_closeup.webp",
+    "width": 1200,
+    "height": 675,
+    "original": "Claude Duet project files: screenshots/v10_3/riders_v10_5_closeup.jpg",
+    "originalSize": [
+     1600,
+     900
+    ],
+    "caption": "Sculpted riders up close"
+   },
+   {
+    "image": "assets/shots/v10-5/riders_before_after_v10_5.webp",
+    "width": 1200,
+    "height": 675,
+    "original": "Claude Duet project files: screenshots/v10_3/riders_before_after_v10_5.jpg",
+    "originalSize": [
+     1920,
+     1080
+    ],
+    "caption": "Riders before and after 10.5"
+   },
+   {
+    "image": "assets/shots/v10-5/riders_v10_5_all_trains.webp",
+    "width": 1200,
+    "height": 1350,
+    "original": "Claude Duet project files: screenshots/v10_3/riders_v10_5_all_trains.jpg",
+    "originalSize": [
+     1600,
+     1800
+    ],
+    "caption": "Sculpted riders on every train type"
+   }
+  ],
+  "v10-6": [
+   {
+    "image": "assets/shots/v10-6/after_park.webp",
+    "width": 960,
+    "height": 600,
+    "original": "Claude Duet project files: screenshots/v10_6/after_park.png",
+    "originalSize": [
+     960,
+     600
+    ],
+    "caption": "The park after the squad fixes",
+    "before": {
+     "image": "assets/shots/v10-6/before_park.webp",
+     "width": 960,
+     "height": 600,
+     "original": "Claude Duet project files: screenshots/v10_6/before_park.png",
+     "originalSize": [
+      960,
+      600
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-6/after_faces.webp",
+    "width": 960,
+    "height": 600,
+    "original": "Claude Duet project files: screenshots/v10_6/after_faces.png",
+    "originalSize": [
+     960,
+     600
+    ],
+    "caption": "Faces after the squad fixes",
+    "before": {
+     "image": "assets/shots/v10-6/before_faces.webp",
+     "width": 960,
+     "height": 600,
+     "original": "Claude Duet project files: screenshots/v10_6/before_faces.png",
+     "originalSize": [
+      960,
+      600
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-6/after_shops.webp",
+    "width": 960,
+    "height": 600,
+    "original": "Claude Duet project files: screenshots/v10_6/after_shops.png",
+    "originalSize": [
+     960,
+     600
+    ],
+    "caption": "Shops after the squad fixes",
+    "before": {
+     "image": "assets/shots/v10-6/before_shops.webp",
+     "width": 960,
+     "height": 600,
+     "original": "Claude Duet project files: screenshots/v10_6/before_shops.png",
+     "originalSize": [
+      960,
+      600
+     ]
+    }
+   }
+  ],
+  "v10-7": [
+   {
+    "image": "assets/shots/v10-7/v10_7_bubbles_park_desktop.webp",
+    "width": 1000,
+    "height": 640,
+    "original": "Claude Duet project files: screenshots/v10_7/v10_7_bubbles_park_desktop.jpg",
+    "originalSize": [
+     1000,
+     640
+    ],
+    "caption": "Visitors say what they want"
+   },
+   {
+    "image": "assets/shots/v10-7/v10_7_staff_at_work_desktop.webp",
+    "width": 1000,
+    "height": 640,
+    "original": "Claude Duet project files: screenshots/v10_7/v10_7_staff_at_work_desktop.jpg",
+    "originalSize": [
+     1000,
+     640
+    ],
+    "caption": "Staff at work"
+   },
+   {
+    "image": "assets/shots/v10-7/v10_7_staff_card_phone.webp",
+    "width": 390,
+    "height": 844,
+    "original": "Claude Duet project files: screenshots/v10_7/v10_7_staff_card_phone.jpg",
+    "originalSize": [
+     390,
+     844
+    ],
+    "caption": "A staff card on a phone"
+   }
+  ],
+  "v10-8": [
+   {
+    "image": "assets/shots/v10-8/preview_station_night_lights.webp",
+    "width": 1200,
+    "height": 750,
+    "original": "Claude Duet project files: screenshots/v10_8/preview_station_night_lights.png",
+    "originalSize": [
+     1280,
+     800
+    ],
+    "caption": "Holiday lights on the station at night",
+    "before": {
+     "image": "assets/shots/v10-8/preview_station_day.webp",
+     "width": 1200,
+     "height": 750,
+     "original": "Claude Duet project files: screenshots/v10_8/preview_station_day.png",
+     "originalSize": [
+      1280,
+      800
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-8/mypark_gate_night.webp",
+    "width": 1200,
+    "height": 750,
+    "original": "Claude Duet project files: screenshots/v10_8/mypark_gate_night.png",
+    "originalSize": [
+     1280,
+     800
+    ],
+    "caption": "My Park gate in Holiday Mode at night",
+    "before": {
+     "image": "assets/shots/v10-8/mypark_gate_day.webp",
+     "width": 1200,
+     "height": 750,
+     "original": "Claude Duet project files: screenshots/v10_8/mypark_gate_day.png",
+     "originalSize": [
+      1280,
+      800
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-8/preview_santa_hats_train.webp",
+    "width": 1200,
+    "height": 750,
+    "original": "Claude Duet project files: screenshots/v10_8/preview_santa_hats_train.png",
+    "originalSize": [
+     1280,
+     800
+    ],
+    "caption": "Santa hats on the riders"
+   },
+   {
+    "image": "assets/shots/v10-8/desktop_recording.webp",
+    "width": 1200,
+    "height": 750,
+    "original": "Claude Duet project files: screenshots/v10_7_pov/desktop_recording.png",
+    "originalSize": [
+     1280,
+     800
+    ],
+    "caption": "The POV recorder, recording"
+   },
+   {
+    "image": "assets/shots/v10-8/desktop_2_share.webp",
+    "width": 1200,
+    "height": 750,
+    "original": "Claude Duet project files: screenshots/v10_7_trackcode/desktop_2_share.png",
+    "originalSize": [
+     1280,
+     800
+    ],
+    "caption": "Sharing a Track Code"
+   }
+  ],
+  "v10-10-0": [
+   {
+    "image": "assets/shots/v10-10-0/final_mypark.webp",
+    "width": 800,
+    "height": 500,
+    "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/final_mypark.png",
+    "originalSize": [
+     800,
+     500
+    ],
+    "caption": "My Park with the merged look",
+    "before": {
+     "image": "assets/shots/v10-10-0/base_mypark.webp",
+     "width": 800,
+     "height": 500,
+     "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/base_mypark.png",
+     "originalSize": [
+      800,
+      500
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-10-0/final_builder_ride.webp",
+    "width": 800,
+    "height": 500,
+    "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/final_builder_ride.png",
+    "originalSize": [
+     800,
+     500
+    ],
+    "caption": "A Track Builder ride with the merged look",
+    "before": {
+     "image": "assets/shots/v10-10-0/base_builder_ride.webp",
+     "width": 800,
+     "height": 500,
+     "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/base_builder_ride.png",
+     "originalSize": [
+      800,
+      500
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-10-0/final_hol_orbit.webp",
+    "width": 800,
+    "height": 500,
+    "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/final_hol_orbit.png",
+    "originalSize": [
+     800,
+     500
+    ],
+    "caption": "Holiday Mode from the orbit camera",
+    "before": {
+     "image": "assets/shots/v10-10-0/base_hol_orbit.webp",
+     "width": 800,
+     "height": 500,
+     "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/base_hol_orbit.png",
+     "originalSize": [
+      800,
+      500
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-10-0/final_studio.webp",
+    "width": 800,
+    "height": 500,
+    "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/final_studio.png",
+    "originalSize": [
+     800,
+     500
+    ],
+    "caption": "The studio view",
+    "before": {
+     "image": "assets/shots/v10-10-0/base_studio.webp",
+     "width": 800,
+     "height": 500,
+     "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/systems/base_studio.png",
+     "originalSize": [
+      800,
+      500
+     ]
+    }
+   },
+   {
+    "image": "assets/shots/v10-10-0/cmp_chase.webp",
+    "width": 640,
+    "height": 1230,
+    "original": "Claude Duet project files: coaster-lab-v10_10_0/screenshots/compare/cmp_chase.png",
+    "originalSize": [
+     640,
+     1230
+    ],
+    "caption": "Chase camera"
+   }
+  ]
+ },
+ "missing": []
+}

@@ -1,0 +1,432 @@
+{
+  "$comment": "Coaster Lab Time Machine registry. One entry per version; each version lists the build files (variants) that exist for it. Facts here come from builds/README.md (PR #8), CHANGELOG.md, docs/changes, docs/reports, git history and the per-version CHANGELOG/REPORT files kept with the builds. Where a fact is not known it is null and the Hub says so. Versions are listed oldest first and the Hub shows them in this order. Edit this file (not the generated manifest) when a version is added. See docs/hub/ARCHIVE.md.",
+  "eras": [
+    { "id": "genesis", "name": "Genesis", "range": "Prototype 01 to 2", "summary": "One looping track, a handful of cameras and the first physics." },
+    { "id": "four-rides", "name": "Four Rides", "range": "4.0 to 4.1", "summary": "A ride menu with four coasters and a fixed-step physics engine." },
+    { "id": "builder", "name": "First Builder", "range": "5.1 to 5.2", "summary": "New art direction, Cinema mode and the very first Track Builder." },
+    { "id": "research", "name": "Research Lab", "range": "6.0 to 6.3", "summary": "Telemetry, charts, physics experiments and the first seated riders." },
+    { "id": "fun", "name": "Owner and Fun", "range": "7.0 to 7.1", "summary": "Owner Control Center, Builder 3.0, weather, coins, secrets and secret rides." },
+    { "id": "living", "name": "Living Worlds", "range": "8.4 to 8.6", "summary": "Park HQ, the extreme Track Builder, Gravity Lab and Disaster Mode." },
+    { "id": "builder5", "name": "Track Builder 5", "range": "9.0", "summary": "Builder levels, closed-circuit sketches and ride fares." },
+    { "id": "mypark", "name": "My Park", "range": "10.0 to 10.1", "summary": "Coaster Lab 3.0: a tycoon park, ten new coasters, accounts and cloud saves." },
+    { "id": "polish", "name": "Polish and Holiday", "range": "10.2 to 10.9", "summary": "Graphics, sculpted riders, visitor life, Holiday Mode and the POV recorder." },
+    { "id": "stability", "name": "Stability", "range": "10.9.1 to 10.10.1", "summary": "Save integrity, account isolation, Codex's new look and a memory leak fix." }
+  ],
+  "categories": ["rides", "builder", "park", "graphics", "physics", "people", "sound", "accounts", "saves", "security", "performance", "social", "ui"],
+  "versions": [
+    {
+      "id": "p01", "version": "Prototype 01", "sort": 1, "era": "genesis",
+      "date": null, "dateNote": "Before 7 Nov 2026 (the 2026-11-07 website already embeds 7.2).",
+      "title": "The first file on record",
+      "summary": "One looping track, four cameras. Speed is estimated from height: there is no physics engine yet.",
+      "features": ["One looping track", "Four cameras", "Speed estimated from height"],
+      "categories": ["rides"],
+      "limitations": ["No physics simulation", "One track only", "Placeholder HUD"],
+      "milestone": "The first Coaster Lab file",
+      "contributors": [],
+      "variants": [{ "id": "p01", "label": "Prototype 01", "path": "builds/legacy/coaster_lab_prototype_01.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v2", "version": "2", "sort": 2, "era": "genesis",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Version 2: physics arrives",
+      "summary": "Looping Adventure with five cameras, a ride camera and physics-based speed.",
+      "features": ["Physics-based speed", "Five cameras including a ride camera", "Looping Adventure"],
+      "categories": ["physics", "rides"],
+      "limitations": ["One track only"],
+      "milestone": "First physics-based speed",
+      "contributors": [],
+      "variants": [
+        { "id": "v2", "label": "2", "path": "builds/legacy/coaster_lab_v2.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" },
+        { "id": "v2-pre", "label": "2 (early file)", "path": "builds/legacy/coaster_lab_v2-pre.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)", "note": "Earlier file: placeholder HUD values, simpler frame-rate watch." }
+      ]
+    },
+    {
+      "id": "velocity", "version": "VELOCITY 1.1", "sort": 2.5, "era": "genesis", "sideBranch": true,
+      "date": null, "dateNote": "Unknown. A separate prototype, not part of the main line.",
+      "title": "VELOCITY: a 2D side project",
+      "summary": "\"COASTER LAB // VELOCITY\", a separate 2D-canvas prototype. It does not use three.js.",
+      "features": ["2D canvas renderer", "Standalone prototype"],
+      "categories": ["ui"],
+      "limitations": ["Not part of the main 3D line"],
+      "milestone": null,
+      "contributors": [],
+      "variants": [{ "id": "velocity", "label": "VELOCITY 1.1", "path": "builds/legacy/coaster_lab_velocity_v1_1.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v4-0", "version": "4.0", "sort": 4.0, "era": "four-rides",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Four rides and a ride menu",
+      "summary": "The first version with four coasters and a ride menu. Physics is stepped once per frame.",
+      "features": ["Ride menu", "Four coasters"],
+      "categories": ["rides", "ui"],
+      "limitations": ["Physics tied to the frame rate (fixed in 4.1)"],
+      "milestone": "First multi-ride version",
+      "contributors": [],
+      "variants": [{ "id": "v4-0", "label": "4.0", "path": "builds/legacy/coaster_lab_v4_0.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v4-1", "version": "4.1", "sort": 4.1, "era": "four-rides",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Looping Adventure, Canyon Rush, Sky Serpent, Mine Mountain",
+      "summary": "Four rides with physics on a fixed 1/120 s step, so every device rides the same.",
+      "features": ["Fixed 1/120 s physics step", "Looping Adventure", "Canyon Rush", "Sky Serpent", "Mine Mountain"],
+      "categories": ["physics", "rides"],
+      "limitations": [],
+      "milestone": "Physics independent of frame rate",
+      "contributors": [],
+      "variants": [{ "id": "v4-1", "label": "4.1", "path": "builds/legacy/coaster_lab_v4_1.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "owner-ed", "version": "Owner's Edition", "sort": 4.15, "era": "four-rides", "sideBranch": true,
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Owner's Edition",
+      "summary": "4.1 plus a local owner panel, telemetry, weather and lighting, and a JSON track workshop. A side branch, not in the 5.x line.",
+      "features": ["Owner panel (local)", "Telemetry", "Weather and lighting", "JSON track workshop"],
+      "categories": ["ui", "graphics", "builder"],
+      "limitations": ["Side branch: its ideas returned later in 6.x and 7.x"],
+      "milestone": null,
+      "contributors": [],
+      "variants": [{ "id": "owner-ed", "label": "Owner's Edition", "path": "builds/legacy/coaster_lab_owners_edition.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v5-1", "version": "5.1", "sort": 5.1, "era": "builder",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "A new art direction",
+      "summary": "Release candidate with the 5.0 art direction, Cinema mode, optional sound, terrain and station signs.",
+      "features": ["5.0 art direction", "Cinema mode", "Optional sound", "Terrain", "Station signs"],
+      "categories": ["graphics", "sound"],
+      "limitations": [],
+      "milestone": "First Cinema mode",
+      "contributors": [],
+      "variants": [{ "id": "v5-1", "label": "5.1", "path": "builds/legacy/coaster_lab_v5_1.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v5-2", "version": "5.2", "sort": 5.2, "era": "builder",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "The first Track Builder",
+      "summary": "Points, hills, drops, turns, undo, saves, import and export: the first time players could build their own coaster.",
+      "features": ["Track Builder: points, hills, drops, turns", "Undo", "Saves", "Import and export"],
+      "categories": ["builder", "saves"],
+      "limitations": [],
+      "milestone": "First Track Builder",
+      "contributors": [],
+      "variants": [
+        { "id": "v5-2", "label": "5.2 (candidate 2)", "path": "builds/legacy/coaster_lab_v5_2.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" },
+        { "id": "v5-2-pre", "label": "5.2 (candidate 1)", "path": "builds/legacy/coaster_lab_v5_2-pre.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)", "note": "Candidate 2 refines the builder panel layout and rebuild check." }
+      ]
+    },
+    {
+      "id": "v6-0", "version": "6.0", "sort": 6.0, "era": "research",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "The Research Lab",
+      "summary": "Stats, charts, elements, compare, physics experiments and learning, live telemetry, track heatmaps, day/sunset/night, seat choice, CSV and JSON export.",
+      "features": ["Research Lab", "Live telemetry", "Track heatmaps", "Day, sunset and night", "Seat choice", "CSV and JSON export"],
+      "categories": ["physics", "ui", "graphics"],
+      "limitations": [],
+      "milestone": "First Research Lab",
+      "contributors": [],
+      "variants": [{ "id": "v6-0", "label": "6.0", "path": "builds/legacy/coaster_lab_v6_0.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v6-1", "version": "6.1", "sort": 6.1, "era": "research",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Track Builder 2.0",
+      "summary": "A dark construction workspace with engine, workspace and panels.",
+      "features": ["Track Builder 2.0 workspace"],
+      "categories": ["builder", "ui"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [{ "id": "v6-1", "label": "6.1", "path": "builds/legacy/coaster_lab_v6_1.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v6-2", "version": "6.2", "sort": 6.2, "era": "research",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Seated riders",
+      "summary": "Riders with legs, torso, hair, eyes and two-part arms; Track Builder templates; three new park rides.",
+      "features": ["Seated riders", "Track Builder templates", "Three new park rides"],
+      "categories": ["people", "builder", "rides"],
+      "limitations": [],
+      "milestone": "First riders on the trains",
+      "contributors": [],
+      "variants": [{ "id": "v6-2", "label": "6.2", "path": "builds/legacy/coaster_lab_v6_2.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v6-3", "version": "6.3", "sort": 6.3, "era": "research",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Fibreglass cars",
+      "summary": "Rounded fibreglass cars with bucket seats around the 6.2 riders.",
+      "features": ["Rounded fibreglass cars", "Bucket seats"],
+      "categories": ["graphics"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [{ "id": "v6-3", "label": "6.3", "path": "builds/legacy/coaster_lab_v6_3.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v7-0", "version": "7.0", "sort": 7.0, "era": "fun",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "Owner Control Center and Builder 3.0",
+      "summary": "Owner Control Center, Builder 3.0, graphics quality levels, particles, weather, themes, tunnels, train styles and new rides.",
+      "features": ["Owner Control Center", "Builder 3.0", "Graphics quality levels", "Particles and weather", "Themes and tunnels", "Train styles", "New rides"],
+      "categories": ["builder", "graphics", "rides", "ui"],
+      "limitations": [],
+      "milestone": "Graphics quality levels",
+      "contributors": [],
+      "variants": [{ "id": "v7-0", "label": "7.0", "path": "builds/legacy/coaster_lab_v7_0.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v7-1", "version": "7.1", "sort": 7.1, "era": "fun",
+      "date": null, "dateNote": "Before 7 Nov 2026.",
+      "title": "The Fun Update",
+      "summary": "Coins, a hands-up thrill score, ride photos, achievements, secrets and four secret rides.",
+      "features": ["Gold and moon coins", "Hands-up thrill score", "Ride photos", "Achievements", "Four secret rides"],
+      "categories": ["rides", "ui"],
+      "limitations": [],
+      "milestone": "First secret rides",
+      "contributors": [],
+      "variants": [{ "id": "v7-1", "label": "7.1", "path": "builds/legacy/coaster_lab_v7_1.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v8-4", "version": "8.4", "sort": 8.4, "era": "living",
+      "date": null, "dateNote": "Before 9 Nov 2026.",
+      "title": "Living Worlds",
+      "summary": "Carries 7.2, 8.0 Living Worlds, 8.1 recovery screen and save safety, 8.2 Park HQ and 8.3 extreme Track Builder.",
+      "features": ["Living Worlds (8.0)", "Recovery screen and save safety (8.1)", "Park HQ (8.2)", "Extreme Track Builder (8.3)"],
+      "categories": ["park", "builder", "saves"],
+      "limitations": [],
+      "milestone": "Save safety and a recovery screen",
+      "contributors": [],
+      "variants": [{ "id": "v8-4", "label": "8.4", "path": "builds/legacy/coaster_lab_v8_4.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v8-5", "version": "8.5", "sort": 8.5, "era": "living",
+      "date": "2026-11-09", "dateNote": "Added to git as the untouched baseline on 9 Nov 2026.",
+      "title": "The baseline",
+      "summary": "The version every later build is compared against in the regression tests.",
+      "features": ["Regression baseline for later builds"],
+      "categories": ["ui"],
+      "limitations": [],
+      "milestone": "First build in git",
+      "contributors": [],
+      "variants": [{ "id": "v8-5", "label": "8.5", "path": "coaster_lab_v8_5.html", "home": "main" }]
+    },
+    {
+      "id": "v8-6", "version": "8.6", "sort": 8.6, "era": "living",
+      "date": "2026-11-09", "dateNote": "Git commits of 9 Nov 2026.",
+      "title": "Gravity Lab and Disaster Mode",
+      "summary": "Gravity Lab (Moon, Mars, Earth, Jupiter), Disaster Mode, Evolve in the Track Builder and a Daily Challenge.",
+      "features": ["Gravity Lab: Moon, Mars, Earth, Jupiter", "Disaster Mode", "Evolve", "Daily Challenge"],
+      "categories": ["physics", "builder"],
+      "limitations": [],
+      "milestone": "Gravity Lab",
+      "contributors": [{ "name": "Claude Code", "evidence": "Git commits c85bd60, c70e8c4, f87d64b, 972b540 (author: Claude)" }],
+      "docs": ["docs/changes/CHANGES-8.6.md", "docs/plans/PLAN-8.6.md"],
+      "variants": [{ "id": "v8-6", "label": "8.6", "path": "coaster_lab_v8_6.html", "home": "main" }]
+    },
+    {
+      "id": "v9-0", "version": "9.0.1", "sort": 9.0, "era": "builder5",
+      "date": "2026-11-11", "dateNote": "Git commits of 11 Nov 2026.",
+      "title": "Track Builder 5.0",
+      "summary": "Three builder levels, grouped diagnostics, repair and undo, starter blueprints, closed-circuit sketches, ride fares and guest speech bubbles. 9.0.1 fixes Replay.",
+      "features": ["Track Builder 5.0 with three levels", "Repair and undo", "Starter blueprints", "Sketch-to-Coaster circuits", "Ride fares", "Guest speech bubbles"],
+      "categories": ["builder", "park"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [{ "name": "Claude Code", "evidence": "Git commits 46f6258, fccf29b (author: Claude)" }],
+      "docs": ["docs/changes/CHANGES-9.0.md"],
+      "variants": [{ "id": "v9-0", "label": "9.0.1", "path": "coaster_lab_v9_0.html", "home": "main" }]
+    },
+    {
+      "id": "v10-0", "version": "10.0", "sort": 10.0, "era": "mypark",
+      "date": "2026-11-13", "dateNote": "Development report of 13 Nov 2026.",
+      "title": "Coaster Lab 3.0: My Park",
+      "summary": "Build and run a park with living visitors, ten new coasters, two rebuilt flagships, eight train types, park sharing, accounts and cloud saves, new sound and art.",
+      "features": ["My Park tycoon mode", "Ten new coasters and two rebuilt flagships", "Eight train types", "Park sharing", "Accounts and cloud saves", "Rider screams and park soundscape", "Neon logo and sky art", "First-visit trailer", "Daily streak and rewards"],
+      "categories": ["park", "rides", "accounts", "sound", "graphics", "social"],
+      "limitations": ["Online features need the page to be served over https"],
+      "milestone": "My Park and player accounts",
+      "contributors": [{ "name": "Claude Code", "evidence": "Git commits from 12 to 14 Nov 2026 and PRs #2 to #6 (author: Claude)" }],
+      "docs": ["docs/changes/CHANGES-10.0.md", "docs/reports/REPORT-10.0.md"],
+      "variants": [
+        { "id": "v10-0", "label": "10.0", "path": "coaster_lab_v10_0.html", "home": "main" },
+        { "id": "v10-0-preview", "label": "10.0 preview", "path": "backup/coaster_lab_preview_v2_original.html", "home": "main", "note": "The preview build uploaded for the 10.1 upgrade, kept untouched." }
+      ]
+    },
+    {
+      "id": "v10-1", "version": "10.1", "sort": 10.1, "era": "mypark",
+      "date": "2026-11-16", "dateNote": "Release report of 16 Nov 2026.",
+      "title": "Engineering, security and features",
+      "summary": "Security hardening, save reliability, a Diagnostics Center, Track Builder 6, park reports and an advisor. 22 test suites, 875 checks passed.",
+      "features": ["Security hardening", "Save reliability and daily backups", "Track Builder 6", "Park reports and advisor", "Visitor-loop crash fix"],
+      "categories": ["security", "saves", "builder", "park"],
+      "limitations": [],
+      "milestone": "Last version built from the repository's sources",
+      "contributors": [{ "name": "Claude Code", "evidence": "Git commits from 15 to 17 Nov 2026 (author: Claude)" }],
+      "docs": ["docs/changes/CHANGES-10.1.md", "docs/reports/REPORT-10.1.md"],
+      "variants": [{ "id": "v10-1", "label": "10.1", "path": "coaster_lab_v10_1.html", "home": "main" }]
+    },
+    {
+      "id": "v10-2", "version": "10.2", "sort": 10.2, "era": "polish",
+      "date": "2026-11-24", "dateNote": "Build file saved in the Claude Duet project on 24 Nov 2026.",
+      "title": "My Park, building round two",
+      "summary": "Undo, Weekly Park Awards, a trophy room, move anything you built, ride types in the Track Builder and water-coaster boats.",
+      "features": ["Undo in My Park", "Weekly Park Awards and Trophy Room", "Move anything you built", "Ride types", "Water-coaster boats"],
+      "categories": ["park", "builder"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [{ "id": "v10-2", "label": "10.2", "path": "builds/coaster_lab_v10_2.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v10-3", "version": "10.3", "sort": 10.3, "era": "polish",
+      "date": "2026-11-25", "dateNote": "Build file saved in the Claude Duet project on 25 Nov 2026.",
+      "title": "Ambient occlusion",
+      "summary": "Soft shading where objects meet, from a half-size depth pass.",
+      "features": ["Ambient occlusion"],
+      "categories": ["graphics"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [
+        { "id": "v10-3", "label": "10.3", "path": "builds/coaster_lab_v10_3.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" },
+        { "id": "v10-3-alt", "label": "10.3 with lake pines", "path": "builds/coaster_lab_v10_3-alt.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)", "note": "Adds lake-scene pine trees with uneven branch tiers." }
+      ]
+    },
+    {
+      "id": "v10-4", "version": "10.4", "sort": 10.4, "era": "polish",
+      "date": "2026-11-25", "dateNote": "Build file saved in the Claude Duet project on 25 Nov 2026.",
+      "title": "Shaded clouds",
+      "summary": "Directionally shaded cloud decks baked for the game.",
+      "features": ["Directionally shaded clouds"],
+      "categories": ["graphics"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [
+        { "id": "v10-4", "label": "10.4", "path": "builds/coaster_lab_v10_4.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" },
+        { "id": "v10-4-codex", "label": "Codex graphics line", "path": "project-files/coaster-lab-v10_10_0/backup/codex_coaster-lab-v10.4_ORIGINAL_BACKUP.html", "home": "Claude Duet project files (not in git yet)", "note": "Codex's graphics redesign, built from 10.4 on its own line and merged into 10.10.0." }
+      ]
+    },
+    {
+      "id": "v10-5", "version": "10.5", "sort": 10.5, "era": "polish",
+      "date": "2026-11-25", "dateNote": "Build file saved in the Claude Duet project on 25 Nov 2026.",
+      "title": "Sculpted riders",
+      "summary": "Heads shaped from a sphere with jaw, chin, cheekbones, eye sockets and brow; hair and faces.",
+      "features": ["Sculpted riders"],
+      "categories": ["people", "graphics"],
+      "limitations": [],
+      "milestone": "Sculpted riders",
+      "contributors": [],
+      "variants": [{ "id": "v10-5", "label": "10.5", "path": "project-files/coaster-lab-upgrades/coaster_lab_v10_5.html", "home": "Claude Duet project files (not in git yet)" }]
+    },
+    {
+      "id": "v10-6", "version": "10.6", "sort": 10.6, "era": "polish",
+      "date": "2026-11-25", "dateNote": "Build file saved in the Claude Duet project on 25 Nov 2026.",
+      "title": "Squad fixes",
+      "summary": "Fixes from the review squad's designer review (P1-1, P1-2 and P1-4).",
+      "features": ["Designer-review fixes"],
+      "categories": ["ui", "park"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [{ "name": "Claude Code", "evidence": "CHANGELOG.md: squad fixes from the review squad on branch claude/great-fermat-rrwnat; the review-squad agents were written by Claude on chore/review-squad" }],
+      "variants": [{ "id": "v10-6", "label": "10.6", "path": "project-files/coaster-lab-upgrades/coaster_lab_v10_6.html", "home": "Claude Duet project files (not in git yet)" }]
+    },
+    {
+      "id": "v10-7", "version": "10.7", "sort": 10.7, "era": "polish",
+      "date": "2026-11-25", "dateNote": "Build file saved in the Claude Duet project on 25 Nov 2026.",
+      "title": "Visitors with something to say",
+      "summary": "Speech bubbles that say what visitors want, staff visible at work, security guards and staff cards.",
+      "features": ["Visitor speech bubbles", "Staff at work", "Security guards", "Staff cards"],
+      "categories": ["park", "people"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [
+        { "id": "v10-7", "label": "10.7", "path": "builds/coaster_lab_v10_7.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)", "note": "Later 10.7: adds the review squad's import fixes." },
+        { "id": "v10-7-pre", "label": "10.7 (earlier file)", "path": "builds/coaster_lab_v10_7-pre.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" },
+        { "id": "v10-7-pov", "label": "10.7 POV recorder branch", "path": "project-files/coaster-lab-upgrades/coaster_lab_v10_7_pov.html", "home": "Claude Duet project files (not in git yet)", "note": "Feature line merged into 10.8." },
+        { "id": "v10-7-trackcode", "label": "10.7 Track Codes branch", "path": "project-files/coaster-lab-upgrades/coaster_lab_v10_7_trackcode.html", "home": "Claude Duet project files (not in git yet)", "note": "Feature line merged into 10.8." }
+      ]
+    },
+    {
+      "id": "v10-8", "version": "10.8", "sort": 10.8, "era": "polish",
+      "date": "2026-11-26", "dateNote": "Build file saved in the Claude Duet project on 26 Nov 2026.",
+      "title": "Holiday Mode",
+      "summary": "A winter wonderland for the rides and My Park, the POV recorder for 10, 15 and 30-second clips, and Track Codes.",
+      "features": ["Holiday Mode", "POV recorder", "Track Codes"],
+      "categories": ["graphics", "social", "builder"],
+      "limitations": [],
+      "milestone": "Holiday Mode",
+      "contributors": [],
+      "variants": [{ "id": "v10-8", "label": "10.8", "path": "builds/coaster_lab_v10_8.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v10-9", "version": "10.9", "sort": 10.9, "era": "polish",
+      "date": "2026-11-26", "dateNote": "Build file saved in the Claude Duet project on 26 Nov 2026.",
+      "title": "Release-candidate fixes",
+      "summary": "Simulation time follows real time, Holiday Mode on one calendar, adaptive holiday effects and one rule for train skins.",
+      "features": ["Real-time park simulation", "Holiday calendar 1 Dec to 6 Jan", "Adaptive holiday effects"],
+      "categories": ["performance", "park", "graphics"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [{ "id": "v10-9", "label": "10.9", "path": "builds/coaster_lab_v10_9.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v10-9-1", "version": "10.9.1", "sort": 10.91, "era": "stability",
+      "date": "2026-11-26", "dateNote": "Version changelog dated 26 Nov 2026.",
+      "title": "Operation Stability",
+      "summary": "Account isolation, atomic saves, backup and recovery, safer cloud sync and duplicate-id repair.",
+      "features": ["Parks belong to a profile", "Atomic saves", "Backup and recovery", "Safer cloud sync"],
+      "categories": ["saves", "accounts", "security"],
+      "limitations": [],
+      "milestone": "Account isolation",
+      "contributors": [],
+      "variants": [{ "id": "v10-9-1", "label": "10.9.1", "path": "builds/coaster_lab_v10_9_1.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }]
+    },
+    {
+      "id": "v10-9-2", "version": "10.9.2", "sort": 10.92, "era": "stability",
+      "date": "2026-11-26", "dateNote": "Version changelog dated 26 Nov 2026 (Santa hat fix on 27 Nov).",
+      "title": "Review fixes",
+      "summary": "The five issues from the independent review of 10.9.1: sign-out, profile recovery, cloud sync, profile switch and id repair.",
+      "features": ["Safer sign-out", "Profile recovery", "Cloud sync tied to the account that started it"],
+      "categories": ["accounts", "saves", "security"],
+      "limitations": [],
+      "milestone": null,
+      "contributors": [],
+      "variants": [
+        { "id": "v10-9-2", "label": "10.9.2", "path": "project-files/coaster-lab-v10_9_2/coaster_lab_v10_9_2.html", "home": "Claude Duet project files (not in git yet)", "note": "Includes the Santa hat fix." },
+        { "id": "v10-9-2-pre", "label": "10.9.2 before the hat fix", "path": "project-files/coaster-lab-v10_9_2/backup/coaster_lab_v10_9_2_BEFORE_HATFIX.html", "home": "Claude Duet project files (not in git yet)" }
+      ]
+    },
+    {
+      "id": "v10-10-0", "version": "10.10.0", "sort": 10.100, "era": "stability",
+      "date": "2026-11-27", "dateNote": "Version changelog dated 27 Nov 2026.",
+      "title": "The merged look",
+      "summary": "Codex's graphics redesign merged into 10.9.2: painted sky, new terrain, trees, steel piers, cars with bucket seats, new stations and crowds. Sculpted riders stay the default.",
+      "features": ["Painted sky and new terrain", "Lakeside pines and broadleaf trees", "Steel piers and lattice supports", "New coaster cars", "New stations and shopfronts", "Animated crowds", "Bloom and colour grade"],
+      "categories": ["graphics", "people"],
+      "limitations": [],
+      "milestone": "Codex's graphics merged",
+      "contributors": [{ "name": "Codex", "evidence": "10.10.0 changelog: \"New look (from Codex)\"; Codex's 10.4-based build kept as a backup" }],
+      "variants": [
+        { "id": "v10-10-0", "label": "10.10.0", "path": "builds/coaster_lab_v10_10_0.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)", "note": "Proposed canonical file (skips arm pivots when placing holiday hats)." },
+        { "id": "v10-10-0-pre", "label": "10.10.0 (earlier file)", "path": "builds/coaster_lab_v10_10_0-pre.html", "home": "PR #8 (chore/import-builds-10.2-to-10.10.0)" }
+      ]
+    },
+    {
+      "id": "v10-10-1", "version": "10.10.1", "sort": 10.101, "era": "stability", "latest": true,
+      "date": "2026-11-27", "dateNote": "Version changelog dated 27 Nov 2026.",
+      "title": "Stability and performance",
+      "summary": "A run-out sign-in now puts the account's parks away, ride switching no longer leaks about 40 MB per lap of all rides, and Codex's verified performance changes.",
+      "features": ["Sign-in run-out protection", "Flat memory when switching rides", "Performance improvements"],
+      "categories": ["security", "performance", "accounts"],
+      "limitations": [],
+      "milestone": "Latest stable build",
+      "contributors": [{ "name": "Codex", "evidence": "10.10.1 changelog: \"Performance (Codex changes, each verified before merging)\"" }],
+      "variants": [{ "id": "v10-10-1", "label": "10.10.1", "path": "builds/coaster_lab_v10_10_1.html", "home": "main" }]
+    }
+  ]
+}
