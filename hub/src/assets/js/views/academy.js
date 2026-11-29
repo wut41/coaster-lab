@@ -99,7 +99,7 @@ export async function mount(el, ctx, arg) {
   render(el, html`
   <div class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Coaster Playground Academy</p>
+      <p class="eyebrow">Coaster Sandbox Academy</p>
       <h1>The physics behind every drop</h1>
       <p class="lede">Five short lessons with demos you can play with, a quiz and badges. Your progress is saved in this browser only, with no account.</p>
       <div class="row" style="margin-top:16px;max-width:520px"><div class="progress" style="flex:1" aria-hidden="true"><i id="a-bar"></i></div><span class="small muted" id="a-pct"></span></div>

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Coaster Playground Hub: validate every archived build before the Time Machine may offer it.
+// Coaster Sandbox Hub: validate every archived build before the Time Machine may offer it.
 //
 //   node hub/tools/archive-validate.mjs [--only id,id] [--keep]
 //

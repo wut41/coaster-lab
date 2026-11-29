@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Coaster Playground Hub: build one of the four sites into hub/dist/<site>/.
+// Coaster Sandbox Hub: build one of the four sites into hub/dist/<site>/.
 //
 //   node hub/tools/build.mjs --site hub|archive|status|admin [--out dir]
 //
@@ -188,7 +188,7 @@ if (SITE === 'hub' || SITE === 'status') {
   write('_headers', ['/*', `  Content-Security-Policy: ${hubCsp()}`, ...COMMON, '', '/assets/*', '  Cache-Control: public, max-age=86400', '', '/archive/builds/*', ...ARCHIVE_HEADERS, ''].join('\n'));
 } else if (SITE === 'archive') {
   buildManifest({ emitCopies: true });
-  write('index.html', '<!doctype html><meta charset="utf-8"><title>Coaster Playground archive</title><p>Archived Coaster Playground builds are played from the Coaster Playground Hub.</p>');
+  write('index.html', '<!doctype html><meta charset="utf-8"><title>Coaster Sandbox archive</title><p>Archived Coaster Sandbox builds are played from the Coaster Sandbox Hub.</p>');
   write('_headers', ['/*', ...COMMON.filter(h => !h.includes('Opener')), "  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'", '', '/builds/*', ...ARCHIVE_HEADERS, cfg.siteUrl ? `  Content-Security-Policy: frame-ancestors ${cfg.siteUrl}` : "  Content-Security-Policy: frame-ancestors 'self' https:", ''].join('\n'));
   write('robots.txt', 'User-agent: *\nDisallow: /\n');
 } else if (SITE === 'admin') {

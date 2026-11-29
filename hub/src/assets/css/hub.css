@@ -1,5 +1,5 @@
-/* Coaster Playground Hub — design system and layout.
- * Tokens first, then base, components, views. No framework. Colours come from the game's own brand (orange PLAYGROUND,
+/* Coaster Sandbox Hub — design system and layout.
+ * Tokens first, then base, components, views. No framework. Colours come from the game's own brand (orange SANDBOX,
  * cyan COASTER, the magenta track) toned down for long reading. Every animation respects prefers-reduced-motion and
  * the in-page "Reduce motion" switch (html[data-motion="reduce"]). */
 
@@ -123,7 +123,7 @@ kbd { padding: 1px 6px; border: 1px solid var(--line-2); border-bottom-width: 2p
 .brand span.hub { color: var(--ink-3); font-weight: 550; }
 .brand { flex: none; }
 .brand .mark { display: inline-flex; align-items: center; gap: .3em; }
-/* The longer Coaster Playground name: between the full nav and the menu layout, drop the extras so the nav still fits. */
+/* The longer Coaster Sandbox name: between the full nav and the menu layout, drop the extras so the nav still fits. */
 @media (max-width: 1240px) and (min-width: 1061px) {
   .brand span.hub { display: none; }
   .top .tools .btn.search-btn span { display: none; }

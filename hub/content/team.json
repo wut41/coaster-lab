@@ -1,6 +1,6 @@
 {
-  "$comment": "The people and AIs behind Coaster Playground. Roles come from README.md (Team). A contribution is listed only when a file, commit or changelog line shows it, and that evidence is named next to it. Add contributions here with their evidence.",
-  "intro": "Coaster Playground is directed by its owner and built with several AI collaborators. AIs do not share context automatically: the owner passes work between them, so every change goes through a pull request with a clear description.",
+  "$comment": "The people and AIs behind Coaster Sandbox. Roles come from README.md (Team). A contribution is listed only when a file, commit or changelog line shows it, and that evidence is named next to it. Add contributions here with their evidence.",
+  "intro": "Coaster Sandbox is directed by its owner and built with several AI collaborators. AIs do not share context automatically: the owner passes work between them, so every change goes through a pull request with a clear description.",
   "source": "README.md, Team",
   "members": [
     {
@@ -8,7 +8,7 @@
       "about": "Directs the game, decides what ships, and moves work between the AI collaborators.",
       "work": [
         { "what": "Owns the repository and approves every pull request into main", "evidence": "README.md and .github/CODEOWNERS" },
-        { "what": "Set the launch dates the Hub counts down to", "evidence": "Coaster Playground Hub brief" }
+        { "what": "Set the launch dates the Hub counts down to", "evidence": "Coaster Sandbox Hub brief" }
       ]
     },
     {
@@ -22,7 +22,7 @@
       "work": [
         { "what": "Built 8.6 (Gravity Lab, Disaster Mode, Evolve, Daily Challenge)", "evidence": "Git commits of 9 Nov 2026 (author: Claude)" },
         { "what": "Built 9.0 and 9.0.1 (Track Builder 5.0, Replay fix)", "evidence": "Git commits 46f6258 and fccf29b" },
-        { "what": "Built 10.0 \"Coaster Playground 3.0\" and 10.1", "evidence": "Git commits and PRs #2 to #6, docs/reports/REPORT-10.0.md and REPORT-10.1.md" },
+        { "what": "Built 10.0 \"Coaster Sandbox 3.0\" and 10.1", "evidence": "Git commits and PRs #2 to #6, docs/reports/REPORT-10.0.md and REPORT-10.1.md" },
         { "what": "Repository organization and security hardening of 27 Nov 2026", "evidence": "docs/REPOSITORY.md and docs/security/HARDENING-2026-11-27.md" },
         { "what": "Review squad agents whose findings became the 10.6 fixes", "evidence": "Branch chore/review-squad and CHANGELOG.md, 10.6" },
         { "what": "This Hub", "evidence": "Branch feature/coaster-lab-hub" }

@@ -1,4 +1,4 @@
-// Behind the Code: how Coaster Playground is put together, in plain words or in technical detail.
+// Behind the Code: how Coaster Sandbox is put together, in plain words or in technical detail.
 // Public architecture only: no source, keys, endpoints, owner tools or anything that would help an attacker.
 import { html, render, icon, $, $$, on, store, fmtBytes, fmtInt } from '../lib/dom.js';
 
@@ -7,7 +7,7 @@ const NODES = [
     easy: 'Everything you see runs right here on your device. There is nothing to install.',
     tech: 'The game is a static page. All rendering, physics and building run client-side; the server only hands over files.' },
   { id: 'game', x: 260, y: 40, w: 190, t: 'The game file', s: 'One HTML file per version', zone: 'device',
-    easy: 'Each version of Coaster Playground is a single web page that holds the whole game.',
+    easy: 'Each version of Coaster Sandbox is a single web page that holds the whole game.',
     tech: 'Each release is one self-contained HTML file with inline scripts and styles. Old versions are kept as separate files and never overwritten.' },
   { id: 'three', x: 510, y: 40, w: 170, t: '3D engine', s: 'three.js 0.160', zone: 'device',
     easy: 'A popular open-source 3D library draws the tracks, trains and scenery.',
@@ -45,7 +45,7 @@ export async function mount(el, ctx) {
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">Behind the code</p>
-      <h1>How Coaster Playground is built</h1>
+      <h1>How Coaster Sandbox is built</h1>
       <p class="lede">A tour of the parts and how they talk to each other. Pick plain words or the technical version.</p>
       <div class="seg level-toggle" role="group" aria-label="Detail level" style="margin-top:14px"><button data-level="easy" aria-pressed="${level === 'easy'}">Plain words</button><button data-level="tech" aria-pressed="${level === 'tech'}">Technical</button></div>
     </header>

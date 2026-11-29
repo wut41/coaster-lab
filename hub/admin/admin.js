@@ -5,7 +5,7 @@ const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'clhub.admin.session';
 const session = { get() { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { return null; } }, set(v) { try { v ? sessionStorage.setItem(KEY, JSON.stringify(v)) : sessionStorage.removeItem(KEY); } catch (e) { /* private mode */ } } };
-const head = '<p class="eyebrow">Coaster Playground Hub</p><h1>Owner dashboard</h1>';
+const head = '<p class="eyebrow">Coaster Sandbox Hub</p><h1>Owner dashboard</h1>';
 
 async function main() {
   let cfg = {};
@@ -20,7 +20,7 @@ async function main() {
 }
 
 function signIn(cfg, msg = '') {
-  app.innerHTML = head + `<p class="muted">Sign in with the owner's Coaster Playground account. Other accounts are turned away by the server.</p>
+  app.innerHTML = head + `<p class="muted">Sign in with the owner's Coaster Sandbox account. Other accounts are turned away by the server.</p>
     <form id="f"><label>Email<input type="email" id="e" autocomplete="username" required></label><label>Password<input type="password" id="p" autocomplete="current-password" required></label>
     <button type="submit">Sign in</button></form><p class="err small" role="alert">${esc(msg)}</p>`;
   document.getElementById('f').addEventListener('submit', async ev => {

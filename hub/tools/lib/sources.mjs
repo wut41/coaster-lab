@@ -1,4 +1,4 @@
-// Coaster Playground Hub: find the files behind the archive registry (hub/archive/sources.json).
+// Coaster Sandbox Hub: find the files behind the archive registry (hub/archive/sources.json).
 //
 // A variant's path is where the file lives in the repository once everything is imported. Until then a file may only
 // exist on an open pull request or in the Claude Duet project files, so extra places can be named:
