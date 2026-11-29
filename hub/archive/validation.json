@@ -1,0 +1,3020 @@
+{
+ "generatedBy": "hub/tools/archive-validate.mjs",
+ "builds": {
+  "p01": {
+   "id": "p01",
+   "version": "Prototype 01",
+   "label": "Prototype 01",
+   "sourceSha256": "fc563c26959306e4f150d4467cf633a8b170570849b2b1ab5a4ca1452bb523ce",
+   "sanitizedSha256": "0db8bdbc36628ea186bdcd2934a787933acfa4a2cbde38da02874d021bc7ff76",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 15010,
+    "lines": 114,
+    "scriptChars": 10086,
+    "styleChars": 3120,
+    "otherChars": 1761,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:29:35.877Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 35.34,
+    "errors": [
+     "Cannot read properties of undefined (reading 'x')",
+     "Uncaught TypeError: Cannot read properties of undefined (reading 'x')"
+    ],
+    "errorsAlsoInOriginal": [
+     "Cannot read properties of undefined (reading 'x')",
+     "Uncaught TypeError: Cannot read properties of undefined (reading 'x')"
+    ],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 60.2,
+    "worstFrameMs": 17,
+    "heapMB": 11.3,
+    "loadMs": 400,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/p01.webp"
+  },
+  "v2": {
+   "id": "v2",
+   "version": "2",
+   "label": "2",
+   "sourceSha256": "e20f7a1c6ab7db5e325db54e2e13de4cdfc0b7ec68cec7e7deeba2d72eefdc4a",
+   "sanitizedSha256": "c1eea926b0cacb2d077f00fe236cf5080c2b5892405e29943707f538c8863d65",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 22677,
+    "lines": 188,
+    "scriptChars": 16649,
+    "styleChars": 4108,
+    "otherChars": 1878,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:29:54.968Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 85.57,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 6.4,
+    "worstFrameMs": 183,
+    "heapMB": 12.8,
+    "loadMs": 169,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v2.webp"
+  },
+  "v2-pre": {
+   "id": "v2-pre",
+   "version": "2",
+   "label": "2 (early file)",
+   "sourceSha256": "dc9723ff0e737678871dce3a09f8c518ec78e7fd5d6879e596c501c01fbd2369",
+   "sanitizedSha256": "a5729dc01ff02956417028aa271b3bf78a073ab9f86824fe89d024a8b7444922",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 22239,
+    "lines": 185,
+    "scriptChars": 16212,
+    "styleChars": 4108,
+    "otherChars": 1877,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:30:07.701Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 86.53,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 6.6,
+    "worstFrameMs": 217,
+    "heapMB": 14.5,
+    "loadMs": 198,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v2-pre.webp"
+  },
+  "velocity": {
+   "id": "velocity",
+   "version": "VELOCITY 1.1",
+   "label": "VELOCITY 1.1",
+   "sourceSha256": "da59ee283d0538c37f54d5fc0b58aa98c720e3f65bdf6bb512eddb65d91949da",
+   "sanitizedSha256": "17069de186a7f016e1b239fd8718a15acacfbd6ea24f9622f193edba76991e24",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 16888,
+    "lines": 25,
+    "scriptChars": 10565,
+    "styleChars": 4213,
+    "otherChars": 2065,
+    "title": "COASTER LAB // VELOCITY",
+    "uses": {
+     "three": false,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [],
+   "validatedAt": "2026-11-29T04:30:20.799Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 48.1,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 17.9,
+    "worstFrameMs": 117,
+    "heapMB": 9.5,
+    "loadMs": 106,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/velocity.webp"
+  },
+  "v4-0": {
+   "id": "v4-0",
+   "version": "4.0",
+   "label": "4.0",
+   "sourceSha256": "b8cf211ae08596936c916bef5db01d375673a1de454eab734633fa016cc6705b",
+   "sanitizedSha256": "f15da6dfdcbb8ce140a7c440f53bfc8ad09313de4acd497b405565d7ceaa4da4",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 31993,
+    "lines": 237,
+    "scriptChars": 24763,
+    "styleChars": 5123,
+    "otherChars": 2057,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:30:33.225Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 88.69,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 7.3,
+    "worstFrameMs": 167,
+    "heapMB": 11.3,
+    "loadMs": 172,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v4-0.webp"
+  },
+  "v4-1": {
+   "id": "v4-1",
+   "version": "4.1",
+   "label": "4.1",
+   "sourceSha256": "145cf3c58bb7b2a36bcbcefc992018396e70d46b1984bdde632fe62bb084abfe",
+   "sanitizedSha256": "50543624e532ec76a8e83ca4cd38cc6f73e21cde16536df450ca3ebe80ab0ee3",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 34374,
+    "lines": 250,
+    "scriptChars": 25485,
+    "styleChars": 6779,
+    "otherChars": 2060,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:30:45.963Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 48.41,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 8.4,
+    "worstFrameMs": 183,
+    "heapMB": 20.7,
+    "loadMs": 167,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v4-1.webp"
+  },
+  "owner-ed": {
+   "id": "owner-ed",
+   "version": "Owner's Edition",
+   "label": "Owner's Edition",
+   "sourceSha256": "eb726efbdd74644d9379ac2608a7222d200ee7a20dd3fb414a60b3a11bda44e3",
+   "sanitizedSha256": "c5eef47bd7aa106e730b3e4af82879affaa42fe60fe893d37f9bd4cfd021aa05",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 91442,
+    "lines": 484,
+    "scriptChars": 64146,
+    "styleChars": 13895,
+    "otherChars": 13247,
+    "title": "Coaster Lab — Owner’s Edition",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:30:58.816Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 48.85,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 6.7,
+    "worstFrameMs": 217,
+    "heapMB": 20.7,
+    "loadMs": 232,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/owner-ed.webp"
+  },
+  "v5-1": {
+   "id": "v5-1",
+   "version": "5.1",
+   "label": "5.1",
+   "sourceSha256": "25d3ae7115e929c25ce0490188e074ecacbfad281b869632a96fb9bcd7f8a1d5",
+   "sanitizedSha256": "6d424e07085de5e167920ef1ef77b77a22d32ec087b657dff401aa60110e414a",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 47091,
+    "lines": 310,
+    "scriptChars": 35060,
+    "styleChars": 9661,
+    "otherChars": 2312,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:31:12.204Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 42.54,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 5.2,
+    "worstFrameMs": 300,
+    "heapMB": 18.4,
+    "loadMs": 291,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v5-1.webp"
+  },
+  "v5-2": {
+   "id": "v5-2",
+   "version": "5.2",
+   "label": "5.2 (candidate 2)",
+   "sourceSha256": "9849e52cd23d74a6a23e03dfd78f012a3b01241f5b052ac10b4be450b8f6c1fa",
+   "sanitizedSha256": "4f3b72cc8d4cb6a873a96c09ffe555a4750ac751e911ed864079cb79f1c98ff7",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 70216,
+    "lines": 413,
+    "scriptChars": 52563,
+    "styleChars": 12352,
+    "otherChars": 5130,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:31:26.448Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 42.83,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 5.3,
+    "worstFrameMs": 317,
+    "heapMB": 12.8,
+    "loadMs": 212,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v5-2.webp"
+  },
+  "v5-2-pre": {
+   "id": "v5-2-pre",
+   "version": "5.2",
+   "label": "5.2 (candidate 1)",
+   "sourceSha256": "eca0b030151d62fefb860b3677a131f8a83708bfbb46b1d13433e9f615ab83ac",
+   "sanitizedSha256": "2976b71a2dff11f406239cf9bd278fea1ec1dc9e38d19b230c01556177a1aaf5",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 70063,
+    "lines": 412,
+    "scriptChars": 52503,
+    "styleChars": 12259,
+    "otherChars": 5130,
+    "title": "Coaster Lab — 3D Roller Coaster Simulator",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:31:40.628Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 42.52,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 5.2,
+    "worstFrameMs": 317,
+    "heapMB": 19.6,
+    "loadMs": 212,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v5-2-pre.webp"
+  },
+  "v6-0": {
+   "id": "v6-0",
+   "version": "6.0",
+   "label": "6.0",
+   "sourceSha256": "9b08822ce1cf1c4d9ba82c441f8066ff4882dcb9fe96efe985e63eed6d657b4d",
+   "sanitizedSha256": "9d99cd70a41b134333dea90302877ad523677ee9a71ca7ac62fba9fd656335d4",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 129000,
+    "lines": 695,
+    "scriptChars": 102716,
+    "styleChars": 19554,
+    "otherChars": 6314,
+    "title": "Coaster Lab 6.0",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:31:55.052Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 50.99,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 4.6,
+    "worstFrameMs": 383,
+    "heapMB": 14.5,
+    "loadMs": 275,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v6-0.webp"
+  },
+  "v6-1": {
+   "id": "v6-1",
+   "version": "6.1",
+   "label": "6.1",
+   "sourceSha256": "c2ebf1501e36cce187f83c2747c101e8ebea03d3135ab916ebae5ac2afefadf1",
+   "sanitizedSha256": "edc27137924b8a571f07707175d4d40c9ec47cc88a5b62e6becdd4c79c6b88d3",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 219692,
+    "lines": 1167,
+    "scriptChars": 181784,
+    "styleChars": 30639,
+    "otherChars": 6591,
+    "title": "Coaster Lab 6.1",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:32:08.975Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 48.23,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 4.9,
+    "worstFrameMs": 383,
+    "heapMB": 13.6,
+    "loadMs": 270,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v6-1.webp"
+  },
+  "v6-2": {
+   "id": "v6-2",
+   "version": "6.2",
+   "label": "6.2",
+   "sourceSha256": "6bb1406daf5b99a9767817222682d263de5394137736f04ba850cab4172f30fa",
+   "sanitizedSha256": "116f7eb327975dc4329bc5dfff834465c4ca599237950bad621607998a21c00c",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 229588,
+    "lines": 1198,
+    "scriptChars": 191642,
+    "styleChars": 30639,
+    "otherChars": 6591,
+    "title": "Coaster Lab 6.2",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": false,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:32:22.722Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 49.68,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 3.5,
+    "worstFrameMs": 433,
+    "heapMB": 19.6,
+    "loadMs": 299,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v6-2.webp"
+  },
+  "v6-3": {
+   "id": "v6-3",
+   "version": "6.3",
+   "label": "6.3",
+   "sourceSha256": "b1e7c4cbda16ae7dab2b7068afbceb7d7f933ca0f605b46e4b636934e48372b5",
+   "sanitizedSha256": "de1b1ba3bd076093d915b3ed01a434a812169c241147e69ef014953af9e0aa17",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 254343,
+    "lines": 1302,
+    "scriptChars": 201217,
+    "styleChars": 42834,
+    "otherChars": 9555,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:32:36.175Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 62.52,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 2.3,
+    "worstFrameMs": 483,
+    "heapMB": 20.7,
+    "loadMs": 442,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v6-3.webp"
+  },
+  "v7-0": {
+   "id": "v7-0",
+   "version": "7.0",
+   "label": "7.0",
+   "sourceSha256": "f64fd53d43414fbe9892b08abca21243ea81a1b85e99d9c6d1bf86bdd5032561",
+   "sanitizedSha256": "c7a671ee13061fe842e790cca637011e6a0e6084838088bfb4aa23834357eaf9",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 373736,
+    "lines": 1792,
+    "scriptChars": 302616,
+    "styleChars": 57978,
+    "otherChars": 11948,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:32:52.771Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 62.93,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 2.3,
+    "worstFrameMs": 500,
+    "heapMB": 20.7,
+    "loadMs": 383,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v7-0.webp"
+  },
+  "v7-1": {
+   "id": "v7-1",
+   "version": "7.1",
+   "label": "7.1",
+   "sourceSha256": "97d4c60115784cdec18dcbaa146c0072180bb32b2d205b3df339560d646ecb2f",
+   "sanitizedSha256": "e0f9e24fe186abe41b063d076f2ab6a2c09311edaaaa8926196df7c957428def",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 409023,
+    "lines": 1957,
+    "scriptChars": 330797,
+    "styleChars": 64449,
+    "otherChars": 12387,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [
+    "pinned three.js with SRI"
+   ],
+   "validatedAt": "2026-11-29T04:33:09.783Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 62.93,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 2,
+    "worstFrameMs": 550,
+    "heapMB": 23.4,
+    "loadMs": 473,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v7-1.webp"
+  },
+  "v8-4": {
+   "id": "v8-4",
+   "version": "8.4",
+   "label": "8.4",
+   "sourceSha256": "4e80917ff443813591b1e3cfbd1bc33d392a751e225429ae527ea9c3d5f930fa",
+   "sanitizedSha256": "d564c722ecd4451d86c7c0392fdeb9e20d86f1eea316996a263b1423d490450e",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 1185567,
+    "lines": 6065,
+    "scriptChars": 1005290,
+    "styleChars": 159390,
+    "otherChars": 15766,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [],
+   "validatedAt": "2026-11-29T04:33:27.913Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 64.05,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 1.9,
+    "worstFrameMs": 583,
+    "heapMB": 33.5,
+    "loadMs": 620,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v8-4.webp"
+  },
+  "v8-5": {
+   "id": "v8-5",
+   "version": "8.5",
+   "label": "8.5",
+   "sourceSha256": "7837a7c56ba958c36e360141b739fe47f9771b24b3b21031d954fb977d2efdb3",
+   "sanitizedSha256": "562f79bb4f5e128173801387344d13230e0749c336f4926d05551e7f0b44ccfa",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "85482c4955da89087d338619eff7657abcca16d1",
+    "date": "2026-11-27T15:50:36-05:00",
+    "ref": "this branch"
+   },
+   "facts": {
+    "bytes": 1347065,
+    "lines": 7002,
+    "scriptChars": 1152214,
+    "styleChars": 171725,
+    "otherChars": 17426,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [],
+   "validatedAt": "2026-11-29T04:33:44.911Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 64.23,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 1.9,
+    "worstFrameMs": 583,
+    "heapMB": 33.5,
+    "loadMs": 644,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v8-5.webp"
+  },
+  "v8-6": {
+   "id": "v8-6",
+   "version": "8.6",
+   "label": "8.6",
+   "sourceSha256": "ff028b29a3254bf99969372b057fb26baf4dfd783f4c27c4fdc699e957628865",
+   "sanitizedSha256": "8f7dcde5c7ced742c6afca539796909ef1620307e46e6435434a7ccc4a342390",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "85482c4955da89087d338619eff7657abcca16d1",
+    "date": "2026-11-27T15:50:36-05:00",
+    "ref": "this branch"
+   },
+   "facts": {
+    "bytes": 1424707,
+    "lines": 7492,
+    "scriptChars": 1223651,
+    "styleChars": 177322,
+    "otherChars": 17463,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [],
+   "validatedAt": "2026-11-29T04:34:01.335Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 64.23,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 2.1,
+    "worstFrameMs": 517,
+    "heapMB": 33.5,
+    "loadMs": 596,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v8-6.webp"
+  },
+  "v9-0": {
+   "id": "v9-0",
+   "version": "9.0.1",
+   "label": "9.0.1",
+   "sourceSha256": "daca1a9328ed1e286fc1e64c387fb8d38c795814e4624aec518805871bd77620",
+   "sanitizedSha256": "29e4a5b0614c264821a4aa23d278ec51b9d6cacc20eb6cb723231ec8b63269f4",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "85482c4955da89087d338619eff7657abcca16d1",
+    "date": "2026-11-27T15:50:36-05:00",
+    "ref": "this branch"
+   },
+   "facts": {
+    "bytes": 1442526,
+    "lines": 7588,
+    "scriptChars": 1240806,
+    "styleChars": 177935,
+    "otherChars": 17465,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": false,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [],
+   "validatedAt": "2026-11-29T04:34:18.426Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 64.22,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": null
+   },
+   "perf": {
+    "fps": 2,
+    "worstFrameMs": 583,
+    "heapMB": 33.5,
+    "loadMs": 654,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v9-0.webp"
+  },
+  "v10-0": {
+   "id": "v10-0",
+   "version": "10.0",
+   "label": "10.0",
+   "sourceSha256": "d68af97041c7df2ec8fe304c5b3d55c4b73deaad12a94a8d51edbc667445956d",
+   "sanitizedSha256": "a6da7a746203170ce1b7b2c4bc4b799343b7efb3f3b3a34f7be84e6fa4705536",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "85482c4955da89087d338619eff7657abcca16d1",
+    "date": "2026-11-27T15:50:36-05:00",
+    "ref": "this branch"
+   },
+   "facts": {
+    "bytes": 2520307,
+    "lines": 11336,
+    "scriptChars": 2289059,
+    "styleChars": 202808,
+    "otherChars": 20606,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [],
+   "validatedAt": "2026-11-29T04:34:35.423Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.8,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 1.5,
+    "worstFrameMs": 750,
+    "heapMB": 42.6,
+    "loadMs": 3110,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-0.webp"
+  },
+  "v10-0-preview": {
+   "id": "v10-0-preview",
+   "version": "10.0",
+   "label": "10.0 preview",
+   "sourceSha256": "5d6fcde5e736a3500924e8a2dd535c68b028159b7406316fe4419f322c144b87",
+   "sanitizedSha256": "4c34548c72150f5c4766cd12998cfdfdfea0287e96f1aa518dac00aaf3d16a62",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "85482c4955da89087d338619eff7657abcca16d1",
+    "date": "2026-11-27T15:50:36-05:00",
+    "ref": "this branch"
+   },
+   "facts": {
+    "bytes": 2519925,
+    "lines": 11334,
+    "scriptChars": 2288677,
+    "styleChars": 202808,
+    "otherChars": 20606,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": false
+    }
+   },
+   "sanitizerNotes": [],
+   "validatedAt": "2026-11-29T04:34:56.256Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.72,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 1.3,
+    "worstFrameMs": 867,
+    "heapMB": 37.8,
+    "loadMs": 2064,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-0-preview.webp"
+  },
+  "v10-1": {
+   "id": "v10-1",
+   "version": "10.1",
+   "label": "10.1",
+   "sourceSha256": "cd9ccd2643bb5dbd179449174f7fed9838f016fa0bad56838dc9e1314753fd34",
+   "sanitizedSha256": "5bc765a591a793619f84738245e92725866b45e05a9e6f213584214567c514a1",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "85482c4955da89087d338619eff7657abcca16d1",
+    "date": "2026-11-27T15:50:36-05:00",
+    "ref": "this branch"
+   },
+   "facts": {
+    "bytes": 2739331,
+    "lines": 13085,
+    "scriptChars": 2483109,
+    "styleChars": 226391,
+    "otherChars": 21232,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:35:15.746Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.44,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 1.4,
+    "worstFrameMs": 800,
+    "heapMB": 54.2,
+    "loadMs": 2420,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-1.webp"
+  },
+  "v10-2": {
+   "id": "v10-2",
+   "version": "10.2",
+   "label": "10.2",
+   "sourceSha256": "4abc70ea5980da1a8cdea08275b7fbabe7cf50fc201f9b63c261030c55f7479a",
+   "sanitizedSha256": "9a361e29f68e112b4f5e5b67507661a4e723bd9168328df1fd38dfd5f65f5ef4",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 2783207,
+    "lines": 13462,
+    "scriptChars": 2521846,
+    "styleChars": 231416,
+    "otherChars": 21232,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:35:35.789Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.43,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 1.3,
+    "worstFrameMs": 767,
+    "heapMB": 64.8,
+    "loadMs": 2171,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-2.webp"
+  },
+  "v10-3": {
+   "id": "v10-3",
+   "version": "10.3",
+   "label": "10.3",
+   "sourceSha256": "80cebd40064a6ae83a9f67762bf6a29f971ee75d9a14c4fe345bb00f764591a5",
+   "sanitizedSha256": "7b2fe5a750a7c59baae6724fcefcb51ce923d75b8ecb39ecc4f71bf8dcc19615",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 2850016,
+    "lines": 14106,
+    "scriptChars": 2588636,
+    "styleChars": 231416,
+    "otherChars": 21232,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:35:55.728Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.21,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.7,
+    "worstFrameMs": 1917,
+    "heapMB": 54.2,
+    "loadMs": 6685,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-3.webp"
+  },
+  "v10-3-alt": {
+   "id": "v10-3-alt",
+   "version": "10.3",
+   "label": "10.3 with lake pines",
+   "sourceSha256": "889673dadadf53689ad994eb9b8ee25b657ffedaacc8720a1199761af7422106",
+   "sanitizedSha256": "5cda8106330c81996b7c884cf21ae73b4c611ec8c3d024443dbb0adf46cd584e",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 2855752,
+    "lines": 14241,
+    "scriptChars": 2594372,
+    "styleChars": 231416,
+    "otherChars": 21232,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:36:28.415Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.5,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.7,
+    "worstFrameMs": 2050,
+    "heapMB": 57.5,
+    "loadMs": 6077,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-3-alt.webp"
+  },
+  "v10-4": {
+   "id": "v10-4",
+   "version": "10.4",
+   "label": "10.4",
+   "sourceSha256": "3075fc10825b6204f1e808a721d400d6f1f1a289504d186efdb7eb660f56de98",
+   "sanitizedSha256": "7dedccced91cd877cc479fac1e09fc11afb9b0858d3bdac500924a2bcb9bd94d",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 2866993,
+    "lines": 14283,
+    "scriptChars": 2605613,
+    "styleChars": 231416,
+    "otherChars": 21232,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:37:01.739Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.8,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.6,
+    "worstFrameMs": 2200,
+    "heapMB": 77.6,
+    "loadMs": 7606,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-4.webp"
+  },
+  "v10-4-codex": {
+   "id": "v10-4-codex",
+   "version": "10.4",
+   "label": "Codex graphics line",
+   "sourceSha256": "c1e0712bc782b1e86ab3d51fa528df77ff24311c37360aa32d3f7d1deff6efcf",
+   "sanitizedSha256": "e543f87716ef8ce7a43623105ef2f6e5e97969f069b3a00752bf67e97f5ec1a3",
+   "sanitizerVersion": 1,
+   "sourceCommit": null,
+   "facts": {
+    "bytes": 3115183,
+    "lines": 15325,
+    "scriptChars": 2853801,
+    "styleChars": 231416,
+    "otherChars": 21232,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:37:40.412Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.05,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.5,
+    "worstFrameMs": 2150,
+    "heapMB": 64.8,
+    "loadMs": 9714,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-4-codex.webp"
+  },
+  "v10-5": {
+   "id": "v10-5",
+   "version": "10.5",
+   "label": "10.5",
+   "sourceSha256": "d9fa00e2c8e48652bab0d882645314e886ad594d7797d7ba5d7201cc5c7deef6",
+   "sanitizedSha256": "8daad1ae9a09cf9630976e1cf90af66d0555f0f79cf1a3d73461f4cadcee3cad",
+   "sanitizerVersion": 1,
+   "sourceCommit": null,
+   "facts": {
+    "bytes": 2905778,
+    "lines": 14651,
+    "scriptChars": 2644398,
+    "styleChars": 231416,
+    "otherChars": 21232,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:38:27.004Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.74,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.6,
+    "worstFrameMs": 2417,
+    "heapMB": 104,
+    "loadMs": 8074,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-5.webp"
+  },
+  "v10-6": {
+   "id": "v10-6",
+   "version": "10.6",
+   "label": "10.6",
+   "sourceSha256": "280cd857f09145caf14e8f8f1c1a02690808622b8b08b75ddab73ed64b1d626e",
+   "sanitizedSha256": "0ea9c515dff10bf34e713601bb6c095a24970fa4f542faea88ce75858e6ae279",
+   "sanitizerVersion": 1,
+   "sourceCommit": null,
+   "facts": {
+    "bytes": 2955220,
+    "lines": 15087,
+    "scriptChars": 2693099,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:39:05.652Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.14,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.5,
+    "worstFrameMs": 2583,
+    "heapMB": 87.5,
+    "loadMs": 7354,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-6.webp"
+  },
+  "v10-7": {
+   "id": "v10-7",
+   "version": "10.7",
+   "label": "10.7",
+   "sourceSha256": "958ac10640257a9fdeba6840db7f415cec128399b443d4d1f608f2dacf374dc0",
+   "sanitizedSha256": "d70f2f6725860964ce4a04e173497aec03f5d3321a14c5536dac49a6f6350102",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 2993789,
+    "lines": 15393,
+    "scriptChars": 2731442,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:39:44.765Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.67,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.4,
+    "worstFrameMs": 3583,
+    "heapMB": 82.4,
+    "loadMs": 9546,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-7.webp"
+  },
+  "v10-7-pre": {
+   "id": "v10-7-pre",
+   "version": "10.7",
+   "label": "10.7 (earlier file)",
+   "sourceSha256": "93b8434115653390c588dc7cdb8605032e7ab4d79329543a4825542759791e9f",
+   "sanitizedSha256": "96d3252a1a3595a86a666186780cf38b3c532007232c321f7635a031fa824099",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 2993250,
+    "lines": 15392,
+    "scriptChars": 2730903,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:40:31.088Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.14,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.3,
+    "worstFrameMs": 4517,
+    "heapMB": 82.4,
+    "loadMs": 9803,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-7-pre.webp"
+  },
+  "v10-7-pov": {
+   "id": "v10-7-pov",
+   "version": "10.7",
+   "label": "10.7 POV recorder branch",
+   "sourceSha256": "e33498cad5ce3b52706c7d459a8172007ffedeb5ef3af18beeb86bdf5e17a48c",
+   "sanitizedSha256": "adb9b222b5d067cf7adf3811f2aa6b642f16566c0c4d6ea33e729211b139a09b",
+   "sanitizerVersion": 1,
+   "sourceCommit": null,
+   "facts": {
+    "bytes": 3021541,
+    "lines": 15731,
+    "scriptChars": 2759097,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:41:22.527Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.79,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.6,
+    "worstFrameMs": 2250,
+    "heapMB": 104,
+    "loadMs": 6251,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-7-pov.webp"
+  },
+  "v10-7-trackcode": {
+   "id": "v10-7-trackcode",
+   "version": "10.7",
+   "label": "10.7 Track Codes branch",
+   "sourceSha256": "527fd37188e2e6794e0c91571b3147f9efceffaf3b0a316de530886814d15a54",
+   "sanitizedSha256": "3ab161bd2e93fbfa05462aca2b66057aaa046f63d3402d6313cc1a73fc5dce32",
+   "sanitizerVersion": 1,
+   "sourceCommit": null,
+   "facts": {
+    "bytes": 3016052,
+    "lines": 15594,
+    "scriptChars": 2753608,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:42:00.667Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.71,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.4,
+    "worstFrameMs": 4083,
+    "heapMB": 82.4,
+    "loadMs": 8695,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-7-trackcode.webp"
+  },
+  "v10-8": {
+   "id": "v10-8",
+   "version": "10.8",
+   "label": "10.8",
+   "sourceSha256": "cd332bc54de4b629192250254c9a6e44ed2f722e3224efb26924435fbbbbb00f",
+   "sanitizedSha256": "077f76ed77a4db2aa0a9e639b7e225b1c9dc010a6beea22f3024a419df562344",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 3081612,
+    "lines": 16226,
+    "scriptChars": 2819011,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:42:46.887Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.2,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.5,
+    "worstFrameMs": 2417,
+    "heapMB": 82.4,
+    "loadMs": 8198,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-8.webp"
+  },
+  "v10-9": {
+   "id": "v10-9",
+   "version": "10.9",
+   "label": "10.9",
+   "sourceSha256": "091de825114e9ee78899dc19e9799dc28909f0e4d8f24e554e50febb7108b766",
+   "sanitizedSha256": "ef12ceef9689d0c18bf10a360a5ae6b914bed4473fa5873d37462814000b5a82",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 3089950,
+    "lines": 16278,
+    "scriptChars": 2827335,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:43:32.647Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.74,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.6,
+    "worstFrameMs": 2233,
+    "heapMB": 82.4,
+    "loadMs": 6756,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-9.webp"
+  },
+  "v10-9-1": {
+   "id": "v10-9-1",
+   "version": "10.9.1",
+   "label": "10.9.1",
+   "sourceSha256": "f9f398e55edd4f103bee71c3445a4dcb1b7441c531e9ac4d1b3c40953f8f0549",
+   "sanitizedSha256": "4c1616f214b37eb8af5ab335a20983772cc22428fdb975bd28c0c2d248c2eaa3",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 3109034,
+    "lines": 16442,
+    "scriptChars": 2846381,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:44:12.065Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.69,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.5,
+    "worstFrameMs": 2483,
+    "heapMB": 87.5,
+    "loadMs": 6708,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-9-1.webp"
+  },
+  "v10-9-2": {
+   "id": "v10-9-2",
+   "version": "10.9.2",
+   "label": "10.9.2",
+   "sourceSha256": "471083dfc31a04a6cd6ae1ff4d71114f98ef6585f44a3c00f60b7f3c45217248",
+   "sanitizedSha256": "30cc6000ec6872dbad30e6e34bf62a3ba2d4e21d65fd54e19e656ea7f57f69f1",
+   "sanitizerVersion": 1,
+   "sourceCommit": null,
+   "facts": {
+    "bytes": 3111645,
+    "lines": 16459,
+    "scriptChars": 2848986,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:44:54.634Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.72,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.5,
+    "worstFrameMs": 2183,
+    "heapMB": 82.4,
+    "loadMs": 7373,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-9-2.webp"
+  },
+  "v10-9-2-pre": {
+   "id": "v10-9-2-pre",
+   "version": "10.9.2",
+   "label": "10.9.2 before the hat fix",
+   "sourceSha256": "f0e0ce5c4d5574263a3714a31baa5c6887a63d4b5a83f908e2e025edd3ae4b4f",
+   "sanitizedSha256": "409e5918b43d2fdc2abaf928ec4ea7b5c1c5aeba0d3e4643db75a07b45ff8790",
+   "sanitizerVersion": 1,
+   "sourceCommit": null,
+   "facts": {
+    "bytes": 3111517,
+    "lines": 16458,
+    "scriptChars": 2848858,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:45:32.750Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.71,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.6,
+    "worstFrameMs": 2500,
+    "heapMB": 77.6,
+    "loadMs": 6298,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-9-2-pre.webp"
+  },
+  "v10-10-0": {
+   "id": "v10-10-0",
+   "version": "10.10.0",
+   "label": "10.10.0",
+   "sourceSha256": "99db2253dac06c7f48840ca9c4e4e3a3194ad206c3b3790e6f5a15074644200e",
+   "sanitizedSha256": "29c58bf77ec6cb65f6d264cb277ba64fca8898a4ed868a94f1dd009b13dbabea",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 3362552,
+    "lines": 17529,
+    "scriptChars": 3099891,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:46:11.092Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.24,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.5,
+    "worstFrameMs": 2250,
+    "heapMB": 68.9,
+    "loadMs": 8756,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-10-0.webp"
+  },
+  "v10-10-0-pre": {
+   "id": "v10-10-0-pre",
+   "version": "10.10.0",
+   "label": "10.10.0 (earlier file)",
+   "sourceSha256": "138e879195c1e5c4aadfb351a364a03740c8a2386151b0b477770c20fb754c41",
+   "sanitizedSha256": "190221e68e78ffaaf4f4dbb47bc776c25899e0585f4dd60c66b92a296041d441",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "ca2397e1614bfcd5e5d08b1ffacaa9bfb3652d94",
+    "date": "2026-11-27T16:05:09-05:00",
+    "ref": "origin/import"
+   },
+   "facts": {
+    "bytes": 3362424,
+    "lines": 17528,
+    "scriptChars": 3099763,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:46:51.470Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.44,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.5,
+    "worstFrameMs": 2583,
+    "heapMB": 82.4,
+    "loadMs": 9446,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-10-0-pre.webp"
+  },
+  "v10-10-1": {
+   "id": "v10-10-1",
+   "version": "10.10.1",
+   "label": "10.10.1",
+   "sourceSha256": "33587874273c2516c9d7798a732078dea8dc22bf60663f3a05ac857715f6f856",
+   "sanitizedSha256": "acdf9941380ac16eef8b22b4570fc129b0a9bdb733ddd01ea9907727353334f3",
+   "sanitizerVersion": 1,
+   "sourceCommit": {
+    "sha": "85482c4955da89087d338619eff7657abcca16d1",
+    "date": "2026-11-27T15:50:36-05:00",
+    "ref": "this branch"
+   },
+   "facts": {
+    "bytes": 3365950,
+    "lines": 17571,
+    "scriptChars": 3103275,
+    "styleChars": 232025,
+    "otherChars": 21262,
+    "title": "Coaster Lab",
+    "uses": {
+     "three": true,
+     "supabase": true,
+     "googleFonts": true,
+     "cdnMedia": true
+    }
+   },
+   "sanitizerNotes": [
+    "replaced the build's own CSP"
+   ],
+   "validatedAt": "2026-11-29T04:47:39.804Z",
+   "environment": "Headless Chromium 143 with the SwiftShader software renderer, 1280x720",
+   "security": {
+    "status": "passed",
+    "checks": {
+     "opaqueOrigin": true,
+     "harnessLocked": true,
+     "memoryStorage": true,
+     "fetchRefused": true,
+     "xhrRefused": true,
+     "websocketRefused": true,
+     "beaconRefused": true,
+     "popupRefused": true,
+     "parentUnreachable": true,
+     "cspBlocksRawFetch": true,
+     "cookieInert": true,
+     "hubStorageUntouched": true,
+     "noRequestsOutsideAllowList": true
+    },
+    "networkRequests": [
+     "fonts.googleapis.com/css2",
+     "cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    ],
+    "blockedByShim": [],
+    "blockedByCsp": []
+   },
+   "compat": {
+    "status": "playable",
+    "draws": true,
+    "pictureSpread": 59.48,
+    "errors": [],
+    "errorsAlsoInOriginal": [],
+    "errorsOnlyInArchive": [],
+    "offlineNote": "Accounts, cloud saves and park sharing are switched off in the archive."
+   },
+   "perf": {
+    "fps": 0.4,
+    "worstFrameMs": 2433,
+    "heapMB": 82.4,
+    "loadMs": 9597,
+    "note": "Software rendering on a shared 4-core server. Compare builds with each other, not with a real device."
+   },
+   "capture": "assets/archive/v10-10-1.webp"
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "$comment": "Home page and roadmap copy. Dates are the owner's announced dates. Roadmap items are only things that are decided or already in progress; nothing here may describe a feature as available before it ships.",
+  "launch": {
+    "soft": { "label": "Soft launch", "date": "2026-12-01", "time": "00:00", "note": "Starts at midnight in the time zone shown." },
+    "official": { "label": "Official launch", "date": "2027-01-01", "time": "00:00", "note": "Midnight on 1 January 2027 in the time zone shown." },
+    "defaultTimeZone": "America/New_York",
+    "timeZones": ["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", "America/Toronto", "America/Sao_Paulo", "Europe/London", "Europe/Paris", "Europe/Berlin", "Africa/Johannesburg", "Asia/Dubai", "Asia/Kolkata", "Asia/Singapore", "Asia/Tokyo", "Australia/Sydney", "Pacific/Auckland", "UTC"]
+  },
+  "highlights": [
+    { "icon": "track", "title": "30 coasters", "text": "From the four 4.1 classics to the 10.0 giants and four secret rides." },
+    { "icon": "build", "title": "Track Builder", "text": "Three levels, live numbers, Sketch to Coaster, Evolve and Track Codes." },
+    { "icon": "park", "title": "My Park", "text": "A full theme park with visitors simulated one by one." },
+    { "icon": "atom", "title": "Real physics", "text": "Fixed-step physics, a Research Lab and a Gravity Lab from the Moon to Jupiter." },
+    { "icon": "snow", "title": "Holiday Mode", "text": "Snow, lights and Santa hats from 1 December to 6 January." },
+    { "icon": "user", "title": "Cloud saves", "text": "Optional accounts keep your parks safe across devices." }
+  ],
+  "tips": [
+    "Hold H on a drop for hands up: it raises your thrill score.",
+    "Press 1 to 5 while riding to switch cameras, and C for Cinema mode.",
+    "In the Track Builder, P starts a playtest from wherever you are.",
+    "Phones start on a lower graphics quality. You can raise it in Settings.",
+    "Sandbox parks cost nothing, so they are the place to experiment.",
+    "Press L on a ride to open the Research Lab and see every G-force."
+  ],
+  "roadmap": [
+    { "state": "done", "when": "27 Nov 2026", "title": "10.10.1 stability build", "text": "Sign-in run-out protection, the ride-switching memory leak fixed and Codex's performance changes." },
+    { "state": "done", "when": "27 Nov 2026", "title": "Repository security hardening", "text": "Locked test dependencies, database checks in CI and branch rules ready for the owner." },
+    { "state": "now", "when": "Open", "title": "Import builds 10.2 to 10.10.0 into the repository", "text": "Pull request #8 holds the files. 10.5, 10.6 and 10.9.2 still live only in the project files." },
+    { "state": "now", "when": "Open", "title": "Coaster Lab Hub", "text": "This companion site. Waiting for the owner's review." },
+    { "state": "next", "when": "1 Dec 2026", "title": "Soft launch", "text": "Coaster Lab opens to its first players." },
+    { "state": "next", "when": "1 Jan 2027", "title": "Official launch", "text": "Midnight on New Year's Day." }
+  ],
+  "branches": {
+    "intro": "Work that exists on a branch but is in no shipped build. Nothing here is available to players.",
+    "items": [
+      { "title": "Ride challenges", "text": "Bronze, silver and gold feats checked every lap, with badges and titles." },
+      { "title": "Review squad", "text": "Five review agents (developer, debugger, designer, security, tester). Some findings shipped in 10.6." }
+    ],
+    "source": "CHANGELOG.md, Unreleased"
+  }
+}

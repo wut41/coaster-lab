@@ -1,0 +1,8 @@
+# Coaster Lab status page. In Netlify set "Base directory" to sites/status.
+# It is the Hub's Status view on its own. Live checks stay "Not connected" until a real monitor is added.
+[build]
+  command = "cd ../.. && node hub/tools/build.mjs --site status --out sites/status/dist"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,12 @@
+# Coaster Lab Hub (main companion site). In Netlify set "Base directory" to sites/hub.
+# Nothing here names a domain: set HUB_SITE_URL (and the others below) in the site's environment once one is chosen.
+#   HUB_SITE_URL        https address of this site (for links, sitemap and the archive's frame-ancestors)
+#   HUB_ARCHIVE_ORIGIN  https address of the archive site; leave unset to serve the archive from this site's /archive
+#   HUB_STATUS_URL      https address of the status site (optional)
+#   HUB_GAME_URL        https address of the live game (optional; without it Launch opens the archived copy)
+[build]
+  command = "cd ../.. && node hub/tools/build.mjs --site hub --out sites/hub/dist"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

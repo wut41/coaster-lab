@@ -14,6 +14,10 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Repository
+- **Coaster Lab Hub** (2026-11-29, branch `feature/coaster-lab-hub`, awaiting owner review): a companion website in
+  `hub/` with a Time Machine of 42 archived build files (sanitized, sandboxed, isolation-tested), ride encyclopedia,
+  guide, academy, changelog, roadmap, status and a disabled community page; an owner dashboard shell with server-side
+  checks in `netlify/functions/`; Netlify configs in `sites/`; docs in `docs/hub/`. Not deployed. No game code changed.
 - Security hardening (2026-11-27, in `main`): test dependencies locked (`tests/package-lock.json`, exact pins, `npm ci`);
   required `regression 10.10.1` job; `database` CI job attacking a copy of production (RLS, privileges, owner and VIP
   permissions); `lockfile` CI job; branch-protection rulesets ready for the owner. Report:

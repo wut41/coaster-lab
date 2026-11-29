@@ -1,0 +1,58 @@
+{
+  "$comment": "The people and AIs behind Coaster Lab. Roles come from README.md (Team). A contribution is listed only when a file, commit or changelog line shows it, and that evidence is named next to it. Add contributions here with their evidence.",
+  "intro": "Coaster Lab is directed by its owner and built with several AI collaborators. AIs do not share context automatically: the owner passes work between them, so every change goes through a pull request with a clear description.",
+  "source": "README.md, Team",
+  "members": [
+    {
+      "id": "owner", "name": "The Owner", "handle": "wut41", "role": "Creator and director", "color": "#ff8a3d", "initials": "CL",
+      "about": "Directs the game, decides what ships, and moves work between the AI collaborators.",
+      "work": [
+        { "what": "Owns the repository and approves every pull request into main", "evidence": "README.md and .github/CODEOWNERS" },
+        { "what": "Set the launch dates the Hub counts down to", "evidence": "Coaster Lab Hub brief" }
+      ]
+    },
+    {
+      "id": "chatgpt", "name": "ChatGPT", "role": "Technical direction", "color": "#10a37f", "initials": "GP",
+      "about": "Listed in the README as technical direction.",
+      "work": []
+    },
+    {
+      "id": "claude-code", "name": "Claude Code", "role": "Lead development and repository", "color": "#d97757", "initials": "CC",
+      "about": "Listed in the README as lead development and repository. Commits in this repository are authored as Claude.",
+      "work": [
+        { "what": "Built 8.6 (Gravity Lab, Disaster Mode, Evolve, Daily Challenge)", "evidence": "Git commits of 9 Nov 2026 (author: Claude)" },
+        { "what": "Built 9.0 and 9.0.1 (Track Builder 5.0, Replay fix)", "evidence": "Git commits 46f6258 and fccf29b" },
+        { "what": "Built 10.0 \"Coaster Lab 3.0\" and 10.1", "evidence": "Git commits and PRs #2 to #6, docs/reports/REPORT-10.0.md and REPORT-10.1.md" },
+        { "what": "Repository organization and security hardening of 27 Nov 2026", "evidence": "docs/REPOSITORY.md and docs/security/HARDENING-2026-11-27.md" },
+        { "what": "Review squad agents whose findings became the 10.6 fixes", "evidence": "Branch chore/review-squad and CHANGELOG.md, 10.6" },
+        { "what": "This Hub", "evidence": "Branch feature/coaster-lab-hub" }
+      ]
+    },
+    {
+      "id": "claude-duet", "name": "Claude Duet", "role": "Upgrades between 10.2 and 10.10.1", "color": "#c96442", "initials": "CD",
+      "about": "Claude working in the owner's Claude Duet project, where the 10.2 to 10.10.1 build files and their notes were kept.",
+      "work": [
+        { "what": "Kept the 10.2 to 10.10.1 build files, changelogs and screenshots", "evidence": "Claude Duet project folders coaster-lab-upgrades and coaster-lab-v10_9_1 to v10_10_1" }
+      ]
+    },
+    {
+      "id": "codex", "name": "Codex", "role": "Graphics and performance", "color": "#5b6ee1", "initials": "CX",
+      "about": "Contributed a graphics redesign and performance changes that were merged into 10.10.",
+      "work": [
+        { "what": "Graphics redesign merged into 10.10.0: sky, terrain, trees, steel piers, cars, stations and crowds", "evidence": "10.10.0 changelog: \"New look (from Codex)\"" },
+        { "what": "Performance changes in 10.10.1, each verified before merging", "evidence": "10.10.1 changelog" }
+      ]
+    },
+    {
+      "id": "gemini", "name": "Gemini", "role": "Independent QA", "color": "#4f8ef7", "initials": "GM",
+      "about": "Listed in the README as independent QA.",
+      "work": []
+    },
+    {
+      "id": "replit", "name": "Replit", "role": "Testing", "color": "#f26207", "initials": "RP",
+      "about": "Listed in the README as testing.",
+      "work": []
+    }
+  ],
+  "unattributed": "10.9.2 fixed five issues found by an independent review of 10.9.1. The build's notes do not say which collaborator ran that review, so the Hub does not credit anyone for it."
+}

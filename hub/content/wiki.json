@@ -1,0 +1,130 @@
+{
+  "$comment": "The Coaster Lab guide. Only features that exist in a shipped build go here, each with the version it arrived in and where that is written down. Text is for players; never describe owner tools, admin access, debug commands or anything that could be abused.",
+  "basedOn": "10.10.1",
+  "topics": [
+    {
+      "id": "start", "title": "Getting started", "icon": "flag",
+      "summary": "What Coaster Lab is and how a first visit goes.",
+      "sections": [
+        { "h": "What it is", "p": ["Coaster Lab is a roller coaster game that runs in a web browser. You can ride 30 coasters, build your own in the Track Builder, and run a whole theme park in My Park.", "It is one HTML file: nothing to install, and it works on computers, tablets and phones."], "since": "10.0", "source": "README.md" },
+        { "h": "Your first visit", "p": ["A short trailer plays once on your first visit; Escape skips it. The title screen then lets you jump straight onto a ride, open the Track Builder or start a park."], "since": "10.0", "source": "CHANGELOG.md, 10.0 (first-visit trailer)" },
+        { "h": "Daily streak", "p": ["Coming back on consecutive days builds a daily streak with rewards. The flame chip shows your streak and lights up when a reward is ready to claim."], "since": "10.0", "source": "docs/changes/CHANGES-STREAK.md" }
+      ]
+    },
+    {
+      "id": "controls", "title": "Controls", "icon": "keyboard",
+      "summary": "Keyboard shortcuts for riding, building and running your park.",
+      "sections": [
+        { "h": "While riding", "list": ["Space: pause and resume", "R: restart the ride", "1 to 5: switch camera", "C: Cinema mode", "L: open the Research Lab", "G: show the live panel", "Hold H: hands up", "Esc: close the open panel"], "since": "8.x", "source": "10.10.1 build, ride keyboard handler" },
+        { "h": "In the Track Builder", "list": ["Ctrl+Z undo, Ctrl+Y redo", "Ctrl+C and Ctrl+V copy and paste, Ctrl+D duplicate", "Delete removes the selected piece", "Enter places the preview, Esc cancels", "F fits everything in view, P starts a playtest", "1 Select, 2 Points, 3 Draw"], "since": "9.0", "source": "10.10.1 build, Track Builder help" },
+        { "h": "In My Park", "list": ["R rotates the thing you are placing, Enter places it, Esc cancels", "Space pauses or runs the park clock", "Ctrl+Z undoes the last change", "G grabs the selected building to move it", "C copies the selected building", "T switches to fine placement"], "since": "10.0 to 10.6", "source": "10.10.1 build, My Park keyboard handler" },
+        { "h": "Touch", "p": ["Drag to orbit, two fingers to pan and pinch to zoom. Every keyboard action also has an on-screen button."], "since": "10.0", "source": "10.10.1 build, Track Builder help" }
+      ]
+    },
+    {
+      "id": "riding", "title": "Riding", "icon": "track",
+      "summary": "Thirty coasters, from the 4.1 classics to the 10.0 giants and four secret rides.",
+      "sections": [
+        { "h": "The ride menu", "p": ["Pick any coaster from the Rides menu. Each one shows its length, height, speed, inversions and ratings for thrill, comfort and smoothness."], "since": "4.0", "source": "CHANGELOG.md" },
+        { "h": "Hands up", "p": ["Hold H (or the hands button) on drops to raise your hands. Your hands-up time feeds a thrill score for the lap."], "since": "7.1", "source": "builds/README.md, 7.1" },
+        { "h": "Coins and photos", "p": ["Gold coins sit along the tracks, and moon coins appear at night. Ride photos are taken at the big moments of a lap."], "since": "7.1", "source": "builds/README.md, 7.1" },
+        { "h": "Replay", "p": ["After a lap you can watch it again from the Replay bar."], "since": "9.0.1", "source": "CHANGELOG.md, 9.0.1" }
+      ]
+    },
+    {
+      "id": "cameras", "title": "Cameras", "icon": "camera",
+      "summary": "Chase, Side, Front, Ride and Orbit, plus Cinema mode and the POV recorder.",
+      "sections": [
+        { "h": "The five cameras", "list": ["Chase follows the train from behind", "Side tracks it from beside the rails", "Front looks back at the riders", "Ride puts you in the front seat", "Orbit circles the whole ride; drag to turn it"], "since": "2 to 10.x", "source": "10.10.1 build, camera buttons" },
+        { "h": "Cinema mode", "p": ["C (or the Cinema button) hides the controls and cuts between dramatic angles."], "since": "5.1", "source": "builds/README.md, 5.1" },
+        { "h": "POV recorder", "p": ["Record 10, 15 or 30-second clips of a ride, in portrait or landscape, ready to share."], "since": "10.8", "source": "CHANGELOG.md, 10.8" }
+      ]
+    },
+    {
+      "id": "builder", "title": "Track Builder", "icon": "build",
+      "summary": "Design your own coaster, test it and share it with a Track Code.",
+      "sections": [
+        { "h": "Three levels", "p": ["The Track Builder has three levels, from simple to full control, with starter blueprints so you never begin from nothing."], "since": "9.0", "source": "CHANGELOG.md, 9.0" },
+        { "h": "Live numbers", "p": ["As you build, a status chip and live numbers show whether the train will make it round, with suggestions when it will not. You can test from any point of the track."], "since": "10.1", "source": "CHANGELOG.md, 10.1" },
+        { "h": "Sketch to Coaster", "p": ["Draw a closed circuit and the builder turns the sketch into a coaster."], "since": "9.0", "source": "CHANGELOG.md, 9.0" },
+        { "h": "Evolve", "p": ["Evolve tries variations of your design and keeps the best ones."], "since": "8.6", "source": "CHANGELOG.md, 8.6" },
+        { "h": "Track Codes", "p": ["Share a coaster as a short Track Code that a friend can paste into their own Track Builder."], "since": "10.8", "source": "10.7 Track Codes branch, merged in 10.8" },
+        { "h": "Ride types", "p": ["Under Looks you can choose a ride type, including water coasters with their own boats."], "since": "10.2", "source": "CHANGELOG.md, 10.2" }
+      ]
+    },
+    {
+      "id": "park", "title": "My Park", "icon": "park",
+      "summary": "Build and run a theme park with living visitors.",
+      "sections": [
+        { "h": "Building", "p": ["Lay paths, coasters, flat rides, shops and scenery on your land, hire staff and watch the days go by. Undo and Move (or G) fix mistakes."], "since": "10.0 and 10.2", "source": "CHANGELOG.md, 10.0 and 10.2" },
+        { "h": "Visitors", "p": ["Every visitor is simulated one by one. Speech bubbles say what they want, and staff are visible at work."], "since": "10.0 and 10.7", "source": "CHANGELOG.md, 10.7" },
+        { "h": "Money, goals and levels", "p": ["A money ledger, goals and levels track how your park is doing. Reports and the Park Advisor explain what to fix."], "since": "10.0 and 10.1", "source": "CHANGELOG.md, 10.1" },
+        { "h": "Awards", "p": ["Weekly Park Awards appear on the day card, and trophies go to your Trophy Room."], "since": "10.2", "source": "CHANGELOG.md, 10.2" }
+      ]
+    },
+    {
+      "id": "sandbox", "title": "Career and Sandbox", "icon": "sandbox",
+      "summary": "Two separate parks: one that costs money, one where everything is free.",
+      "sections": [
+        { "h": "Two parks", "p": ["Career and Sandbox are two separate saves. In Sandbox nothing is charged and your balance never changes, but the books still show what things would have cost."], "since": "10.0", "source": "10.10.1 build, My Park notes" },
+        { "h": "Switching", "p": ["Switching between them saves the one you are in, so nothing is lost."], "since": "10.0", "source": "docs/report-10.0 screenshots" }
+      ]
+    },
+    {
+      "id": "custom", "title": "Customization", "icon": "palette",
+      "summary": "Train styles, the Train Studio, park colours and Holiday Mode.",
+      "sections": [
+        { "h": "Trains", "p": ["Eight train types arrived in 10.0. The Train Studio shows a train in a showroom where you can turn it and change its colours."], "since": "10.0", "source": "CHANGELOG.md, 10.0 and 10.10.1 build" },
+        { "h": "Park identity", "p": ["Name your park and choose gate colours in the Park Office."], "since": "10.0", "source": "docs/report-10.0 screenshots" },
+        { "h": "Holiday Mode", "p": ["From 1 December to 6 January the rides and My Park can turn into a winter wonderland: snow, lights, festive trees, snowmen, candy-cane rails and Santa hats. Auto mode follows the calendar."], "since": "10.8 and 10.9", "source": "CHANGELOG.md, 10.8 and 10.9" }
+      ]
+    },
+    {
+      "id": "physics", "title": "Physics and the Research Lab", "icon": "atom",
+      "summary": "How the game moves the train, and how to study a ride.",
+      "sections": [
+        { "h": "Same on every device", "p": ["Since 4.1 the physics runs in fixed steps of 1/120 of a second, so a ride behaves the same on a fast computer and a slow phone."], "since": "4.1", "source": "builds/README.md, 4.1" },
+        { "h": "Research Lab", "p": ["Press L for charts of speed, height and G-forces, element lists, ride comparisons and your lap history. The game calls these estimates from a simplified model, not engineering measurements."], "since": "6.0 and 7.2", "source": "10.10.1 build, Research Lab notes" },
+        { "h": "Gravity Lab", "p": ["Ride under Moon, Mars, Earth or Jupiter gravity and feel how the same track changes."], "since": "8.6", "source": "CHANGELOG.md, 8.6" },
+        { "h": "Disaster Mode", "p": ["See what happens when a train goes too fast for the track."], "since": "8.6", "source": "CHANGELOG.md, 8.6" }
+      ]
+    },
+    {
+      "id": "accounts", "title": "Accounts and cloud saves", "icon": "user",
+      "summary": "Optional accounts keep your parks safe across devices.",
+      "sections": [
+        { "h": "Optional", "p": ["You can play without an account. Signing in adds cloud saves so your park follows you to another device."], "since": "10.0", "source": "CHANGELOG.md, 10.0" },
+        { "h": "Parks belong to their account", "p": ["Since 10.9.1 a park belongs to one profile, guest parks and account parks are kept apart, and signing out puts the account's parks away first."], "since": "10.9.1 to 10.10.1", "source": "CHANGELOG.md, 10.9.1 and 10.9.2" },
+        { "h": "Needs a web address", "p": ["Online features need the game to be opened from an https web address, not from a file on your computer."], "since": "10.0", "source": "docs/reports/REPORT-10.0.md" }
+      ]
+    },
+    {
+      "id": "saving", "title": "Saving and backups", "icon": "save",
+      "summary": "Where your progress lives and how to get it back.",
+      "sections": [
+        { "h": "Automatic saving", "p": ["Your park saves itself every few seconds, in this browser."], "since": "7.x", "source": "10.10.1 build, park clock" },
+        { "h": "Atomic saves and backups", "p": ["Saves are written in one checked step, and an untouched backup of older saves is kept. You can restore it from Settings, Saves and backup."], "since": "8.1 and 10.9.1", "source": "CHANGELOG.md, 10.9.1 and 10.10.1 build" },
+        { "h": "Saves in the Time Machine", "p": ["Old versions played in this Hub keep their saves in memory only. They never touch your real saves, and nothing is kept when you leave."], "since": "Hub", "source": "docs/hub/SECURITY.md" }
+      ]
+    },
+    {
+      "id": "mobile", "title": "Phones and tablets", "icon": "phone",
+      "summary": "Coaster Lab is built to work on touch screens.",
+      "sections": [
+        { "h": "Layouts", "p": ["The game has phone layouts in portrait and landscape, tested down to 320 pixels wide."], "since": "10.0", "source": "docs/reports/REPORT-10.0.md" },
+        { "h": "Graphics quality", "p": ["Phones start on a lower graphics quality. You can change it in Settings, along with shadows and advanced effects."], "since": "7.0", "source": "10.10.1 build, Settings" },
+        { "h": "Secret code on a phone", "p": ["There is no keyboard on a phone, so one secret uses taps on the speed dial instead. See the Secrets page."], "since": "7.1", "source": "10.10.1 build, secrets" }
+      ]
+    },
+    {
+      "id": "help", "title": "Troubleshooting", "icon": "help",
+      "summary": "What to try when something goes wrong.",
+      "sections": [
+        { "h": "It runs slowly", "p": ["Lower the graphics quality in Settings, or turn off shadows and advanced effects. Holiday effects also step down by themselves when frames drop."], "since": "7.0 and 10.9", "source": "CHANGELOG.md, 10.9" },
+        { "h": "The game will not start", "p": ["A recovery screen appears with Reload, Try again and Save a copy of my progress, so your saves are never lost to a crash."], "since": "8.1", "source": "builds/README.md, 8.4 and 10.10.1 build" },
+        { "h": "Sign-in or cloud saves do not work", "p": ["Check that you opened the game from its https address and that you are online. Your park is still saved in the browser while offline."], "since": "10.0", "source": "docs/reports/REPORT-10.0.md" },
+        { "h": "Reporting a problem", "p": ["Community bug reports open once their backend has passed a security review. Until then, tell the owner directly."], "since": "Hub", "source": "Hub community page" }
+      ]
+    }
+  ]
+}
