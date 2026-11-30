@@ -14,6 +14,10 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.10.4: sign-up confirm links come back to coastersandbox.com** (2026-11-30, same branch, awaiting owner
+  review): `builds/coaster_sandbox_v10_10_4.html` is 10.10.3 with the sign-up request asking Supabase to send the
+  confirm link back to the page the player signed up on, like password resets already do. Supabase only accepts an
+  address on its Redirect URLs list, otherwise it uses the Site URL (`tools/rebrand/build10104.py`).
 - **10.10.3: the intro trailer says Coaster Sandbox** (2026-11-30, same branch, awaiting owner review):
   `builds/coaster_sandbox_v10_10_3.html` is 10.10.2 with the first-visit trailer and its poster swapped for a
   Coaster Sandbox cut, made without any paid generation: the opening card reads "Coaster Sandbox Pictures", the neon
