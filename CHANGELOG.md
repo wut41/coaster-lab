@@ -13,6 +13,25 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### Game
+- **10.10.4: sign-up confirm links come back to coastersandbox.com** (2026-11-30, same branch, awaiting owner
+  review): `builds/coaster_sandbox_v10_10_4.html` is 10.10.3 with the sign-up request asking Supabase to send the
+  confirm link back to the page the player signed up on, like password resets already do. Supabase only accepts an
+  address on its Redirect URLs list, otherwise it uses the Site URL (`tools/rebrand/build10104.py`).
+- **10.10.3: the intro trailer says Coaster Sandbox** (2026-11-30, same branch, awaiting owner review):
+  `builds/coaster_sandbox_v10_10_3.html` is 10.10.2 with the first-visit trailer and its poster swapped for a
+  Coaster Sandbox cut, made without any paid generation: the opening card reads "Coaster Sandbox Pictures", the neon
+  logo card reads COASTER SANDBOX, and the narrator's "Coaster Lab" line is removed with the music kept. The files sit
+  in the same media library and CDN host as before. Save keys and everything else are unchanged from 10.10.2
+  (`tools/rebrand/build10103.py`).
+- **10.10.2: the game is renamed Coaster Sandbox** (2026-11-29, branch `feature/game-coaster-sandbox-10.10.2`, awaiting
+  owner review): `builds/coaster_sandbox_v10_10_2.html` is 10.10.1 with every player-visible "Coaster Lab" changed to
+  Coaster Sandbox (title, Home Screen name, loading and title screens, top bar, sign-in, credits, menus, messages,
+  share text, watermarks, saved-file names). Save keys, the photo database, the daily-challenge seed, Supabase names
+  and the `app:'Coaster Lab'` tag in exported files are unchanged, so old saves and files keep working; imports accept
+  either name. The neon art logo still reads Coaster Lab, so the title screen uses the text logo until new art exists.
+  Rebuilt from 10.10.1 by `tools/rebrand/build10102.py`. Browser suites not run. Not deployed.
+
 ### Repository
 - **Hub renamed to Coaster Sandbox** (2026-11-29, branch `feature/hub-coaster-playground-brand`, awaiting owner
   review): every Coaster Lab mention in the Hub's pages, titles, meta tags, content and labels now says Coaster
