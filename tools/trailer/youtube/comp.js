@@ -19,12 +19,12 @@ clip('loop', 22, 26, { in: 0.2 }); clip('talon', 26, 30, { in: 0.2 });
 clip('builder', 46, 54, { still: true, z0: 1.0, z1: 1.14 });
 clip('sunset', 54, 62, { in: 0.1 });
 clip('park', 62, 78, { z0: 1.0, z1: 1.1 });
-clip('storm', 78, 82, { in: 0.1 }); clip('citynight', 82, 86, { in: 0.1 }); clip('moon', 86, 90, { in: 0.1 });
+clip('storm', 78, 82, { in: 0.1 }); clip('bg', 82, 86, { in: 0.3 }); clip('moon', 86, 90, { in: 0.1 });
 clip('crash', 90, 97, { in: 0.15 });
 clip('crash', 97, 100, { freeze: true, z0: 1.06, z1: 1.18, gray: true });
 clip('holiday', 100, 110, { in: 0.1 });
 [['hyper', 4.4], ['loop', 1.1], ['talon', 1.2], ['w_rainbow', 0.2], ['crash', 2.4], ['park', 5], ['holiday', 3.2], ['sunset', 2.6],
- ['comet', 0.5], ['storm', 1.3], ['manta', 0.5], ['citynight', 1.3], ['w_nebula', 0.2], ['wolf', 0.5], ['moon', 1.3], ['hyper', 5.6]]
+ ['comet', 0.5], ['storm', 1.3], ['manta', 0.5], ['bg', 3.2], ['w_nebula', 0.2], ['wolf', 0.5], ['moon', 1.3], ['hyper', 5.6]]
   .forEach(([s, i], k) => clip(s, 110 + k, 111 + k, { in: i, z0: 1.04, z1: 1.0 }));
 clip('bg', 126, 142, { speed: 0.6, z0: 1.05, z1: 1.15, dim: 0.5, blur: 3 });
 clip('sunset', 142, 200, { speed: 0.4, in: 0.5, z0: 1.1, z1: 1.2, dim: 0.62, blur: 6 });

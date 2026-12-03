@@ -16,3 +16,6 @@ tests/shots/
 Thumbs.db
 .vscode/
 .idea/
+
+# rendered trailer video (too big for git; upload it to YouTube instead)
+trailer/*.mp4
