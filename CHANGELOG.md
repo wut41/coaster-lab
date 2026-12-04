@@ -14,6 +14,13 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.12.0: easier builder, Rush your own coaster, 👻 ghost, My Park goal tracker** (2026-12-04, branch
+  `feature/10.11.0-rush-mode`, awaiting owner review): ✨ Quick start in the builder (make a coaster in seconds from a
+  style, or start from a classic), a three-step builder coach, ⚡ Rush it on your own coasters (stars and best times, no
+  coins), a ghost of your best Rush run with a live ahead/behind timer, and an always-on My Park goal tracker with Show
+  me buttons. Low quality turns off edge smoothing and smooth mode gets one more step for very weak computers; High is
+  unchanged. Details in [`docs/changes/CHANGES-10.12.md`](docs/changes/CHANGES-10.12.md) and the research in
+  [`docs/changes/RESEARCH-10.12.md`](docs/changes/RESEARCH-10.12.md).
 - **10.11.0: ⚡ Rush mode, simpler title screen, low-end speed-up** (2026-12-04, branch `feature/10.11.0-rush-mode`,
   awaiting owner review): drive the coaster with Boost and Brake, wipe out if you take a red gate too fast, 3 stars and
   a best time on every ride, Daily Rush (2× coins), star milestones (Lightning train, Rush Legend title). Title screen
