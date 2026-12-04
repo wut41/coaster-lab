@@ -14,6 +14,12 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.14.0: My Park builder 2.0** (2026-12-04, branch `feature/10.11.0-rush-mode`, awaiting owner review): 🛤 Connect
+  with a path (one button lays the shortest path from a ride or shop to your paths), 🌡 Needs map (path tiles coloured by
+  how far they are from food, drinks, restrooms, benches, bins or scenery, with Show me and a one-tap fix), 🖌 scenery
+  brush, 🧩 six Quick builds with their own path, ⭐ premium scenery bought with coins in a new My Park tab of the Coin
+  Shop, and My Park quests. Every bulk action is one Undo. Phone build bar and scenery theme chips fixed. No database
+  changes. Details in [`docs/changes/CHANGES-10.14.md`](docs/changes/CHANGES-10.14.md).
 - **10.13.0: home panel, quests, bonus chest and the 🛍 Coin Shop** (2026-12-04, branch `feature/10.11.0-rush-mode`,
   awaiting owner review): the home screen gets a player panel (level, XP, coins, today's quests with Claim, a daily
   bonus chest with a quest streak, weekly countdown) and a Coin Shop with daily deals and new things to save up for
