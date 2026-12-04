@@ -13,6 +13,14 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### Game
+- **10.11.0: ⚡ Rush mode, simpler title screen, low-end speed-up** (2026-12-04, branch `feature/10.11.0-rush-mode`,
+  awaiting owner review): drive the coaster with Boost and Brake, wipe out if you take a red gate too fast, 3 stars and
+  a best time on every ride, Daily Rush (2× coins), star milestones (Lightning train, Rush Legend title). Title screen
+  trimmed to My Park, Ride now, Rush and four everyday cards plus More. Fixes: daily reward popup no longer opens over
+  a new player's first ride, phones/Low/weak computers now get the light riders (Low: 468k → 280k triangles), version
+  badge. Built on 10.10.9. No database or server changes. Details: [`docs/changes/CHANGES-10.11.md`](docs/changes/CHANGES-10.11.md).
+
 ### Repository
 - **Hub renamed to Coaster Sandbox** (2026-11-29, branch `feature/hub-coaster-playground-brand`, awaiting owner
   review): every Coaster Lab mention in the Hub's pages, titles, meta tags, content and labels now says Coaster
