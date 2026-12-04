@@ -14,6 +14,12 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.13.0: home panel, quests, bonus chest and the 🛍 Coin Shop** (2026-12-04, branch `feature/10.11.0-rush-mode`,
+  awaiting owner review): the home screen gets a player panel (level, XP, coins, today's quests with Claim, a daily
+  bonus chest with a quest streak, weekly countdown) and a Coin Shop with daily deals and new things to save up for
+  (8 train looks up to 🪙7,500, Rush ghost colours, titles), plus Rush quests. Fixes: Rush could start inside My Park,
+  the replay quest showed 0/0, and the demo ride behind the home screen paid lap coins while nobody played. Coins stay
+  on the device and only buy looks. Details in [`docs/changes/CHANGES-10.13.md`](docs/changes/CHANGES-10.13.md).
 - **10.12.0: easier builder, Rush your own coaster, 👻 ghost, My Park goal tracker** (2026-12-04, branch
   `feature/10.11.0-rush-mode`, awaiting owner review): ✨ Quick start in the builder (make a coaster in seconds from a
   style, or start from a classic), a three-step builder coach, ⚡ Rush it on your own coasters (stars and best times, no
