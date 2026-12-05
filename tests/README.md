@@ -30,6 +30,7 @@ node t4_corners.js                # optional, slow (~15 min): proves every Daily
 | `t17_parkbuild` | My Park building, round two (1200×800): move, undo, Swan Boats on a lake, the four new stalls, entertainers, the Weekly Park Awards, saving |
 | `t18_coaster_walk` | crowds walking to coasters at top speed, Sandbox and Career: no crash, and the safety net is never needed |
 | `t25_merged` | after the merge: the merged park controls at 320×568, 390×844 and 844×390; a park with merged things opens in 10.0 and comes back; the trailer's host is allowed for pictures and video only |
+| `t27_v10_15_1` | 10.15.1 hotfix (`builds/coaster_sandbox_v10_15_1.html`, each check also run on 10.15.0 for comparison): sign-in links wait for “Is this your account?” before the device's stored sign-in or other tabs change, “Not me” keeps the player's own sign-in, password-reset links, failed links show the game's own words, the bug reporter's wording, and hostile parks, cloud answers, zip bombs and unpinned server code |
 | `t17_trailer` | the first-visit trailer: plays once, Skip, remembered, Watch again, a video that can't load |
 | `t19_streak_logic` | daily streak rules in plain node: days in a row, the freeze, a broken streak, clock set back, DST, the reward ladder, week bonus, mystery item, Inferno skin |
 | `t19_streak_dom` | daily streak popup, HUD chip and title card in jsdom: opening by itself (never over the trailer, a first visit's title screen or a dialog), claiming, rewards, the switch |
