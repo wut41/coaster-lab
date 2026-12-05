@@ -1,4 +1,4 @@
-# V10.16.0 build: Jake's 10.15.1 file (his sign-in link fix M1/L3 kept as he made it) + the rest of the 10.15.1 review
+# V10.16.0 build: the owner's 10.15.1 file (its sign-in link fix M1/L3 kept as it was made) + the rest of the 10.15.1 review
 # fixes (exact-file CSP, bug report device info off by default, Privacy note, 8-character new passwords) + src/v1160.js
 # (My Park graphics: new ride models, eased ride motion, grass, paths and ride plazas; Track Builder 7: coaster
 # tutorials, tools and fixes). Usage: python3 build16.py base.html out.html [--selfhost]
@@ -29,7 +29,7 @@ if SELF:
     rep('"integrity":{"' + TJS + '"', '"integrity":{"./three-0.160.0.module.js"')
 # ---- new passwords need 8 characters in the field too (the account server rule); old 6-letter passwords still sign in
 rep('autocomplete="${ac}" minlength="6"', 'autocomplete="${ac}" minlength="${ac === \'new-password\' ? 8 : 6}"')
-# ---- L9: device details in a bug report are off until the player ticks the box (Jake's wording about the random id stays)
+# ---- L9: device details in a bug report are off until the player ticks the box (the owner's wording about the random id stays)
 rep('<input type="checkbox" id="bug105D" checked><span>Include device info', '<input type="checkbox" id="bug105D"><span>Include device info (helps us fix it)')
 rep("<p class=\"bgP\">Please don't write your email, password or other personal details here.</p>",
     "<p class=\"bgP\">Please don't write your email, password or other personal details here. Reports never include your name, email or account.</p>")
