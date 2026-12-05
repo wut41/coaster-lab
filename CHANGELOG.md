@@ -14,6 +14,11 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.15.1: safer sign-in links** (2026-12-05, branch `claude/inspiring-fermat-r4a5wy`, awaiting review; builds on
+  10.15.0): a sign-in or password-reset link no longer replaces the device's stored sign-in, or changes other open tabs,
+  until the player answers "Is this your account?". "Not me" keeps the player signed in as themselves. Failed links show
+  the game's own message, never the link's text, and the bug reporter lists everything a report sends. No database
+  changes. Details in [`docs/changes/CHANGES-10.15.1.md`](docs/changes/CHANGES-10.15.1.md).
 - **10.15.0: My Park looks finished, and a coach that teaches by doing** (2026-12-04, branch `feature/10.11.0-rush-mode`,
   awaiting owner review): each of the six shops and facilities has its own detailed 3D building (giant burger, giant cup,
   ice cream cart with parasol, souvenir house with balloons, restrooms, info kiosk), new trees, flower beds, benches,
