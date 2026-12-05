@@ -14,6 +14,13 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.15.1: security fixes** (2026-12-05, branch `feature/10.11.0-rush-mode`, awaiting owner review): a sign-in or
+  reset link for a different account now asks "Is this your account?" before switching; link errors show the game's own
+  words; bug reports leave device info out unless ticked; Settings has a Privacy section with a button to stop the play
+  counter; new passwords need 8 characters; a tighter page security policy; the website copy hosts three.js itself;
+  hosting headers forbid framing and require HTTPS. The live database migrations since 2026-11-27 are now recorded in
+  `supabase/tests/03_live_2026-12-05.sql` (secrets left out) with tests; two database changes are prepared in
+  `supabase/proposed/` and not applied. Details in [`docs/changes/CHANGES-10.15.1.md`](docs/changes/CHANGES-10.15.1.md).
 - **10.15.0: My Park looks finished, and a coach that teaches by doing** (2026-12-04, branch `feature/10.11.0-rush-mode`,
   awaiting owner review): each of the six shops and facilities has its own detailed 3D building (giant burger, giant cup,
   ice cream cart with parasol, souvenir house with balloons, restrooms, info kiosk), new trees, flower beds, benches,
