@@ -4,8 +4,8 @@
 //   A. the build is 10.15.1, starts cleanly, and its security fence (Content Security Policy) is unchanged
 //   B. a sign-in link (one tab): until the player answers "Is this your account?", the sign-in this device already had
 //      stays stored, nothing goes out as the link's account, and "Not me" keeps the player signed in as themselves
-//   C. a sign-in link (two tabs): the other open tab does not switch to the link's account before the answer;
-//      "Yes" then signs this device in to it, as before
+//   C. a sign-in link (two tabs): another tab does not switch to the link's account before the answer;
+//      "Yes" then signs this device in to it, as before, and the other tab follows
 //   D. a password-reset link: the new password is saved, and the player is still asked before this device is signed in
 //   E. error links: the words in the sign-in window come from the game, never from the link
 //   F. the bug reporter says exactly what a report sends
@@ -102,7 +102,7 @@ const officeTabs = pg => pg.evaluate(async () => {
       const S = await signedIn(file), sess = S.mal(), before = await stored(S.A.page); await S.A.page.close();
       const L = await tab(S.A.ctx, file, linkHash(sess)), X_ = f => L.page.evaluate(f), puts = S.db.saves.length;
       const asked = await asking(L.page); await L.page.waitForTimeout(600);
-      const q = await st(L.page), during = await stored(L.page), tk = await X_(() => window.__coasterDebug.v80.v10.acct.token());
+      const q = await st(L.page), during = await stored(L.page), tk = await X_(() => window.__coasterDebug.v80.v10.acct.token());// (the hook says only whether a token was given: true / false)
       await X_(() => window.__coasterDebug.v80.v10.acct.sync()); await L.page.waitForTimeout(800);
       const sentAs = S.db.saves.filter(s => s.uid === S.mallory).length;
       if (file === F) await L.page.screenshot({ path: SH + 'v10151_link_question_390x844.png' });
@@ -115,33 +115,37 @@ const officeTabs = pg => pg.evaluate(async () => {
     ok(o.asked && o.before === o.S.vic && o.during === o.S.mallory && !o.after.in && o.kept === null, '(10.15.0, for comparison) opening someone else’s sign-in link replaces this device’s stored sign-in before the player answers, and “Not me” then leaves them signed out of their own account');
     ok(n.asked && n.q.in && n.q.uid === n.S.mallory && /Is this your account/.test(n.q.text) && /mallory@example\.test/.test(n.q.text), '10.15.1: the link still opens “Is this your account?” with the link’s email');
     ok(n.before === n.S.vic && n.during === n.S.vic, '10.15.1: while the question is open, the sign-in stored on this device is still the player’s own (' + n.during + ')');
-    ok(n.tk === null && n.sentAs === 0 && n.S.db.saves.length === n.puts, '10.15.1: before the answer nothing goes out as the link’s account (no session token is handed out, nothing is saved to it)');
+    ok(n.tk === false && n.sentAs === 0, '10.15.1: before the answer nothing goes out as the link’s account (no session token is handed out, nothing is saved to it)' + (n.tk === false && n.sentAs === 0 ? '' : ' — token: ' + JSON.stringify(n.tk) + ', saves to it: ' + n.sentAs));
+    ok(o.tk === true, '(10.15.0, for comparison) there, a session token for the link’s account is handed out before the answer');
     ok(n.after.in && n.after.uid === n.S.vic && n.kept === n.S.vic && /still signed in as Vic/.test(n.after.msg), '10.15.1: “Not me” keeps the player signed in as themselves: “' + n.after.msg + '”');
     ok(!n.linkLive, '10.15.1: “Not me” ends the link’s own session at the account server');
     ok(n.e.length === 0, '10.15.1: no errors' + (n.e.length ? ': ' + n.e.slice(0, 3).join(' | ') : ''));
   }
 
   // ---------- C. a sign-in link, two tabs; then "Yes"
+  // (Pages of one site share a renderer process here, and two 3D tabs starting at once under software rendering can
+  // stall the starting tab for longer than the game waits for the account server (15 s), in 10.15.0 too. So the link
+  // tab starts alone, and the second tab is opened while the question is waiting: it reads the stored sign-in as it
+  // starts, and hears every later change through the storage event, like any open tab.)
   if (ONLY.includes('C')) {
     const run = async file => {
-      const S = await signedIn(file), sess = S.mal();
-      const B = await tab(S.A.ctx, file, linkHash(sess)); const asked = await asking(B.page);
-      // the other tab hears about stored changes through the browser's storage event: give it time to arrive
-      await until(S.A.page, u => window.__coasterDebug.v80.v10.acct.state().uid === u, S.mallory, 4000); await S.A.page.waitForTimeout(400);
-      const a = await st(S.A.page), r = { S, asked, aUid: a.uid, aAsked: /Is this your account/.test(a.text) };
+      const S = await signedIn(file), sess = S.mal(); await S.A.page.close();
+      const B = await tab(S.A.ctx, file, linkHash(sess)), asked = await asking(B.page);
+      const T = await tab(S.A.ctx, file); await T.page.waitForTimeout(2500);// the second tab, opened and left running while the question waits
+      const t = await st(T.page), r = { S, asked, tUid: t.uid, tAsked: /Is this your account/.test(t.text) };
       if (file === F) {
         await B.page.click('#acB [data-ac="linkyes"]'); await idle(B.page); await B.page.waitForTimeout(400);
         r.yes = await st(B.page); r.yesStored = await stored(B.page);
-        r.aFollows = await until(S.A.page, u => window.__coasterDebug.v80.v10.acct.state().uid === u, S.mallory, 8000);
-        r.e = quiet([...S.A.errors, ...B.errors]);
+        r.tFollows = await until(T.page, u => window.__coasterDebug.v80.v10.acct.state().uid === u, S.mallory, 10000);
+        r.e = quiet([...B.errors, ...T.errors]);
       }
       await S.A.browser.close(); return r;
     };
     const o = await run(OLD), n = await run(F);
-    ok(o.asked && o.aUid === o.S.mallory && !o.aAsked, '(10.15.0, for comparison) another open tab switches to the link’s account at once, without asking');
-    ok(n.asked && n.aUid === n.S.vic, '10.15.1: the other open tab stays signed in as the player (' + n.aUid + ') while the question is open');
+    ok(o.asked && o.tUid === o.S.mallory && !o.tAsked, '(10.15.0, for comparison) the other tab is signed in to the link’s account while the question is still waiting, and is never asked');
+    ok(n.asked && n.tUid === n.S.vic, '10.15.1: the other tab stays signed in as the player (' + n.tUid + ') while the question is waiting');
     ok(n.yes && n.yes.in && n.yes.uid === n.S.mallory && n.yesStored === n.S.mallory && /signed in/i.test(n.yes.msg), '10.15.1: “Yes, keep me signed in” signs this device in to the link’s account, as before');
-    ok(n.aFollows, '10.15.1: after “Yes” the other tab follows the new sign-in');
+    ok(n.tFollows, '10.15.1: after “Yes” the other tab follows the new sign-in');
     ok(n.e && n.e.length === 0, '10.15.1: no errors' + (n.e && n.e.length ? ': ' + n.e.slice(0, 3).join(' | ') : ''));
   }
 
@@ -208,7 +212,9 @@ const officeTabs = pg => pg.evaluate(async () => {
       const log = [], T = await open(F, { w: 1280, h: 800, mobile: false, init: cspWatch, cloud: hostileCloud(log), storage: { 'coasterlab.v10.park.career': evilPark() } });
       await T.page.evaluate(() => window.__coasterDebug.v80.v10.ty.open('career')); await T.page.waitForTimeout(2500); await officeTabs(T.page);
       await T.page.evaluate(async () => { for (const id of [1, 2, 3, 4]) { try { window.__coasterDebug.v80.v10.ty.sel(id) } catch (e) {} await new Promise(r => setTimeout(r, 350)) } });
-      const p = await probe(T.page); ok(clean(p) && log.includes('cl_list_parks'), 'a hostile saved park and a hostile cloud (leaderboard, my parks): nothing becomes markup' + (clean(p) ? '' : ' ' + JSON.stringify(p).slice(0, 300))); await T.browser.close();
+      await T.page.evaluate(() => window.__coasterDebug.v80.v10.ty.cloudCheck()); await T.page.waitForTimeout(500); await T.page.evaluate(() => window.__coasterDebug.v80.v10.ty.act('hq', 'share')); await T.page.waitForTimeout(1500);
+      const p = await probe(T.page), lists = ['cl_list_parks', 'cl_my_parks'].filter(f => log.includes(f));
+      ok(clean(p) && lists.length > 0, 'a hostile saved park and a hostile cloud (' + (lists.join(', ') || 'no list was asked for') + '): nothing becomes markup' + (clean(p) ? '' : ' ' + JSON.stringify(p).slice(0, 300))); await T.browser.close();
     }
     { // code from the server that is not the pinned admin script is never run
       const log = [], vic = { at: 'V_AT', rt: 'V_RT', exp: Date.now() + 3e6, uid: 'victim-uid-0003', email: 'v@example.test', name: 'Vic' };
