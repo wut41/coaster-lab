@@ -13,6 +13,52 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### Game
+- **10.16.0: 3D rides, park graphics, Track Builder lessons** (2026-12-05, branch `feature/10.11.0-rush-mode`, awaiting
+  owner review): new 3D models for all seven flat rides with smooth start and stop, paved ride plazas, seamless paths
+  with kerbs, striped lawns; Track Builder gets 5 step-by-step coaster lessons and a piece search. Low graphics uses 27%
+  fewer draw calls. Built on the owner's 10.15.1 file and keeps its security fixes. See
+  [`docs/changes/CHANGES-10.16.0.md`](docs/changes/CHANGES-10.16.0.md).
+- **10.15.1: security fixes** (2026-12-05, branch `feature/10.11.0-rush-mode`, awaiting owner review): a sign-in or
+  reset link for a different account now asks "Is this your account?" before switching; link errors show the game's own
+  words; bug reports leave device info out unless ticked; Settings has a Privacy section with a button to stop the play
+  counter; new passwords need 8 characters; a tighter page security policy; the website copy hosts three.js itself;
+  hosting headers forbid framing and require HTTPS. The live database migrations since 2026-11-27 are now recorded in
+  `supabase/tests/03_live_2026-12-05.sql` (secrets left out) with tests; two database changes are prepared in
+  `supabase/proposed/` and not applied. Details in [`docs/changes/CHANGES-10.15.1.md`](docs/changes/CHANGES-10.15.1.md).
+- **10.15.0: My Park looks finished, and a coach that teaches by doing** (2026-12-04, branch `feature/10.11.0-rush-mode`,
+  awaiting owner review): each of the six shops and facilities has its own detailed 3D building (giant burger, giant cup,
+  ice cream cart with parasol, souvenir house with balloons, restrooms, info kiosk), new trees, flower beds, benches,
+  lamps, bins and fountain, carousel horses, a see-through preview of the real model while placing, shops that face the
+  path, and the 🎓 Park Coach: a 7-step hands-on tutorial that points at the button to press and a mistake spotter with
+  one-tap fixes. Low quality draws 15% fewer triangles than 10.14 with shops in view. No database changes. Details in
+  [`docs/changes/CHANGES-10.15.md`](docs/changes/CHANGES-10.15.md).
+- **10.14.0: My Park builder 2.0** (2026-12-04, branch `feature/10.11.0-rush-mode`, awaiting owner review): 🛤 Connect
+  with a path (one button lays the shortest path from a ride or shop to your paths), 🌡 Needs map (path tiles coloured by
+  how far they are from food, drinks, restrooms, benches, bins or scenery, with Show me and a one-tap fix), 🖌 scenery
+  brush, 🧩 six Quick builds with their own path, ⭐ premium scenery bought with coins in a new My Park tab of the Coin
+  Shop, and My Park quests. Every bulk action is one Undo. Phone build bar and scenery theme chips fixed. No database
+  changes. Details in [`docs/changes/CHANGES-10.14.md`](docs/changes/CHANGES-10.14.md).
+- **10.13.0: home panel, quests, bonus chest and the 🛍 Coin Shop** (2026-12-04, branch `feature/10.11.0-rush-mode`,
+  awaiting owner review): the home screen gets a player panel (level, XP, coins, today's quests with Claim, a daily
+  bonus chest with a quest streak, weekly countdown) and a Coin Shop with daily deals and new things to save up for
+  (8 train looks up to 🪙7,500, Rush ghost colours, titles), plus Rush quests. Fixes: Rush could start inside My Park,
+  the replay quest showed 0/0, and the demo ride behind the home screen paid lap coins while nobody played. Coins stay
+  on the device and only buy looks. Details in [`docs/changes/CHANGES-10.13.md`](docs/changes/CHANGES-10.13.md).
+- **10.12.0: easier builder, Rush your own coaster, 👻 ghost, My Park goal tracker** (2026-12-04, branch
+  `feature/10.11.0-rush-mode`, awaiting owner review): ✨ Quick start in the builder (make a coaster in seconds from a
+  style, or start from a classic), a three-step builder coach, ⚡ Rush it on your own coasters (stars and best times, no
+  coins), a ghost of your best Rush run with a live ahead/behind timer, and an always-on My Park goal tracker with Show
+  me buttons. Low quality turns off edge smoothing and smooth mode gets one more step for very weak computers; High is
+  unchanged. Details in [`docs/changes/CHANGES-10.12.md`](docs/changes/CHANGES-10.12.md) and the research in
+  [`docs/changes/RESEARCH-10.12.md`](docs/changes/RESEARCH-10.12.md).
+- **10.11.0: ⚡ Rush mode, simpler title screen, low-end speed-up** (2026-12-04, branch `feature/10.11.0-rush-mode`,
+  awaiting owner review): drive the coaster with Boost and Brake, wipe out if you take a red gate too fast, 3 stars and
+  a best time on every ride, Daily Rush (2× coins), star milestones (Lightning train, Rush Legend title). Title screen
+  trimmed to My Park, Ride now, Rush and four everyday cards plus More. Fixes: daily reward popup no longer opens over
+  a new player's first ride, phones/Low/weak computers now get the light riders (Low: 468k → 280k triangles), version
+  badge. Built on 10.10.9. No database or server changes. Details: [`docs/changes/CHANGES-10.11.md`](docs/changes/CHANGES-10.11.md).
+
 ### Repository
 - **Hub renamed to Coaster Sandbox** (2026-11-29, branch `feature/hub-coaster-playground-brand`, awaiting owner
   review): every Coaster Lab mention in the Hub's pages, titles, meta tags, content and labels now says Coaster

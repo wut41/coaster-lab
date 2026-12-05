@@ -1,0 +1,31 @@
+# V10.11.0 build: V10.10.9 + src/v1110.js (inserted before the final requestAnimationFrame(animate)) + src/v1110.css
+import sys, hashlib, pathlib
+here = pathlib.Path(__file__).parent
+src, out = sys.argv[1], sys.argv[2]
+s = open(src, encoding='utf-8').read()
+def rep(a, b, n=1):
+    global s
+    c = s.count(a)
+    if c != n: raise SystemExit(f'expected {n} of {a!r}, found {c}')
+    s = s.replace(a, b)
+rep('<b>Coaster Sandbox<em>10.8</em></b>', '<b>Coaster Sandbox<em>10.11</em></b>')
+rep("__coasterDebug={version:'10.10.9'", "__coasterDebug={version:'10.11.0'")
+rep("const BUG1105={v:'10.10.9'", "const BUG1105={v:'10.11.0'")
+rep("const PLAY1106={v:'10.10.9'", "const PLAY1106={v:'10.11.0'")
+# 10.11 bug fix: the daily-reward popup opened ~6 s into a new player's first ride, over the moving train.
+# Now it waits until the train is back in the station (or the ride is paused), and never shows during Rush.
+rep("if (document.visibilityState === 'hidden') return 'hidden';", "if (document.visibilityState === 'hidden') return 'hidden';\n    if (b.contains('ru1110') || (document.getElementById('ru1110M') && !document.getElementById('ru1110M').hidden)) return 'rush';\n    if (typeof startOpen !== 'undefined' && !startOpen && typeof playing !== 'undefined' && playing && !editing && !(typeof TY !== 'undefined' && TY.on) && s > 8 && s < L - BR) return 'riding';")
+js = (here / 'v1110.js').read_text(encoding='utf-8')
+css = (here / 'v1110.css').read_text(encoding='utf-8')
+if '</script' in js.lower(): raise SystemExit('script end tag in js')
+rush = (here / 'v1110_rush.js').read_text(encoding='utf-8')
+if '</script' in rush.lower(): raise SystemExit('script end tag in rush js')
+early = (here / 'v1110_early.js').read_text(encoding='utf-8')
+if '</script' in early.lower(): raise SystemExit('script end tag in early js')
+rep('\nbuildMenu();selectRide(0);window.__v7ready=true;', '\n' + early + '\nbuildMenu();selectRide(0);window.__v7ready=true;')
+anchor = '// ---- [end 107_pov.js]\nrequestAnimationFrame(animate);\n'
+rep(anchor, '// ---- [end 107_pov.js]\n' + js + '\n' + rush + '\nrequestAnimationFrame(animate);\n')
+i = s.find('</style>')
+s = s[:i] + '\n/* ---- V10.11.0 */\n' + css + '\n' + s[i:]
+open(out, 'w', encoding='utf-8').write(s)
+print(out, len(s), hashlib.sha256(s.encode()).hexdigest())

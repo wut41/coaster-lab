@@ -1,0 +1,11 @@
+import { serve, context, page, sleep } from './h.mjs';
+const file='/home/user/work/build.html';
+const srv = await serve(() => file);
+const ctx = await context({ w:1366, h:768, seed: { 'coasterlab.v7.quality': JSON.stringify('low') } });
+const { pg, errs } = await page(ctx, srv);
+await sleep(1500);
+await pg.evaluate(()=>{try{closeStart()}catch(e){} document.querySelector('#start')&&(document.querySelector('#start').hidden=true)});
+const r = await pg.evaluate(() => { try{return window.__coasterDebug.rush.audit()}catch(e){return String(e.stack)} });
+console.log(typeof r==='string'?r:r.map(x=>JSON.stringify(x)).join('\n'));
+console.log('ERRS', errs.join('\n'));
+process.exit(0);

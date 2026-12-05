@@ -4,7 +4,8 @@
 #   bash supabase/tests/run.sh payments  # the same, then the PROPOSED purchases design in docs/payments (design only:
 #                                        # it is not a migration and is never applied to the real project)
 # Needs PostgreSQL 14 or newer installed locally (initdb, postgres, psql). The real project runs PostgreSQL 17.
-# Order: Supabase stand-in → the live project as of 2026-11-27 (01 + 02) → its tests (05) → the repository migrations → their tests (10).
+# Order: Supabase stand-in → the live project as of 2026-11-27 (01 + 02) → its tests (05) → the repository migrations → their tests (10)
+# → the live migrations to 2026-12-05 (03) → their tests (06).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; MIG="$HERE/../migrations"
 PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
@@ -35,6 +36,22 @@ echo "$RES" | grep -E 'NOTICE:  (PASS|FAIL)' | sed -E 's/^.*NOTICE:  //'
 if [ $RC -ne 0 ]; then echo "FAIL the test script stopped early:"; echo "$RES" | grep -v 'NOTICE:  PASS' | tail -15; fi
 P=$(echo "$RES" | grep -c 'NOTICE:  PASS'); F=$(echo "$RES" | grep -c 'NOTICE:  FAIL'); [ $RC -ne 0 ] && F=$((F+1))
 P=$((P+1+PP)); F=$((F+PF))
+# the live project as of 2026-12-05 (the migrations after 10.0 + 10.1, secrets left out) and its tests
+echo "--- live migrations 2026-11-27 to 2026-12-05"
+step "live migrations to 2026-12-05" "$HERE/03_live_2026-12-05.sql"
+ARES="$("${PSQL[@]}" -f - < "$HERE/06_admin_tests.sql" 2>&1)"; ARC=$?
+echo "$ARES" | grep -E 'NOTICE:  (PASS|FAIL|INFO)' | sed -E 's/^.*NOTICE:  //'
+if [ $ARC -ne 0 ]; then echo "FAIL the 2026-12-05 test script stopped early:"; echo "$ARES" | grep -v 'NOTICE:  PASS' | tail -15; F=$((F+1)); fi
+P=$((P + $(echo "$ARES" | grep -c 'NOTICE:  PASS'))); F=$((F + $(echo "$ARES" | grep -c 'NOTICE:  FAIL')))
+# proposals that wait for the owner's yes (supabase/proposed, not migrations): each is applied twice, then tested
+for n in 10_15_1_reserved_names 10_15_1_admin_two_step; do
+  echo "--- proposed $n (not applied to production)"
+  step "$n.sql" "$HERE/../proposed/$n.sql"; step "$n.sql (second run)" "$HERE/../proposed/$n.sql"
+  ARES="$("${PSQL[@]}" -f - < "$HERE/../proposed/${n}_tests.sql" 2>&1)"; ARC=$?
+  echo "$ARES" | grep -E 'NOTICE:  (PASS|FAIL|INFO)' | sed -E 's/^.*NOTICE:  //'
+  if [ $ARC -ne 0 ]; then echo "FAIL the $n test script stopped early:"; echo "$ARES" | grep -v 'NOTICE:  PASS' | tail -15; F=$((F+1)); fi
+  P=$((P + $(echo "$ARES" | grep -c 'NOTICE:  PASS'))); F=$((F + $(echo "$ARES" | grep -c 'NOTICE:  FAIL')))
+done
 if [ "${1:-}" = "payments" ]; then
   PAY="$HERE/../../docs/payments"; echo; echo "--- proposed purchases design (docs/payments, not a migration)"
   step "proposed_schema.sql" "$PAY/proposed_schema.sql"; step "proposed_schema.sql (second run)" "$PAY/proposed_schema.sql"; echo "PASS the proposed schema can be run a second time"; P=$((P+1))
