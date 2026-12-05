@@ -14,6 +14,13 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.15.0: My Park looks finished, and a coach that teaches by doing** (2026-12-04, branch `feature/10.11.0-rush-mode`,
+  awaiting owner review): each of the six shops and facilities has its own detailed 3D building (giant burger, giant cup,
+  ice cream cart with parasol, souvenir house with balloons, restrooms, info kiosk), new trees, flower beds, benches,
+  lamps, bins and fountain, carousel horses, a see-through preview of the real model while placing, shops that face the
+  path, and the 🎓 Park Coach: a 7-step hands-on tutorial that points at the button to press and a mistake spotter with
+  one-tap fixes. Low quality draws 15% fewer triangles than 10.14 with shops in view. No database changes. Details in
+  [`docs/changes/CHANGES-10.15.md`](docs/changes/CHANGES-10.15.md).
 - **10.14.0: My Park builder 2.0** (2026-12-04, branch `feature/10.11.0-rush-mode`, awaiting owner review): 🛤 Connect
   with a path (one button lays the shortest path from a ride or shop to your paths), 🌡 Needs map (path tiles coloured by
   how far they are from food, drinks, restrooms, benches, bins or scenery, with Show me and a one-tap fix), 🖌 scenery
