@@ -14,6 +14,11 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 ## [Unreleased]
 
 ### Game
+- **10.16.0: 3D rides, park graphics, Track Builder lessons** (2026-12-05, branch `feature/10.11.0-rush-mode`, awaiting
+  owner review): new 3D models for all seven flat rides with smooth start and stop, paved ride plazas, seamless paths
+  with kerbs, striped lawns; Track Builder gets 5 step-by-step coaster lessons and a piece search. Low graphics uses 27%
+  fewer draw calls. Built on the owner's 10.15.1 file and keeps its security fixes. See
+  [`docs/changes/CHANGES-10.16.0.md`](docs/changes/CHANGES-10.16.0.md).
 - **10.15.1: security fixes** (2026-12-05, branch `feature/10.11.0-rush-mode`, awaiting owner review): a sign-in or
   reset link for a different account now asks "Is this your account?" before switching; link errors show the game's own
   words; bug reports leave device info out unless ticked; Settings has a Privacy section with a button to stop the play
