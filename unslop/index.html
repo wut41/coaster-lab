@@ -24108,4 +24108,47 @@ html body #hp1130 .hpQs .hpQ:last-child{background:var(--u2)!important;backgroun
 html body #hp1130 .hpQs *:not(b):not(small):not(i):not(em){color:inherit}
 html body #hp1130 .hpQs>*:last-child,html body #hp1130 .hpQs>*:last-child *{color:var(--ut2)!important;font-weight:400!important}
 </style>
+<style id="unslop-color">
+html body #start .cta.cta{--h:#8a8b92;background:linear-gradient(100deg,color-mix(in srgb,var(--h) 26%,rgba(20,21,24,.9)) 0,rgba(20,21,24,.88) 70%)!important;border-color:color-mix(in srgb,var(--h) 34%,transparent)!important;padding-left:68px!important}
+html body #start .cta.cta:hover{background:linear-gradient(100deg,color-mix(in srgb,var(--h) 36%,rgba(26,27,30,.92)) 0,rgba(26,27,30,.9) 75%)!important;border-color:color-mix(in srgb,var(--h) 55%,transparent)!important}
+html body #start .cta.cta .uic{left:16px;width:36px;height:36px;padding:8px;box-sizing:border-box;border-radius:10px;background:var(--h);color:#121316}
+html body #start .cta.cta small{color:color-mix(in srgb,var(--h) 30%,#9a9ba2)!important}
+html body #start .cta.ty10cta{--h:#ff9f43}
+html body #start .cta.rush1110cta{--h:#ff6b3d}
+html body #start .cta.stk10cta{--h:#ffc233}
+html body #start .cta.yt1162cta{--h:#ff5a7a}
+html body #start .cta.sk85{--h:#a78bfa}
+html body #start .cta[data-u=list]{--h:#4cb4ff}
+html body #start .cta[data-u=wrench]{--h:#34d1a6}
+html body #start .cta.cta.more1110cta{--h:#8a8b92;padding-left:20px!important}
+html body #start .cta.cta.go.go{background:var(--uac)!important;border-color:transparent!important}
+html body #start .cta.cta.go.go:hover{background:#ffcd52!important}
+html body #start .cta.cta.go.go .uic{background:#1a1406;color:#ffc233}
+html body #start .cta.cta.go.go small{color:rgba(26,20,6,.7)!important}
+html body #start .cta b i{color:#ff6b3d!important;border-color:rgba(255,107,61,.5)!important}
+html body #start #stRides button i{width:10px!important;height:10px!important}
+html body #start #stRides button.on{border-color:currentColor!important}
+html body #hp1130 .hpQ>i{display:grid!important;place-items:center;width:28px;height:28px;border-radius:8px;font-size:0}
+html body #hp1130 .hpQ{grid-template-columns:28px 1fr auto!important}
+html body #hp1130 .hpQ>i svg{width:16px;height:16px;color:#121316}
+html body #hp1130 .hpQ:nth-child(1)>i{background:#4cb4ff}
+html body #hp1130 .hpQ:nth-child(2)>i{background:#ffc233}
+html body #hp1130 .hpQ:nth-child(3)>i{background:#a78bfa}
+html body #hp1130 .hpQ:nth-child(4)>i{background:#ff5a7a}
+html body #hp1130 .hpShop{--h:#ffc233;background:linear-gradient(100deg,rgba(255,194,51,.22),rgba(20,21,24,.88) 70%)!important;border-color:rgba(255,194,51,.35)!important}
+html body #hp1130 .hpLv.hpLv{background:#ffc233!important}
+html body #hp1130 .hpLv b,html body #hp1130 .hpLv small{color:#1a1406!important}
+</style>
+<script>
+(()=>{const Q=['<path d="M4 14a8 8 0 0 1 16 0M12 14v6a2 2 0 0 0 4 0"/>','<path d="M3 20c3-10 6-14 9-14s4 6 9 14"/>','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 6l2 4M14 6l2 4"/>','<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/>'];
+const t=()=>{document.querySelectorAll('#start .cta').forEach(c=>{const s=c.querySelector('.uic');if(s&&!c.dataset.u){const b=(c.querySelector('b')||c).textContent;c.dataset.u=/All rides/.test(b)?'list':/^\s*Build/.test(b)?'wrench':'x'}});
+document.querySelectorAll('#hp1130 .hpQ').forEach((q,i)=>{const e=q.querySelector(':scope>i');if(e&&!e.querySelector('svg'))e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+Q[i%4]+'</svg>'})};
+setInterval(t,500);addEventListener('load',t)})();
+</script>
+<style>
+html body #hp1130 .hpQ>i svg,html body #hp1130 .hpQ>i svg *{stroke:#121316!important;color:#121316!important;fill:none!important}
+html body #hp1130 .hpLv.hpLv,html body #hp1130 .hpLv.hpLv::before,html body #hp1130 .hpLv.hpLv::after{background:#ffc233!important;background-image:none!important;box-shadow:none!important;border-color:transparent!important}
+html body #hp1130 .hpLv.hpLv::before,html body #hp1130 .hpLv.hpLv::after{display:none!important}
+html body #hp1130 .hpShop.hpShop{background:linear-gradient(100deg,color-mix(in srgb,#ffc233 24%,#16171a) 0,#16171a 70%)!important;opacity:1}
+</style>
 </body></html>
