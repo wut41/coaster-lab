@@ -887,7 +887,7 @@ function idle(c, t, amt = 1) { const ph = c.i * 1.37; c.torso.scale.y = 1 + 0.01
 function holdPillow(c) { armPose(c, [-1.05, 0, 0.32], [-1.05, 0, -0.32]); }
 function sleepPose(c, t) { c.neck.rotation.x = 0.5 + 0.04 * Math.sin(t * 2 + c.i); c.torso.rotation.x = 0.1; armPose(c, [0.05, 0, 0.12], [0.05, 0, -0.12]); c.setFace('sleep'); }
 function lieInBed(c, face = 'awake') {
-  c.root.visible = true; c.root.position.set(B.x, 0.93, B.z + 1.5); c.root.rotation.set(-Math.PI / 2, 0, 0);
+  c.root.visible = true; c.root.position.set(B.x, 0.80, B.z + 1.5); c.torso.scale.set(1, 1, 1); c.root.rotation.set(-Math.PI / 2, 0, 0);
   armPose(c, [0, 0, 0.05], [0, 0, -0.05]); c.setFace(face); c.neck.rotation.x = 0;
 }
 const MORNING_ROWS = []; for (let r = 0; r < 5; r++) for (let k = 0; k < 3; k++) MORNING_ROWS.push(V(-1.5 + k * 1.5 + (r % 2) * 0.25, 0, -20.3 + r * 1.3));
