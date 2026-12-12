@@ -1,0 +1,7 @@
+{
+  "name": "in-this-town-nobody-sleeps",
+  "private": true,
+  "type": "commonjs",
+  "description": "25s vertical short: In this town, nobody sleeps. three.js scene rendered frame-by-frame in headless Chromium.",
+  "dependencies": { "three": "0.170.0" }
+}
