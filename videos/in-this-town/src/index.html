@@ -10,7 +10,7 @@
   #stage { position: relative; width: 540px; height: 960px; overflow: hidden; }
   canvas#gl { position: absolute; inset: 0; width: 540px; height: 960px; display: block; }
   .layer { position: absolute; inset: 0; pointer-events: none; }
-  #vignette { background: radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,12,.55) 100%); }
+  #vignette { background: radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,12,.3) 100%); }
   #flash { background: #fff; opacity: 0; }
   #black { background: #000; opacity: 0; }
 
@@ -29,6 +29,10 @@
   .tag { font-family: 'Mont'; font-weight: 900; font-size: 26px; background: rgba(10,12,30,.72); color: #fff; padding: 8px 16px;
          border-radius: 14px; -webkit-text-stroke: 0; text-shadow: none; border: 2px solid rgba(255,255,255,.15); letter-spacing: 1px; }
   .tag b { color: #ff4d6d; }
+  .huss.gold { color: #ffd60a; -webkit-text-stroke: 9px #111; text-shadow: 0 7px 0 #111, 0 0 40px rgba(255,214,10,.55); }
+  #spk { position: absolute; left: 0; right: 0; top: 556px; text-align: center; }
+  #spk span { display: inline-block; font-family: 'Mont'; font-weight: 900; font-size: 18px; color: #111; padding: 4px 12px;
+              border-radius: 10px; border: 3px solid #111; letter-spacing: 1.5px; transform: rotate(-3deg); }
   #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
   #end .t1 { font-family: 'Lucky'; font-size: 104px; color: #ffd60a; -webkit-text-stroke: 9px #111; paint-order: stroke fill;
              text-shadow: 0 8px 0 #111, 0 0 50px rgba(255,214,10,.45); }
@@ -44,9 +48,9 @@
   <canvas id="gl" width="1080" height="1920"></canvas>
   <div id="vignette" class="layer"></div>
   <div id="stickers" class="layer"></div>
-  <div id="capwrap" class="layer"><div id="cap"></div></div>
+  <div id="capwrap" class="layer"><div id="spk"></div><div id="cap"></div></div>
   <div id="black" class="layer"></div>
-  <div id="end" class="layer"><div class="t1">PART 2?</div><div class="t2">IN THIS TOWN, NOBODY SLEEPS</div></div>
+  <div id="end" class="layer"><div class="t1">PART 3?</div><div class="t2">IN THIS TOWN, NOBODY SLEEPS</div></div>
   <div id="flash" class="layer"></div>
 </div>
 <script type="module" src="scene.js"></script>

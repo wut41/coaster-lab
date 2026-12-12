@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
       console.log('still', t, Date.now() - t0, 'ms');
     }
   } else {
-    const fps = Number(rest[0] || 30), from = Number(rest[1] || 0), to = Number(rest[2] || 25 * fps);
+    const fps = Number(rest[0] || 30), from = Number(rest[1] || 0), to = Number(rest[2] || 50 * fps);
     fs.mkdirSync(out, { recursive: true });
     const T = Date.now();
     for (let i = from; i < to; i++) {

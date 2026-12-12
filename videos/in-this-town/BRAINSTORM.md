@@ -53,3 +53,42 @@ show-a-friend moment, and "Tomorrow, I start at two" is built-in Part 2 / commen
 | Tomorrow, I start at two. | Hero, deadpan-smug. Crowd furious. Pillow flies at the lens -> "PART 2?" |
 
 Planted details that return: the **pillow** (shot 1 -> whole crowd), **3 AM** (clock -> "two"), the **garage** in the background of every street shot.
+
+---
+
+# v2 — 50 s: "Part 2" story
+
+**Ask:** +25 s, better graphics and quality, and a story people want to finish.
+
+## Story options (judged on: payoff, twist, heart, rewatch, fits the rule, buildable)
+| # | Act 2 idea | Score |
+|---|---|---|
+| A | Town bans the huss -> silence -> nobody can sleep -> Grandma begs for "just one huss" -> one giant huss puts the whole town to sleep -> they huss together every night -> **except me** (hero can't sleep now) | **29/30** |
+| B | Hero moves away, new town is too quiet, he comes back | 20 |
+| C | Town forms a huss choir, competes with the next town | 21 |
+| D | Hero loses his voice; the whole town has to huss for him | 24 |
+
+**Winner A:** it flips the rule twice ("nobody sleeps" -> "everybody sleeps… except me"), the villain (the mayor's law) becomes
+the reason the town needs him, Grandma Rose (planted in act 1) returns as the emotional beat, and the last line calls back
+to "Except me" from act 1. One giant HUSS shockwave is the show-a-friend moment.
+
+## Act 2 script (from 20 s)
+| Time | Line | Shown |
+|---|---|---|
+| 20.0 | (silence) | town glaring; pillow thrown -> **BONK**, hero dizzy, bar drops |
+| 22.1 | The next morning, the mayor made a new law. | 9:00 AM, sunny square, mayor at a podium, crowd in rows |
+| 24.2 | *Mayor:* "No huss. Ever." | gavel hit, TOWN LAW #1 board slams down; hero's sad close-up with a tear |
+| 26.0 | That night, the town was silent for the first time in ten years. | NIGHT 1 · NO HUSS, drone over the town, garage dark, the OPEN 3AM sign dies |
+| 29.2 | And nobody could sleep. At all. | bedroom montage: pillow guy, baker, mayor, all wide awake at 3:00 |
+| 31.4 | At three A M, someone knocked on my garage. | Grandma Rose walks over with a candle, KNOCK KNOCK knock. |
+| 34.3 | It was Grandma Rose. | door rolls up, candlelit, seen from inside |
+| 35.6 | *Grandma:* "Just one huss. Please." | pleading close-up |
+| 37.8 | (breath) | hero, focused, deep inhale, push-in |
+| 38.5 | **HUSS.** | shockwave across the whole town, windows go dark one by one |
+| 40.0 | The whole town fell asleep in seconds. | baker face-down on the counter, mayor slumped on the balcony, Grandma asleep standing up |
+| 42.0 | Now, every night at three, we huss together. | the whole town in formation in the street with pillows; group HUSS x4 |
+| 46.2 | And everybody sleeps. | dark town, ZZZ over every roof |
+| 47.5 | Except me. | hero in bed, eye-bags; Grandma's snore shakes the house -> **PART 3?** |
+
+Graphics upgrades: GTAO ambient occlusion, colour-grade pass (split-tone, S-curve, vignette, chromatic edges, grain), rounded/bevelled
+character blocks, lamp light cones, garage light shaft, fireflies, clouds, sun + morning lighting, speaker-tagged quote captions.

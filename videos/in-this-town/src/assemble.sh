@@ -3,7 +3,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 B="$HERE/build"; O="$HERE/out"; mkdir -p "$O"
-NAME="in-this-town-nobody-sleeps"
+NAME="in-this-town-nobody-sleeps-v2"
 # light film grain keeps the flat blocky surfaces from banding on phones
 ffmpeg -y -hide_banner -loglevel error -framerate 30 -i "$B/frames/f%04d.jpg" -i "$B/mix.wav" \
   -vf "noise=alls=3:allf=t,format=yuv420p" -c:v libx264 -preset slow -crf 19 -profile:v high -movflags +faststart \
