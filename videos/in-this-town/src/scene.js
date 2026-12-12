@@ -561,7 +561,7 @@ const SHOTS = [
   S(1.95, P([bakeryCam.x, 2.3, bakeryCam.z + 1.4], [bakeryLook.x, 2.55, bakeryLook.z], 52), P([bakeryCam.x - 1.2, 2.3, bakeryCam.z + 0.5], [bakeryLook.x, 2.45, bakeryLook.z], 46), 'out'),
   S(2.95, P([0.2, 2.6, mayorBalcony.z + 3.4], [mayorLook.x, mayorLook.y - 0.3, mayorLook.z], 50), P([1.2, 2.9, mayorBalcony.z + 2.2], [mayorLook.x, mayorLook.y - 0.25, mayorLook.z], 46), 'out'),
   S(3.95, P([-0.6, 2.3, gPorch.z + 3.0], [gPorch.x, 1.75, gPorch.z], 48), P([-1.9, 2.15, gPorch.z + 1.4], [gPorch.x, 1.8, gPorch.z], 42), 'out'),
-  S(5.50, P([-4.6, 1.2, -15.4], [clock.facePos.x, clock.facePos.y - 0.4, clock.facePos.z], 34), P([-5.4, 1.4, -16.6], [clock.facePos.x, clock.facePos.y, clock.facePos.z], 28), 'out'),
+  S(5.50, P([-2.2, 1.2, -18.2], [clock.facePos.x, clock.facePos.y - 0.5, clock.facePos.z], 36), P([-3.0, 1.4, -18.8], [clock.facePos.x, clock.facePos.y, clock.facePos.z], 30), 'out'),
   S(6.85, P([0.5, 3.8, -25.5], [0, 1.7, -8], 60), P([0.3, 3.3, -23.0], [0, 1.8, -10], 56), 'io'),
   S(7.95, P([0.6, 2.6, -3], [0, 2.4, -36], 52), P([0.3, 2.4, -11.5], [0, 2.3, -36], 46), 'lin'),
   S(10.0, P([-2.4, 0.8, -24.0], [0, 2.6, -36], 64), P([-1.4, 0.9, -26.5], [0, 2.6, -36], 60), 'lin'),
