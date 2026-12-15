@@ -300,7 +300,8 @@
         const kh = P.dir * Math.min((G * Math.sqrt(P.G * P.G - 1)) / (v * v), 1 / 14);
         const left = P.turns * TAU - Math.abs(st.yawAcc - y0);
         const fade = 0.3 + 0.7 * smooth(0, 1.1, left);
-        return pathCtrl(st, kh * fade, P.climb * DEG, { gv: 0.6 });
+        const floorTheta = Math.atan2(P.floor - st.p[1], 45);
+        return pathCtrl(st, kh * fade, Math.max(P.climb * DEG, floorTheta), { gv: 0.6 });
       } };
   }
 
@@ -316,9 +317,9 @@
         const done = Math.abs(st.yawAcc - y0);
         if (done >= Math.PI - 0.01) return null;
         const f = done / Math.PI;
-        const theta = (f < 0.42 ? P.climb : f < 0.58 ? 0 : -P.climb) * DEG;
+        const theta = (f < 0.4 ? P.climb : -P.climb) * DEG;
         const kh = P.dir * P.k * (0.05 + 0.95 * smooth(0, 30, st.s - s0)) * (1 - 0.6 * smooth(0.85, 1, f));
-        return pathCtrl(st, kh, theta, { gv: 1.25, pitchTime: 0.9, maxRR: 1.6 });
+        return pathCtrl(st, kh, theta, { gv: 1.45, pitchTime: 0.55, maxRR: 1.7 });
       } };
   }
 
@@ -326,7 +327,11 @@
     let s0 = null;
     return { name, kind: 'straight', desc: o.desc || '', ctrl(st) {
       if (s0 === null) s0 = st.s;
-      if (st.s - s0 >= len) return null;
+      const ran = st.s - s0;
+      if (ran >= len) {
+        const settled = o.cruise === undefined || (Math.abs(st.p[1] - o.cruise) < 2 && Math.abs(pitchOf(st.T)) < 1.5 * DEG);
+        if (settled || ran >= len + 220) return null;
+      }
       const th = typeof theta === 'function' ? theta(st) : theta;
       return pathCtrl(st, 0, th, o);
     } };
@@ -458,9 +463,10 @@
     const dS = commit(elDrop(drop));
     L('ok', `Drop: ${drop.angle.toFixed(1)}° — solved straight section ${drop.Ld.toFixed(1)} m so the pull-out bottoms at ${(dS.minY - HEART).toFixed(1)} m · ${(st.v * 3.6).toFixed(0)} km/h`);
 
-    const transition = (len, name = 'Transition') => commit(elStraight(len, (s) => clamp(Math.atan2(5 - s.p[1], 40), -10 * DEG, 10 * DEG)), { quiet: true, name });
+    const CRUISE = 4.5;
+    const transition = (len, name = 'Transition') => commit(elStraight(len, (s) => clamp(Math.atan2(CRUISE - s.p[1], 45), -10 * DEG, 12 * DEG), 'Transition', { cruise: CRUISE }), { quiet: true, name });
 
-    transition(R.range(12, 22));
+    commit(elStraight(R.range(12, 22), 0), { quiet: true, name: 'Transition' });
 
     // 4 · camelback: solve the hold length so the crest reaches ~60 % of the lift
     {
@@ -495,7 +501,7 @@
     // 6 · overbanked turnaround
     const dir = R.chance(0.5) ? 1 : -1;
     {
-      let P = { dir, k: 1 / R.range(36, 46), climb: R.range(14, 22) };
+      let P = { dir, k: 1 / R.range(36, 46), climb: R.range(20, 28) };
       let S = tst(elTurnaround(P));
       let tries = 0;
       while (!ok(S, { maxGL: 1.0, minV: 7 }) && tries++ < 8) { P = { ...P, climb: P.climb * 0.8, k: P.k * 0.96 }; S = tst(elTurnaround(P)); }
@@ -517,7 +523,7 @@
       } else if (k === 'helix') {
         // climb first so a descending helix has room to clear its own entry
         commit(elStraight(70, (s) => clamp(Math.atan2(26 - s.p[1], 30), -8 * DEG, 14 * DEG), 'Transition'), { quiet: true });
-        const P = { G: R.range(2.6, 3.2), turns: 1, dir: -dir, climb: R.range(-8.5, -7) };
+        const P = { G: R.range(2.6, 3.2), turns: 1, dir: -dir, climb: R.range(-8.5, -7), floor: 7 };
         const S = tst(elHelix(P));
         if (ok(S, { minV: 7 })) { commit(elHelix(P)); L('ok', `Helix: ${P.G.toFixed(1)} g sustained, ${S.maxGL.toFixed(2)} g lateral peak`); }
         else L('warn', `Helix rejected (${S.fail || 'limits'})`);

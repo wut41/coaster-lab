@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="HEARTLINE — a roller coaster that designs itself from the forces you feel. One HTML file, zero libraries, hand-written WebGL2.">
+<title>HEARTLINE · a coaster designed by its own physics</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <header id="brand">
+    <div class="logo"><span class="pulse"></span>HEARTLINE</div>
+    <div id="rideName">—</div>
+    <div id="rideMeta" class="mono dim">—</div>
+  </header>
+
+  <nav id="toolbar">
+    <div class="seg" id="camSeg">
+      <button data-cam="director" class="on" title="Director (1)">Director</button>
+      <button data-cam="pov" title="Front seat (2)">Front seat</button>
+      <button data-cam="chase" title="Chase (3)">Chase</button>
+      <button data-cam="side" title="Trackside (4)">Trackside</button>
+      <button data-cam="orbit" title="Free orbit (5)">Orbit</button>
+    </div>
+    <div class="seg">
+      <button id="btnTime" title="Golden hour / night (T)">☀︎ Golden</button>
+      <button id="btnSound" title="Sound (M)">♪ Off</button>
+      <button id="btnPause" title="Pause (Space)">❚❚</button>
+    </div>
+    <div class="seg">
+      <button id="btnBlue" title="Blueprint & design log (B)">Blueprint</button>
+      <button id="btnHow" title="How it works (H)">How it works</button>
+      <button id="btnNew" class="accent" title="Design a new coaster (N)">⟳ New design</button>
+    </div>
+  </nav>
+
+  <section id="callout">
+    <div id="calloutKicker" class="mono">ELEMENT 01</div>
+    <div id="calloutName">Station</div>
+    <div id="calloutDesc">—</div>
+    <div id="calloutStats" class="mono"></div>
+  </section>
+
+  <aside id="instruments">
+    <div class="inst big">
+      <div class="lab">SPEED</div>
+      <div class="val"><span id="vKmh">0</span><small>km/h</small></div>
+      <div class="sub mono" id="vMph">0 mph</div>
+    </div>
+    <div class="inst">
+      <div class="lab">VERTICAL G <span class="dim">at your heart</span></div>
+      <div class="val"><span id="gV">1.00</span><small>g</small></div>
+      <div class="bar"><i id="gVBar"></i><b class="tick one"></b><b class="tick zero"></b></div>
+    </div>
+    <div class="row">
+      <div class="inst sm"><div class="lab">LATERAL</div><div class="val sm"><span id="gL">0.00</span><small>g</small></div></div>
+      <div class="inst sm"><div class="lab">HEIGHT</div><div class="val sm"><span id="hM">0</span><small>m</small></div></div>
+    </div>
+    <canvas id="gball" width="320" height="320"></canvas>
+    <div id="warp" class="mono hidden">⏩ 2.5×</div>
+  </aside>
+
+  <footer id="telemetry">
+    <canvas id="tele"></canvas>
+    <div id="teleLegend" class="mono dim"><span class="sw sp"></span>speed <span class="sw gv"></span>vertical g <span class="sw air"></span>airtime · click to jump</div>
+  </footer>
+
+  <div id="dispatch" class="hidden mono"></div>
+</div>
+
+<!-- ============ Blueprint panel ============ -->
+<aside id="blueprint" class="panel hidden">
+  <div class="phead"><h2>Blueprint</h2><button class="x" data-close="blueprint">✕</button></div>
+  <canvas id="plan"></canvas>
+  <canvas id="profile"></canvas>
+  <div id="statGrid" class="stats"></div>
+  <h3>Design log <span class="dim">— what the designer decided, and why</span></h3>
+  <ol id="log" class="mono"></ol>
+</aside>
+
+<!-- ============ How it works ============ -->
+<article id="how" class="panel wide hidden">
+  <div class="phead"><h2>How HEARTLINE works</h2><button class="x" data-close="how">✕</button></div>
+  <div class="howbody">
+    <p class="lede">Most coaster editors let you draw a curve and then tell you what it feels like. HEARTLINE works the other way round: <b>every element is specified as the force the rider should feel, and the track is integrated from that force.</b> You are watching a physics simulation lay its own track.</p>
+
+    <h3>1 · Force-first geometry</h3>
+    <p>The designer integrates the path of a rider's <i>heart</i> in its own moving frame (forward <b>T</b>, up <b>U</b>, right <b>R</b>). The felt force is the track's acceleration minus gravity, so the curvature that produces a wanted force is:</p>
+    <pre>gV = v²·κp / g + U·ŷ      ⇒   κp = g·(gV − U·ŷ) / v²
+gL = v²·κy / g + R·ŷ      ⇒   κy = g·(gL − R·ŷ) / v²</pre>
+    <p>Each step (0.25 m) turns the frame by those curvatures, then updates speed from energy: gravity, rolling resistance on the normal force (μ·N) and aerodynamic drag (k·v²). Changes in felt force are <b>jerk-limited</b> (≤ 5.5 g/s vertical, ≤ 4 g/s lateral) so no transition snaps.</p>
+
+    <h3>2 · Why the loop is a tear-drop</h3>
+    <p>A circular loop needs so much entry speed that riders get crushed at the bottom. The fix was the <b>clothoid</b> (Euler spiral) loop, with curvature that grows as the train climbs and slows. It was popularised by Werner Stengel and Anton Schwarzkopf on <i>Revolution</i> at Six Flags Magic Mountain (1976), the first modern looping coaster. HEARTLINE never draws the tear-drop. It asks for a force profile (high at the bottom, gentle over the top), <b>solves the top force by bisection</b> to hit a target height, and the tear-drop shape comes out of the maths. The way down mirrors the way up, as on real loops.</p>
+
+    <h3>3 · Heartline rolls</h3>
+    <p>The integrated path is the rider's heart, and the rails hang 1.1 m below it, so every roll rotates you about your own chest instead of the rail. That is the idea behind the heartline roll, credited to TOGO's Ultra Twister (1985). It is also why this project is called HEARTLINE.</p>
+
+    <h3>4 · The zero-g roll is free fall</h3>
+    <p>Ask for a felt force of exactly zero and the equations above give a <b>ballistic parabola</b>. Along it, tan(pitch) falls linearly with time, so scheduling the 360° roll on tan(pitch) gives a constant roll rate in time. The weightlessness is real, not keyframed.</p>
+
+    <h3>5 · Airtime, banking, and the overbank nobody asked for</h3>
+    <p>Crest a hill more tightly than a parabola and riders feel negative g: <b>floater</b> near 0 g, <b>ejector</b> below it. Turns are <b>auto-banked</b>: the roll target is whatever angle makes the felt-force vector point straight down your spine (zero lateral g), and the turn is <b>coordinated</b> so it only tightens as fast as the bank can follow. In the turnaround, the crest unloads the rider enough that the zero-lateral bank goes <b>past 90°</b>. The overbank isn't scripted; it comes out of the physics.</p>
+
+    <h3>6 · The designer checks its own work</h3>
+    <ul>
+      <li><b>Sandbox trials:</b> every element is first run on a copy of the state. If it stalls, exceeds 5 g, drops below −1.2 g or throws you sideways, its parameters are re-solved or the element is dropped, and the design log says why.</li>
+      <li><b>Independent verification:</b> after the build, felt forces are recomputed by finite differences of the final geometry and compared with what the designer intended.</li>
+      <li><b>Clearance:</b> separate parts of the ride must stay ≥ 4 m apart, or the whole layout is rejected and re-planned.</li>
+      <li><b>Closure:</b> a vector-field guidance law steers the train back onto the station line, with trim brakes and booster tyres, so the circuit closes.</li>
+    </ul>
+
+    <h3>7 · Scale check</h3>
+    <p>For context: the current record holder, <b>Falcon's Flight</b> at Six Flags Qiddiya City (opened December 31, 2025), is reported at about 250 km/h, roughly 195 m from its highest point, and more than 4 km long. HEARTLINE's coasters are hyper-coasters: 80–95 m lifts, about 150 km/h, 2 inversions.</p>
+
+    <h3>Honesty box</h3>
+    <p class="dim">This is a point-mass simulation for entertainment and teaching. Friction (μ = 0.015) and drag (k = 2.4·10⁻⁴ /m) are assumed values, not measurements. The limits used (−1.2 g … 5 g vertical, ±1.6 g lateral) are design targets for this demo, not values quoted from a standard. Real rides are certified against standards such as ASTM F2291 with full multibody analysis. Nothing here is fit for building a real ride.</p>
+
+    <h3>Built with</h3>
+    <p>Nothing. No three.js, no frameworks, no assets, no network. One HTML file: a hand-written WebGL2 renderer (shadow-mapped sun, procedural sky and clouds, fresnel water, 4× MSAA HDR, bloom, ACES), a Web Audio synthesiser for the wind, the chain and the score, and the physics above.</p>
+
+    <h3>Sources</h3>
+    <ol class="src">
+      <li><a href="https://physics.gu.se/LISEBERG/eng/loop_pe.html" target="_blank" rel="noopener">Roller Coaster Loop Shapes — University of Gothenburg (Liseberg physics)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/The_New_Revolution" target="_blank" rel="noopener">The New Revolution (Six Flags Magic Mountain, 1976) — Wikipedia</a></li>
+      <li><a href="https://coasterpedia.net/wiki/Heartline_roll" target="_blank" rel="noopener">Heartline roll — Coasterpedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Airtime_(rides)" target="_blank" rel="noopener">Airtime (rides) — Wikipedia</a></li>
+      <li><a href="https://physics.gu.se/LISEBERG/tf/speedmonster/energy.html" target="_blank" rel="noopener">Energy losses in a Speed Monster — University of Gothenburg</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Falcons_Flight" target="_blank" rel="noopener">Falcons Flight — Wikipedia</a></li>
+      <li><a href="https://store.astm.org/f2291-23b.html" target="_blank" rel="noopener">ASTM F2291 — Standard Practice for Design of Amusement Rides and Devices</a></li>
+    </ol>
+  </div>
+</article>
+
+<!-- ============ Intro ============ -->
+<section id="intro">
+  <div class="introInner">
+    <div class="kicker mono">AN AI TALENT SHOW ENTRY · ONE FILE · ZERO LIBRARIES</div>
+    <h1>HEART<span>LINE</span></h1>
+    <p class="tag">A roller coaster designed by its own physics.</p>
+    <p class="sub">Every curve below is <b>integrated from the g-force you'll feel</b>, so every roll turns around your heart. A new, fully verified hyper-coaster from any seed, built while you watch.</p>
+    <div class="cta">
+      <button id="btnRide" class="big accent">▶&nbsp; Ride it</button>
+      <button id="btnRideNew" class="big ghost">⟳&nbsp; Design another</button>
+    </div>
+    <div id="introStats" class="mono dim"></div>
+    <div class="hint mono dim">Sound on for the full ride · keys 1–5 cameras · N new · B blueprint · H how</div>
+  </div>
+</section>
+
+<!-- ============ End card ============ -->
+<section id="endcard" class="hidden">
+  <div class="endInner">
+    <div class="kicker mono">RIDE COMPLETE</div>
+    <h2 id="endName">—</h2>
+    <div id="endGrid" class="stats big"></div>
+    <div class="cta">
+      <button id="btnAgain" class="big ghost">↺ Ride again</button>
+      <button id="btnNext" class="big accent">⟳ Next design <span id="nextIn" class="mono"></span></button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="hidden"></div>
+<div id="fallback" class="hidden"><h1>HEARTLINE</h1><p>This needs WebGL2. Try a current version of Chrome, Edge, Firefox or Safari.</p></div>
+
+<script>/*__JS__*/</script>
+</body>
+</html>
