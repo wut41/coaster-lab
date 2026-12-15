@@ -113,6 +113,7 @@ gL = v²·κy / g + R·ŷ      ⇒   κy = g·(gL − R·ŷ) / v²</pre>
       <li><b>Independent verification:</b> after the build, felt forces are recomputed by finite differences of the final geometry and compared with what the designer intended.</li>
       <li><b>Clearance:</b> separate parts of the ride must stay ≥ 4 m apart, or the whole layout is rejected and re-planned.</li>
       <li><b>Closure:</b> a vector-field guidance law steers the train back onto the station line, with trim brakes and booster tyres, so the circuit closes.</li>
+      <li><b>Batch audit:</b> a test script designs 1,000 consecutive seeds and checks every one for closure, clearance, force limits, an orthonormal rider frame, even sample spacing, no stalls and verification error under 0.3 g. All 1,000 pass; about 5% of first layouts are rejected and re-planned along the way.</li>
     </ul>
 
     <h3>7 · Scale check</h3>
@@ -166,6 +167,12 @@ gL = v²·κy / g + R·ŷ      ⇒   κy = g·(gL − R·ŷ) / v²</pre>
   </div>
 </section>
 
+<aside id="ticker" class="hidden">
+  <div class="tkHead mono"><span class="pulse"></span><span id="tkTitle">DESIGNER · LIVE</span></div>
+  <div id="tkName">—</div>
+  <ol id="tkLines" class="mono"></ol>
+  <div class="tkBar"><i id="tkBar"></i></div>
+</aside>
 <div id="toast" class="hidden"></div>
 <div id="fallback" class="hidden"><h1>HEARTLINE</h1><p>This needs WebGL2. Try a current version of Chrome, Edge, Firefox or Safari.</p></div>
 

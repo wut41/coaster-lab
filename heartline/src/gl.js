@@ -38,7 +38,7 @@
   vec3 fogApply(vec3 col, vec3 wp){
     vec3 v = wp - uCamPos; float d = length(v); vec3 dir = v/d;
     float hf = exp(-max(wp.y + 10., 0.)*0.01);
-    float f = 1. - exp(-max(d - 60., 0.)*uFog*(0.45+0.55*hf));
+    float f = 1. - exp(-max(d - 90., 0.)*uFog*(0.35+0.65*hf));
     vec3 fc = skyCol(normalize(vec3(dir.x, max(dir.y,0.02)*0.6, dir.z)));
     float sunAmt = pow(max(dot(dir, uSunDir),0.), 8.);
     fc += uSunCol*sunAmt*0.25*(1.-uNight);
@@ -48,12 +48,12 @@
     vec3 L = uSunDir;
     float ndl = max(dot(n, L), 0.);
     float sh = ndl > 0. ? shadowAt(wp, n) : 0.;
-    vec3 amb = mix(uGround*0.9, uZenith*1.1 + uHorizon*0.4, n.y*0.5+0.5);
+    vec3 amb = mix(uGround*0.8, uZenith*1.0 + uHorizon*0.22, n.y*0.5+0.5);
     vec3 V = normalize(uCamPos - wp);
     vec3 H = normalize(L + V);
     float sp = pow(max(dot(n, H), 0.), 48.) * spec * sh;
     float rim = pow(1.-max(dot(n,V),0.), 3.)*0.25;
-    vec3 c = albedo*(uSunCol*ndl*sh*1.15 + amb*0.85) + uSunCol*sp*1.5 + skyCol(reflect(-V,n))*rim*spec;
+    vec3 c = albedo*(uSunCol*ndl*sh*1.25 + amb*0.75) + uSunCol*sp*1.5 + skyCol(reflect(-V,n))*rim*spec;
     c += albedo * emis * uLampBoost * 6.0;
     return fogApply(c, wp);
   }`;
@@ -222,7 +222,7 @@
     const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.i, gl.STATIC_DRAW);
     gl.bindVertexArray(null);
-    return { vao, n: m.i.length, vb, ib, dispose() { gl.deleteBuffer(vb); gl.deleteBuffer(ib); gl.deleteVertexArray(vao); } };
+    return { vao, n: m.i.length, ranges: m.ranges, marks: m.marks, vb, ib, dispose() { gl.deleteBuffer(vb); gl.deleteBuffer(ib); gl.deleteVertexArray(vao); } };
   }
 
   function makeTarget(gl, w, h, fmt, filter = gl.LINEAR) {
@@ -316,6 +316,12 @@
     }
 
     const I = HL.m4.ident();
+    // d.ranges: optional [[firstIndex, count], …] to draw only part of a mesh
+    function drawMesh(d) {
+      gl.bindVertexArray(d.mesh.vao);
+      if (!d.ranges) { gl.drawElements(gl.TRIANGLES, d.mesh.n, gl.UNSIGNED_INT, 0); return; }
+      for (const [a, n] of d.ranges) if (n > 0) gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_INT, a * 4);
+    }
     // f = { view, proj, vp, invVP, camPos, lightVP, env, t, draws:[{mesh, model, spec, detail, water, shadow:bool}], post:{...} }
     function render(f) {
       // 1 · shadow pass
@@ -330,7 +336,7 @@
       for (const d of f.draws) {
         if (!d.castShadow) continue;
         gl.uniformMatrix4fv(P.shadow.u.uModel, false, d.model || I);
-        gl.bindVertexArray(d.mesh.vao); gl.drawElements(gl.TRIANGLES, d.mesh.n, gl.UNSIGNED_INT, 0);
+        drawMesh(d);
       }
       gl.disable(gl.POLYGON_OFFSET_FILL);
 
@@ -354,7 +360,7 @@
         gl.uniformMatrix4fv(prog.u.uModel, false, d.model || I);
         if (prog.u.uSpec) gl.uniform1f(prog.u.uSpec, d.spec || 0);
         if (prog.u.uDetail) gl.uniform1f(prog.u.uDetail, d.detail || 0);
-        gl.bindVertexArray(d.mesh.vao); gl.drawElements(gl.TRIANGLES, d.mesh.n, gl.UNSIGNED_INT, 0);
+        drawMesh(d);
       }
       gl.bindVertexArray(null);
 

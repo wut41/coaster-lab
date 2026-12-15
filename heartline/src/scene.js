@@ -186,11 +186,16 @@
         mb.quad(a, b, b + 1, a + 1);
       }
     };
-    tube([-0.56, 0], 0.11, rail, 8);
-    tube([0.56, 0], 0.11, rail, 8);
-    tube([0, -0.62], 0.34, spine, 10);
-    tube([-0.36, -0.55], 0.045, led, 4, 1);
-    tube([0.36, -0.55], 0.045, led, 4, 1);
+    // every sub-mesh is laid down in order of distance, so drawing a prefix of
+    // each index range "builds" the track from the station outwards
+    const ranges = [];
+    const mark = (fn) => { const a = mb.i.length; fn(); ranges.push([a, mb.i.length - a]); };
+    mark(() => tube([-0.56, 0], 0.11, rail, 8));
+    mark(() => tube([0.56, 0], 0.11, rail, 8));
+    mark(() => tube([0, -0.62], 0.34, spine, 10));
+    mark(() => tube([-0.36, -0.55], 0.045, led, 4, 1));
+    mark(() => tube([0.36, -0.55], 0.045, led, 4, 1));
+    const tieStart = mb.i.length;
     // ties every ~1.2 m: two struts from the rails into the spine
     const every = Math.max(1, Math.round(1.2 / D.ds));
     for (let i = 0; i < N; i += every) {
@@ -204,7 +209,8 @@
         mb.box(mid, v3.scale(dn, len), v3.scale(v3.cross(t, dn), 0.07), v3.scale(t, 0.07), tie);
       }
     }
-    return mb.build();
+    ranges.push([tieStart, mb.i.length - tieStart]);
+    return Object.assign(mb.build(), { ranges });
   }
 
   // ---------------------------------------------------------------- supports
@@ -221,6 +227,7 @@
     }
     const every = Math.max(1, Math.round(8.5 / D.ds));
     let count = 0;
+    const marks = [];
     for (let i = 0; i < N; i += every) {
       const uy = U[i * 3 + 1];
       if (uy < 0.45) continue;
@@ -243,6 +250,7 @@
       }
       if (blocked) continue;
       const r = clamp(0.28 + hgt * 0.009, 0.28, 0.75);
+      marks.push([i / N, 0]);
       mb.cyl([anchor[0], g - 1, anchor[2]], anchor, r, col, 10, 0, r * 0.82);
       // saddle connecting column to spine
       mb.cyl(anchor, [c[0] - U[i * 3] * 0.6, c[1] - U[i * 3 + 1] * 0.6, c[2] - U[i * 3 + 2] * 0.6], r * 0.6, col, 8);
@@ -257,8 +265,9 @@
         }
       }
       count++;
+      marks[marks.length - 1][1] = mb.i.length;
     }
-    return { mesh: mb.build(), count };
+    return { mesh: Object.assign(mb.build(), { marks }), count };
   }
 
   // ---------------------------------------------------------------- forest

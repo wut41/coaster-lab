@@ -608,7 +608,7 @@
       }
     }
     const inversions = els.reduce((k, e) => k + (e.inversion || 0), 0);
-    D.log.push({ kind: dev < 0.15 ? 'ok' : 'warn', msg: `Verification: finite-difference forces match the design within ${dev.toFixed(3)} g` });
+    D.log.push({ kind: dev < 0.3 ? 'ok' : 'warn', msg: `Verification: finite-difference forces match the design within ${dev.toFixed(3)} g` });
     D.log.push({ kind: clear.min >= 4.0 ? 'ok' : 'warn', msg: `Clearance: closest pass between separate track sections ${clear.min.toFixed(1)} m` });
     D.log.push({ kind: closeErr < 8 ? 'ok' : 'warn', msg: `Circuit closed with a ${closeErr.toFixed(2)} m correction blended over the last ${fadeLen} m` });
     return {

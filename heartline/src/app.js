@@ -9,11 +9,11 @@
   const ENVS = {
     golden: {
       name: '☀︎ Golden', sunDir: v3.norm([-0.62, 0.2, -0.42]), sunCol: [2.7, 1.72, 0.98],
-      zenith: [0.13, 0.24, 0.52], horizon: [1.05, 0.62, 0.42], ground: [0.22, 0.17, 0.14], fog: 0.00032, lamps: 0.25, night: 0, exposure: 0.95, bloom: 0.45,
+      zenith: [0.13, 0.24, 0.52], horizon: [1.05, 0.62, 0.42], ground: [0.22, 0.17, 0.14], fog: 0.00013, lamps: 0.25, night: 0, exposure: 0.95, bloom: 0.45,
     },
     night: {
       name: '☾ Night', sunDir: v3.norm([0.45, 0.6, 0.3]), sunCol: [0.085, 0.11, 0.2],
-      zenith: [0.006, 0.01, 0.03], horizon: [0.07, 0.05, 0.12], ground: [0.015, 0.015, 0.02], fog: 0.00045, lamps: 1.6, night: 1, exposure: 1.1, bloom: 1.15,
+      zenith: [0.006, 0.01, 0.03], horizon: [0.07, 0.05, 0.12], ground: [0.015, 0.015, 0.02], fog: 0.0002, lamps: 1.6, night: 1, exposure: 1.1, bloom: 1.15,
     },
   };
 
@@ -23,6 +23,8 @@
   const cam = { mode: Q.get('cam') || 'director', eye: [0, 50, 0], target: [0, 0, 0], up: [0, 1, 0], fov: 60, shot: null, shotT: 0, lastEl: -1,
     orbit: { yaw: 0.6, pitch: 0.38, dist: 520, target: [0, 20, 0], user: 0 }, side: null, g: [0, 0] };
   const CARS = 6, CAR_GAP = 2.75, STOP_S = 27;
+  const build = { f: 1, active: false, doneAt: 0, shown: 0, waitRide: false };
+  let lastInput = performance.now();
   let elAt = null, hudTick = 0, frameMs = 16, scale = 1, lastT = 0, fade = 0, endTimer = 0, gTrail = [];
 
   // ---------------------------------------------------------------- boot
@@ -69,7 +71,7 @@
     W.center = [b.cx, 20, b.cz];
     W.radius = Math.max(b.maxX - b.minX, b.maxZ - b.minZ) / 2 + 80;
     cam.orbit.target = [b.cx, 25, b.cz];
-    cam.orbit.dist = W.radius * 1.55;
+    cam.orbit.dist = W.radius * 1.3;
     updateLight();
     // reset ride
     sim.s = STOP_S; sim.total = STOP_S; sim.lapStart = STOP_S; sim.phase = 'dwell'; sim.dwell = 3.2; sim.lapDone = false; sim.warp = 1;
@@ -77,6 +79,13 @@
     W.buildMs = performance.now() - t0;
     fillStaticUI();
     fade = 0;
+    // the track "builds itself" on screen while the design log streams in
+    build.f = Q.get('nobuild') ? 1 : 0; build.active = build.f < 1; build.shown = 0;
+    $('tkName').textContent = D.name;
+    $('tkLines').innerHTML = '';
+    $('tkTitle').textContent = 'DESIGNER · LIVE';
+    $('ticker').classList.toggle('hidden', !build.active);
+    $('ticker').classList.remove('fade');
   }
 
   function updateLight() {
@@ -89,7 +98,7 @@
   // ---------------------------------------------------------------- simulation
   const vAt = (s) => look.at(s).v;
   function stepSim(dt) {
-    if (sim.paused) return;
+    if (sim.paused || build.active) return;
     const h = dt * sim.warp;
     sim.time += h;
     if (sim.phase === 'dwell') {
@@ -180,7 +189,7 @@
   function computeCamera(dt) {
     const ts = trainState();
     let mode = cam.mode;
-    if (sim.mode === 'intro') mode = 'orbit';
+    if (sim.mode === 'intro' || build.active) mode = 'orbit';
     if (mode === 'director') mode = director(ts, dt); else sim.warp = Q.get('warp') ? +Q.get('warp') : 1;
     const cut = cam.cut; cam.cut = false;
     const front = ts.f, mid = look.at(sim.total - CAR_GAP * 2.5), tail = look.at(sim.total - CAR_GAP * (CARS - 1));
@@ -225,9 +234,12 @@
         eye = cut ? eye : damp(cam.eye, eye, 2, dt);
       } else { // orbit
         const o = cam.orbit;
-        if (o.user <= 0) o.yaw += dt * (sim.mode === 'intro' ? 0.045 : 0.03); else o.user -= dt;
-        target = sim.mode === 'intro' ? v3.lerp(o.target, mid.p, 0.12) : o.target;
-        eye = v3.add(target, [Math.cos(o.yaw) * Math.cos(o.pitch) * o.dist, Math.sin(o.pitch) * o.dist, Math.sin(o.yaw) * Math.cos(o.pitch) * o.dist]);
+        if (o.user <= 0) o.yaw += dt * (build.active ? 0.07 : sim.mode === 'intro' ? 0.045 : 0.03); else o.user -= dt;
+        const head = build.active ? look.at(build.f * D.length).p : mid.p;
+        target = sim.mode === 'intro' || build.active ? v3.lerp(o.target, head, build.active ? 0.3 : 0.12) : o.target;
+        o.zoom = lerp(o.zoom ?? 1, build.active ? 0.62 : 1, 1 - Math.exp(-dt * 0.8));
+        const dd = o.dist * o.zoom;
+        eye = v3.add(target, [Math.cos(o.yaw) * Math.cos(o.pitch) * dd, Math.sin(o.pitch) * dd, Math.sin(o.yaw) * Math.cos(o.pitch) * dd]);
         fov = 42;
       }
       eye = safeEye(eye);
@@ -254,17 +266,18 @@
     const draws = [
       { mesh: W.terrain, castShadow: true, detail: 1 },
       { mesh: W.water, water: true },
-      { mesh: W.track, castShadow: true, spec: 0.9 },
-      { mesh: W.supports, castShadow: true, spec: 0.3 },
+      { mesh: W.track, castShadow: true, spec: 0.9, ranges: build.f < 1 ? W.track.ranges.map(([a, n]) => [a, Math.floor((n * build.f) / 3) * 3]) : null },
+      { mesh: W.supports, castShadow: true, spec: 0.3, ranges: build.f < 1 ? [[0, supportsUpTo(build.f)]] : null },
       { mesh: W.station, castShadow: true, spec: 0.2 },
       { mesh: W.trees, castShadow: true },
     ];
-    for (let c = 0; c < CARS; c++) {
+    for (let c = 0; c < (build.f < 1 ? 0 : CARS); c++) {
       const f = look.at(sim.total - c * CAR_GAP);
       const o = v3.addScaled(f.p, f.U, -D.HEART);
       draws.push({ mesh: c === 0 ? W.lead : W.car, model: m4.basis(f.T, f.U, f.R, o), castShadow: true, spec: 0.7 });
     }
     fade = Math.min(1, fade + dt * 1.2);
+    updateBuild(dt);
     const pov = mode === 'pov';
     const speedBlur = pov ? clamp((ts.v - 18) / 26, 0, 1) : 0;
     const gRed = clamp((cam.g[0] - 3.3) / 1.2, 0, 1);
@@ -278,6 +291,33 @@
     window.__hl_frames = (window.__hl_frames || 0) + 1;
   }
 
+  function supportsUpTo(f) {
+    const m = W.supports.marks; let end = 0;
+    for (const [frac, idx] of m) { if (frac > f) break; end = idx; }
+    return end;
+  }
+  function updateBuild(dt) {
+    if (!build.active) {
+      if (build.doneAt && performance.now() - build.doneAt > (sim.mode === 'intro' ? 9000 : 2500)) { $('ticker').classList.add('fade'); build.doneAt = 0; }
+      // attract mode: nobody touched anything — start the show by itself
+      if (sim.mode === 'intro' && !Q.get('stay') && performance.now() - lastInput > 26000) startRide(false);
+      return;
+    }
+    build.f = Math.min(1, build.f + dt / 7);
+    $('tkBar').style.width = `${(build.f * 100).toFixed(1)}%`;
+    const lines = D.log, want = Math.min(lines.length, Math.floor(build.f * (lines.length + 1)));
+    const ol = $('tkLines');
+    while (build.shown < want) {
+      const l = lines[build.shown++], li = document.createElement('li');
+      li.className = l.kind; li.textContent = l.msg; ol.appendChild(li);
+      while (ol.children.length > 10) ol.removeChild(ol.firstChild);
+    }
+    if (build.f >= 1) {
+      build.active = false; build.doneAt = performance.now();
+      $('tkTitle').textContent = `DESIGNED & VERIFIED IN ${fmt(W.buildMs)} MS`;
+      if (build.waitRide) { build.waitRide = false; startRide(false); }
+    }
+  }
   function adaptQuality() {
     const t = performance.now();
     if (!adaptQuality.t) adaptQuality.t = t;
@@ -338,7 +378,9 @@
     if (!$('blueprint').classList.contains('hidden')) drawBlueprint(true);
     // element callout
     const e = D.els[ts.el];
-    const shown = sim.phase === 'dwell' ? -1 : (e && e.kind !== 'straight' ? ts.el : lastElShown);
+    let back = ts.el;
+    while (back > 0 && D.els[back] && D.els[back].kind === 'straight') back--;
+    const shown = sim.phase === 'dwell' ? -1 : (e && e.kind !== 'straight' ? ts.el : (D.els[back] && D.els[back].kind !== 'straight' && D.els[back].kind !== 'station' ? back : lastElShown));
     if (shown !== lastElShown) {
       lastElShown = shown;
       const box = $('callout');
@@ -436,7 +478,9 @@
     void pad;
   }
   function drawTele() {
-    const c = $('tele'); if (!teleBg) return;
+    const c = $('tele');
+    if (!teleBg || (c.clientWidth > 0 && Math.abs(c.clientWidth * Math.min(devicePixelRatio || 1, 2) - c.width) > 2)) drawTeleBg();
+    if (!teleBg) return;
     const x = c.getContext('2d');
     x.clearRect(0, 0, c.width, c.height);
     x.drawImage(teleBg, 0, 0);
@@ -501,6 +545,8 @@
     $('intro').classList.add('out');
     $('hud').classList.remove('hidden');
     $('endcard').classList.add('hidden');
+    $('hud').classList.remove('building');
+    if (build.active) build.waitRide = true; else $('ticker').classList.add('fade');
     sim.s = STOP_S; sim.total = STOP_S; sim.phase = 'dwell'; sim.dwell = 3.2; sim.lapDone = false; sim.paused = false;
     cam.shot = null; cam.lastEl = -1;
     if (withSound && !audio.on) { audio.enable(); syncSoundBtn(); }
@@ -531,7 +577,7 @@
       newDesign(seed ?? ((Math.random() * 1e9) >>> 0));
       const re = D.log.filter((l) => l.msg.startsWith('Seed')).length;
       toast(`${D.name} · designed & verified in ${fmt(W.buildMs)} ms${re ? ` · ${re} layout${re > 1 ? 's' : ''} rejected first` : ''}`);
-      if (sim.mode === 'ride') startRide(false);
+      if (sim.mode === 'ride') { sim.s = STOP_S; sim.phase = 'dwell'; sim.dwell = 3.2; build.waitRide = true; $('hud').classList.add('building'); }
     }, 60);
   }
   let toastT = 0;
@@ -579,6 +625,7 @@
       if (sim.total - sim.lapStart >= D.length) sim.total -= D.length;
       sim.phase = 'ride'; sim.lapDone = false; cam.lastEl = -1; cam.cut = true;
     });
+    for (const ev of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(ev, () => { lastInput = performance.now(); }, { passive: true });
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT') return;
       const k = e.key.toLowerCase();
