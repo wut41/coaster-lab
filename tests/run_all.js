@@ -7,7 +7,7 @@ const suites = ['t0_baseline', 't1_gravity', 't2a_same', 't2b_disaster', 't3_evo
   't17_parkbuild', 't17_trailer', 't18_coaster_walk', 't19_streak_logic', 't19_streak_dom', 't19_streak',// merged from the park-build-2, trailer and daily-streak branches
   't20_security', 't21_saves', 't22_diag', 't23_builder6', 't24_parkpro',// the 10.1 engineering upgrade
   't25_merged',// what the merged branches' own suites leave out
-  't33_gen_arena'];// the generator plug-in sockets and the pacing score (docs/ai-team)
+  't33_gen_arena', 't34_arcade_logic'];// the generator plug-in sockets and the pacing score (docs/ai-team)
 let pass = 0, fail = 0; const rows = [];
 for (const s of suites) {
   console.log('=== ' + s);

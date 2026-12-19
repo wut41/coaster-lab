@@ -13,6 +13,11 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### Arcade: three new games (source in `src/arcade/`, for the 10.28+ Vault engine)
+- **Track Doodle** (draw track so the cart rolls over gaps, collect stars), **Track Connect** (turn track pieces to join the station to the finish, 3 lives) and **Coaster 2048** (merge rides from the Carousel to the Coaster King).
+- Rules are pure functions tested in Node with thousands of seeds (`tests/t34_arcade_logic.js`: 1,800 generated puzzles all solvable, 300 random 2048 games consistent, every gap needs a bridge and a bridge always works). `tests/t35_arcade_browser.js` plays them inside the Vault in headless Chromium (needs `CL_FILE`; not a phone test).
+- `tools/port/inject-arcade.mjs` adds them to a built page (asserted anchors, never edits the input, refuses a second injection). Not part of the 10.1 build, which has no Vault.
+
 ### Generator Arena, foundation (lane A; source line 10.1)
 - **Pacing score** (`src/v10/js/32_pace.js`): rates how a generated coaster is *shaped* (keeps moving, something happens
   regularly, a finale, variety, not a trivial ride). Simulated game-design estimate, calibrated on the 12 hand-built rides.
