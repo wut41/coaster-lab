@@ -20,7 +20,12 @@ async function open(file, { w = 390, h = 844, mobile = true, skipStart = true, s
       // the stand-in is told who is calling (the session token, if any) and, for account calls, the method and query
       const isAuth = u.includes('/auth/v1/'), tail = isAuth ? u.split('/auth/v1/')[1] : u.split('/rpc/')[1], info = { token: ((rq.headers().authorization || '').match(/^Bearer (.+)$/) || [])[1] || null, method: rq.method(), query: Object.fromEntries(new URLSearchParams(tail.split('?')[1] || '')), apikey: rq.headers().apikey || null };
       const r = cloud((isAuth ? 'auth/' : '') + tail.split('?')[0], body, info) || { status: 404, json: { code: 'PGRST202', message: 'not found' } }; return route.fulfill({ status: r.status || 200, contentType: 'application/json', body: JSON.stringify(r.json === undefined ? null : r.json), headers: cors }) }
-    if (u.startsWith('https://coaster.test/')) return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.resolve(file)) });
+    if (u.startsWith('https://coaster.test/')) {
+      // other files that sit next to the page (the deployed game loads ./three-0.160.0.module.js from its own folder)
+      const rel = decodeURIComponent(u.slice('https://coaster.test/'.length).split(/[?#]/)[0]), sib = path.join(path.dirname(path.resolve(file)), path.basename(rel));
+      if (rel && rel !== path.basename(file) && /\.(m?js)$/.test(rel) && fs.existsSync(sib)) return route.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(sib), headers: { 'access-control-allow-origin': '*' } });
+      return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.resolve(file)) });
+    }
     return route.abort();
   });
   await ctx.addInitScript(([st]) => {

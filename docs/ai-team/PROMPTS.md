@@ -106,6 +106,18 @@ screenshot at 390x844 and at 1200x800, page errors 0, t7 and t16 pass, benchmark
 
 ---
 
+## Lane D/E, updated (read this instead if you are working on the 10.24-10.33 line)
+
+The newer game already parses words (`dreamParse24`, `words2num30`) and has Coach / "Improve it for me". Do NOT write a second
+parser or coach. Smaller jobs, same rules and same judge:
+* **D2:** make the Generate tab's chips and the Dream box agree: call the existing parser and put its result into
+  `GENX10.userGoal` (and `GEN10.style` / `GEN10.size`), so "tall scary looper" works in both places. New file `35_gen_prompt.js` only.
+* **E2:** let the Coach's idea-scoring use pacing: ask `pace10(r, goal)` for a score and show "pacing 52 -> 71" next to the
+  existing Coach score. Opt in per call (`goal.pace = 1`); the default Dream / Coach results must stay identical (prove it with
+  the same-seed comparison in the lane-P notes).
+
+---
+
 ## Lane E: coach mode (Replit AI or another Claude)
 
 ```

@@ -24,7 +24,9 @@ const ALL = ['family', 'looper', 'launch', 'hyper', 'twister', 'woodie', 'any'],
 const JSON_OUT = arg('json', null), HAND = !!arg('hand', false), PACE = String(arg('pace', 'on'));// --pace off  = old behaviour (tuner ignores pacing), for before/after on one build
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN, f = (x, d = 1) => isFinite(x) ? x.toFixed(d) : '-';
 (async () => {
-  const { browser, page, errors } = await open(FILE, { w: 1200, h: 800, mobile: false, storage: { 'coasterlab.v80.bWelcome': '1', 'coasterlab.tut.v2': '1' } });
+  const { browser, page, errors: allErrors } = await open(FILE, { w: 1200, h: 800, mobile: false, storage: { 'coasterlab.v80.bWelcome': '1', 'coasterlab.tut.v2': '1' } });
+  // the deployed game asks its cloud for the shop status; this offline rig blocks every network call, so that line is not a game error
+  const errors = { get length() { return allErrors.filter(e => !/Failed to load resource: net::ERR_FAILED/.test(e)).length }, slice: (a, b) => allErrors.filter(e => !/Failed to load resource: net::ERR_FAILED/.test(e)).slice(a, b) };
   const X = (fn, a) => page.evaluate(fn, a);
   const version = await X(() => window.__coasterDebug.version), hasPace = await X(() => !!window.__coasterDebug.v80.v10.genPace);
   console.log(`# Generator benchmark · ${path.basename(FILE)} (version ${version}) · ${SEEDS} seed(s) per style · size ${SIZE} · pacing module: ${hasPace ? 'yes' : 'no'} · tuner uses pacing: ${hasPace && PACE !== 'off' ? 'ON' : 'off'}`);

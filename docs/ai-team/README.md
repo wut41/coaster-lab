@@ -7,6 +7,18 @@
 > The Generate tab is not an LLM. It is a seeded grammar plus a search ("tuner"). Every idea below stays that way:
 > **no API key, no server, works offline on a phone.** If a plan needs an API it is out of scope.
 
+## Update: what the owner's newer game already has (10.24 to 10.33 line)
+
+The newest game file (10.33.x) already contains a words-to-coaster builder: **Dream it** (type what you want), **Coach**,
+**Improve it for me**, and Light / standard / Pro tiers ("Coaster Brain"). They all run on the same `tuneAsync10` /
+`tuneScore10` this arena improves, so the arena plugs in underneath them. Consequences:
+* **Lane D (prompt box) and lane E (coach) are mostly done there.** Do not rebuild them. Their new, smaller jobs are in
+  [PROMPTS.md](PROMPTS.md) ("Lane D/E, updated").
+* **Lane P (port) is done by `tools/port/inject.mjs`**: it puts the arena into a built 10.33 page with asserted exact-match
+  patches, refuses to run on a generator it does not recognise, and never touches the input file. Verified: tuner,
+  measure and Dream-parse results are identical before and after, and only generator code changes.
+* Pacing is **opt-in per goal** (`goal.pace`). The Generate tab uses it; Dream it and the Coach do not, so they behave exactly as before.
+
 ## The five rules (every AI, every time)
 
 1. **One lane per AI.** Each lane owns *new files* listed in its prompt. Do not edit another lane's files.

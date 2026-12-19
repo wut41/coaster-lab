@@ -16,3 +16,6 @@ tests/shots/
 Thumbs.db
 .vscode/
 .idea/
+
+# Private game builds (never commit: the repository is public)
+/private-builds/

@@ -8099,7 +8099,7 @@ function tuneScore10(D_, goal) {
     // keep the whole ride a little inside the park edge so the scenery has room
     if (!g.noArea) { let out = 0; for (const p of r.g.P) out = Math.max(out, Math.abs(p.x), Math.abs(p.z)); pen += over(out, g.edge != null ? g.edge : 90, 25) }
     // 10.2: ride pacing (32_pace.js) and plug-in score terms (04_genx.js). Both are off unless asked for, so older goals score exactly as before.
-    if (typeof pace10 === 'function') { const pc = pace10(r, g); m.pace = pc.score; if (g.pace) pen += pc.pen * (g.paceW != null ? g.paceW : .5) }
+    if (g.pace && typeof pace10 === 'function') { const pc = pace10(r, g); m.pace = pc.score; pen += pc.pen * (g.paceW != null ? g.paceW : .5) }// only when asked for: other callers (Dream it, Coach...) pay nothing
     if (typeof GENX10 !== 'undefined') for (const f of GENX10.terms) { try { pen += Math.max(0, +f(r, st, E, g) || 0) } catch (e) { console.warn('10.2 generator term', e) } }
   }
   return { pen, crit, warn, hot, m };

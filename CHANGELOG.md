@@ -21,7 +21,7 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 - **Plug-in sockets** (`src/v10/js/04_genx.js`, `GENX10`): lets several people or AIs add generator styles, score terms,
   structural mutations, result ranking and extra panels from their own files. All empty by default.
 - **Benchmark** (`tools/bench/gen_bench.js`) and test `tests/t33_gen_arena.js`; playbook and copy-ready prompts for other AIs in `docs/ai-team/`.
-- The shipped 10.1 behaviour is otherwise unchanged. Not yet ported to the 10.2-10.33 build line.
+- `tools/port/inject.mjs` puts the same modules into a built 10.x page (checked on the 10.33.1 line: tuner, measure and Dream-parse results identical before/after, only generator code changes). The shipped 10.1 behaviour is otherwise unchanged.
 
 ### Repository
 - Security hardening (2026-11-27, in `main`): test dependencies locked (`tests/package-lock.json`, exact pins, `npm ci`);
