@@ -6,6 +6,7 @@ const GEN10 = { style: 'any', size: 'm', seed: 1 + Math.floor(Math.random() * 99
 const GSTY10 = [['family', '🧸', 'Family'], ['looper', '➰', 'Looper'], ['launch', '🚀', 'Launch'], ['hyper', '⛰', 'Hyper'], ['twister', '🌀', 'Twister'], ['woodie', '🪵', 'Woodie'], ['any', '🎲', 'Surprise me']];
 const GSIZE10 = [['s', 'Small', .72], ['m', 'Medium', 1], ['l', 'Big', 1.22]];
 function genEls10(style, R, k) {
+  if (GENX10.grammar[style]) return GENX10.grammar[style](R, k);// 10.2: a plug-in style (04_genx.js)
   const r = (a, b) => a + (b - a) * R(), ri = (a, b) => Math.round(r(a, b)), pick = a => a[Math.floor(R() * a.length)], dir = () => R() < .5 ? 'L' : 'R', H = h => Math.round(h * k * 2) / 2;
   const st = ['station', { len: ri(12, 16), brake: ri(14, 20), sx: ri(-70, -40), sz: ri(-70, 70), dir0: pick([0, 0, 15, 345, 30, 330]), ret: +r(.7, 1).toFixed(2) }], out = [st];
   const turn = (a0 = 90, a1 = 180, r0 = 12, r1 = 20) => ['turn', { dir: dir(), ang: Math.round(r(a0, a1) / 5) * 5, r: ri(r0 * Math.sqrt(k), r1 * Math.sqrt(k)) }];
@@ -33,6 +34,7 @@ async function tuneAsync10(D0, opts, onStep) {
   for (let i = 0; i < iters; i++) {
     // the budget counts thinking time only (not the frames drawn in between), so a slow phone gets the same number of tries
     if (GEN10.run && GEN10.run.stop) break; if (work + performance.now() - sl > (opts.budgetMs || 4000) || performance.now() - t0 > 20000) break; if (bs.pen < .5 && !bs.crit && !bs.warn) break;
+    if (goal.pace && !bs.crit && !bs.warn && bs.m && bs.m.pace >= (goal.paceOK || 90) && bs.pen < 60) break;// 10.2: pacing is already great: stop early so easy coasters stay quick
     const amt = (cs.crit ? .16 : .07) * (1 - .6 * i / iters) + .01, C = tuneMutate10(cur, R, amt, cs.hot, opts.lock), s_ = tuneScore10(C, goal);
     if (s_.pen <= cs.pen) { cur = C; cs = s_; since = 0; if (s_.pen < bs.pen) { best = C; bs = s_ } } else if (++since > 60) { cur = best; cs = bs; since = 0 }
     if (performance.now() - sl > 45) { work += performance.now() - sl; if (onStep) onStep(i / iters); await yield86(); sl = performance.now() }
@@ -42,11 +44,12 @@ async function tuneAsync10(D0, opts, onStep) {
 async function genGo10() {
   if (GEN10.run || !editing) return; const run = GEN10.run = { stop: false, n: 0, of: 3, f: 0 }, t0 = performance.now(), base = GEN10.seed, size = (GSIZE10.find(q => q[0] === GEN10.size) || GSIZE10[1])[2]; GEN10.res = []; b8LibR();
   for (let c = 0; c < 8 && GEN10.res.length < 3 && !run.stop; c++) {
-    const seed = base * 7 + c * 101, R = rng10(seed), style = GEN10.style === 'any' ? GSTY10[Math.floor(R() * 6)][0] : GEN10.style, els = genEls10(style, R, size), D0 = genFit10(mkD('Generated', els));
+    const seed = base * 7 + c * 101, R = rng10(seed), style = GEN10.style === 'any' ? (GENX10.anyStyles && GENX10.anyStyles.length ? GENX10.anyStyles : GSTY10.slice(0, 6).map(q => q[0]))[Math.floor(R() * (GENX10.anyStyles && GENX10.anyStyles.length ? GENX10.anyStyles.length : 6))] : GEN10.style, els = genEls10(style, R, size), D0 = genFit10(mkD('Generated', els));
     if (style === 'woodie') D0.style = { mat: 'wood', train: 'woodie', rail: '#9a8f86', tie: '#8a5a33', body: '#7a1f1f' };
-    run.n = c; const r = await tuneAsync10(D0, { seed, goal: GGOAL10[style] || {}, lock: (e, key, k) => k === 0 && (key === 'len' || key === 'dir0') ? true : false, iters: 360, budgetMs: 4200 }, f => { run.f = f; genUI10() });
+    run.n = c; const r = await tuneAsync10(D0, { seed, goal: Object.assign({}, GGOAL10[style] || {}, GENX10.userGoal || {}), lock: (e, key, k) => k === 0 && (key === 'len' || key === 'dir0') ? true : false, iters: 360, budgetMs: 4200 }, f => { run.f = f; genUI10() });
     if (!r.crit && r.m) { r.D.style = D0.style; GEN10.res.push({ D: r.D, m: r.m, style, warn: r.warn, seed }) } genUI10();
   }
+  for (const f of GENX10.rank) { const o = safe10('generator rank', () => f(GEN10.res)); if (Array.isArray(o)) GEN10.res = o }// 10.2: plug-in re-sort / dedupe
   GEN10.last = { ms: Math.round(performance.now() - t0), stopped: run.stop, found: GEN10.res.length }; GEN10.run = null; GEN10.seed = 1 + Math.floor(Math.random() * 99999); b8LibR();
 }
 function genUI10() { const el = document.querySelector('#b8Lib .gen10p'); if (el && GEN10.run) el.textContent = '⏳ Coaster ' + (GEN10.run.n + 1) + ' · ' + Math.round(GEN10.run.f * 100) + '% · found ' + GEN10.res.length }
@@ -55,7 +58,8 @@ function genHTML10() {
   return `<p class="n8">Pick a style and a size: it writes a brand-new coaster from real track pieces, then fixes it until the ✓ Check is happy. Preview one, then ✓ Place it (Undo works).</p>
 <div class="b8seg gen10s">${GSTY10.map(q => chip('style', q[0], GEN10.style === q[0], q[1] + ' ' + q[2])).join('')}</div><div class="b8seg gen10s">${GSIZE10.map(q => chip('size', q[0], GEN10.size === q[0], q[1])).join('')}</div>
 ${R ? `<p class="n8 gen10p">⏳ Working…</p><button class="b8b" data-gen10="stop">■ Stop</button>` : `<button class="b8b pri" data-gen10="go">🎲 Generate 3 coasters</button>`}
-${GEN10.res.map((e, i) => `<div class="gen10r"><b>${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[1]} ${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[2]} #${i + 1}</b><small>${fL(e.m.len)} · ${fL(e.m.h)} tall · ${fV(e.m.vmax)} · ${e.m.inv} inversion${e.m.inv === 1 ? '' : 's'} · ${e.m.gMax.toFixed(1)} G · ${e.m.air.toFixed(1)} s airtime${e.warn ? ' · ' + e.warn + ' warning' + (e.warn > 1 ? 's' : '') : ''}</small><button class="b8b" data-gen10="pv" data-v="${i}">👁 Preview</button></div>`).join('')}
+${GEN10.res.map((e, i) => `<div class="gen10r"><b>${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[1]} ${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[2]} #${i + 1}</b><small>${fL(e.m.len)} · ${fL(e.m.h)} tall · ${fV(e.m.vmax)} · ${e.m.inv} inversion${e.m.inv === 1 ? '' : 's'} · ${e.m.gMax.toFixed(1)} G · ${e.m.air.toFixed(1)} s airtime${e.m.pace != null ? ' · pacing ' + e.m.pace + '/100' : ''}${e.warn ? ' · ' + e.warn + ' warning' + (e.warn > 1 ? 's' : '') : ''}</small><button class="b8b" data-gen10="pv" data-v="${i}">👁 Preview</button></div>`).join('')}
+${GENX10.html.map(f => safe10('generator html', f) || '').join('')}
 ${!R && GEN10.last && !GEN10.res.length ? `<p class="n8">${GEN10.last.stopped ? 'Stopped.' : 'Nothing passed the check this time. Try again (every try is different).'}</p>` : ''}`;
 }
 function genPreview10(i) { const e = GEN10.res[i]; if (!e || !editing) return; const keep = D.name; if (narrow80()) B8.sheet = ''; b8Begin('🎲 Generated ' + e.style + ' #' + (i + 1), () => { const n = clone(e.D); n.name = keep; if (e.D.style) n.style = clone(e.D.style); else if (D.style) n.style = clone(D.style); D = n }, null, 1, { kind: 'evo', nofocus: 1, note: '' }); fitAll(); b8Render() }

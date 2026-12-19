@@ -32,11 +32,16 @@ function tuneScore10(D_, goal) {
     if (g.thrill != null) pen += under(st.thrill, g.thrill, 1.5);
     // keep the whole ride a little inside the park edge so the scenery has room
     if (!g.noArea) { let out = 0; for (const p of r.g.P) out = Math.max(out, Math.abs(p.x), Math.abs(p.z)); pen += over(out, g.edge != null ? g.edge : 90, 25) }
+    // 10.2: ride pacing (32_pace.js) and plug-in score terms (04_genx.js). Both are off unless asked for, so older goals score exactly as before.
+    if (typeof pace10 === 'function') { const pc = pace10(r, g); m.pace = pc.score; if (g.pace) pen += pc.pen * (g.paceW != null ? g.paceW : .5) }
+    if (typeof GENX10 !== 'undefined') for (const f of GENX10.terms) { try { pen += Math.max(0, +f(r, st, E, g) || 0) } catch (e) { console.warn('10.2 generator term', e) } }
   }
   return { pen, crit, warn, hot, m };
 }
 // one mutation: returns a changed copy. `amt` is the step size as a share of each slider's range.
 function tuneMutate10(D_, R, amt, hot, lock) {
+  // 10.2: a plug-in may change the *structure* (insert / delete / swap pieces) instead of nudging numbers
+  if (typeof GENX10 !== 'undefined' && GENX10.mutP > 0 && GENX10.mutators.length && R() < GENX10.mutP) { const f = GENX10.mutators[Math.floor(R() * GENX10.mutators.length)]; try { const C2 = f(D_, R, { hot, lock, amt }); if (C2 && C2.els && C2.els[0] && C2.els[0].t === 'station') return C2 } catch (e) { console.warn('10.2 generator mutator', e) } }
   const C = clone(D_), els = C.els, n = 1 + Math.floor(R() * 2.6);
   for (let c = 0; c < n; c++) {
     let k;

@@ -13,6 +13,16 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### Generator Arena, foundation (lane A; source line 10.1)
+- **Pacing score** (`src/v10/js/32_pace.js`): rates how a generated coaster is *shaped* (keeps moving, something happens
+  regularly, a finale, variety, not a trivial ride). Simulated game-design estimate, calibrated on the 12 hand-built rides.
+  The 🎲 Generate tab now tunes for it and shows "pacing N/100" on every result.
+  Same-build A/B (14 clicks per arm): pacing 70.6 -> 82.8, pass rate 2.86 -> 2.93 of 3, duplicates 3 % -> 0 %, average time per click unchanged.
+- **Plug-in sockets** (`src/v10/js/04_genx.js`, `GENX10`): lets several people or AIs add generator styles, score terms,
+  structural mutations, result ranking and extra panels from their own files. All empty by default.
+- **Benchmark** (`tools/bench/gen_bench.js`) and test `tests/t33_gen_arena.js`; playbook and copy-ready prompts for other AIs in `docs/ai-team/`.
+- The shipped 10.1 behaviour is otherwise unchanged. Not yet ported to the 10.2-10.33 build line.
+
 ### Repository
 - Security hardening (2026-11-27, in `main`): test dependencies locked (`tests/package-lock.json`, exact pins, `npm ci`);
   required `regression 10.10.1` job; `database` CI job attacking a copy of production (RLS, privileges, owner and VIP

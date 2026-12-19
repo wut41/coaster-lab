@@ -8043,6 +8043,26 @@ function measure10(D_, noArea) {
 }
 DBG10.measure = (els, name, noArea) => measure10(mkD(name || 'Test', els), noArea);
 
+// ---- [04_genx.js]
+// ---- 10.2 GENERATOR EXTENSION POINTS (the "plug sockets" of the 🎲 Generate system)
+// Why this exists: several people / AIs improve the generator at the same time. If they all edited 30_gen.js and 05_tune.js
+// they would overwrite each other. Instead each one writes its own new file (33_..., 34_..., ...) and PLUGS IN here.
+// Every socket is empty (or off) by default, so a build with no plug-ins behaves exactly like 10.1.
+//   grammar    { styleKey: (R, k) => els }      a new coaster style (R = seeded random 0..1, k = size factor, els = list of ['type', {params}]).
+//                                              Also add a chip to GSTY10 (before 'any'), a goal to GGOAL10 and list the key in anyStyles.
+//   terms      [ (r, st, EL, goal) => penalty ]  extra scoring terms for the tuner. r = inspect() result, st = statsOf, EL = elementsOf.
+//                                              Return 0 for "fine", bigger for "worse". Must be fast (it runs hundreds of times).
+//   mutators   [ (D, R, info) => D' | null ]     structural moves for the tuner (insert / delete / swap pieces). Must return a NEW design
+//                                              (clone), keep els[0] the station, and respect info.lock. Used only when mutP > 0.
+//   mutP       chance (0..1) per tuner step that one mutator is tried instead of the normal number nudge. 0 = never.
+//   rank       [ (results) => results ]          last step of Generate: re-sort / filter / dedupe the coasters shown (each has D, m, style, warn, seed).
+//   html       [ () => htmlString ]              extra HTML shown at the bottom of the Generate tab (listen for your own clicks on #b8Lib / b8).
+//   userGoal   extra goal numbers merged over the style's goal for the next Generate (prompt box, coach...). null = none.
+//   anyStyles  null, or an array of style keys "Surprise me" may pick from (default: the six built-in styles).
+const GENX10 = { grammar: {}, terms: [], mutators: [], mutP: 0, rank: [], html: [], userGoal: null, anyStyles: null };
+DBG10.GENX = GENX10;// test hook only: lets the tests (and the other AIs' test files) plug into the sockets
+DBG10.genx = () => ({ grammar: Object.keys(GENX10.grammar), terms: GENX10.terms.length, mutators: GENX10.mutators.length, mutP: GENX10.mutP, rank: GENX10.rank.length, html: GENX10.html.length, userGoal: GENX10.userGoal, anyStyles: GENX10.anyStyles });
+
 // ---- [05_tune.js]
 // ---- 10.0 DESIGN TUNER: turns a rough list of track pieces into a coaster that passes the builder's full check.
 // It is a seeded local search. Each step nudges one to three numbers of the design (always inside the same
@@ -8078,11 +8098,16 @@ function tuneScore10(D_, goal) {
     if (g.thrill != null) pen += under(st.thrill, g.thrill, 1.5);
     // keep the whole ride a little inside the park edge so the scenery has room
     if (!g.noArea) { let out = 0; for (const p of r.g.P) out = Math.max(out, Math.abs(p.x), Math.abs(p.z)); pen += over(out, g.edge != null ? g.edge : 90, 25) }
+    // 10.2: ride pacing (32_pace.js) and plug-in score terms (04_genx.js). Both are off unless asked for, so older goals score exactly as before.
+    if (typeof pace10 === 'function') { const pc = pace10(r, g); m.pace = pc.score; if (g.pace) pen += pc.pen * (g.paceW != null ? g.paceW : .5) }
+    if (typeof GENX10 !== 'undefined') for (const f of GENX10.terms) { try { pen += Math.max(0, +f(r, st, E, g) || 0) } catch (e) { console.warn('10.2 generator term', e) } }
   }
   return { pen, crit, warn, hot, m };
 }
 // one mutation: returns a changed copy. `amt` is the step size as a share of each slider's range.
 function tuneMutate10(D_, R, amt, hot, lock) {
+  // 10.2: a plug-in may change the *structure* (insert / delete / swap pieces) instead of nudging numbers
+  if (typeof GENX10 !== 'undefined' && GENX10.mutP > 0 && GENX10.mutators.length && R() < GENX10.mutP) { const f = GENX10.mutators[Math.floor(R() * GENX10.mutators.length)]; try { const C2 = f(D_, R, { hot, lock, amt }); if (C2 && C2.els && C2.els[0] && C2.els[0].t === 'station') return C2 } catch (e) { console.warn('10.2 generator mutator', e) } }
   const C = clone(D_), els = C.els, n = 1 + Math.floor(R() * 2.6);
   for (let c = 0; c < n; c++) {
     let k;
@@ -10263,6 +10288,7 @@ const GEN10 = { style: 'any', size: 'm', seed: 1 + Math.floor(Math.random() * 99
 const GSTY10 = [['family', '🧸', 'Family'], ['looper', '➰', 'Looper'], ['launch', '🚀', 'Launch'], ['hyper', '⛰', 'Hyper'], ['twister', '🌀', 'Twister'], ['woodie', '🪵', 'Woodie'], ['any', '🎲', 'Surprise me']];
 const GSIZE10 = [['s', 'Small', .72], ['m', 'Medium', 1], ['l', 'Big', 1.22]];
 function genEls10(style, R, k) {
+  if (GENX10.grammar[style]) return GENX10.grammar[style](R, k);// 10.2: a plug-in style (04_genx.js)
   const r = (a, b) => a + (b - a) * R(), ri = (a, b) => Math.round(r(a, b)), pick = a => a[Math.floor(R() * a.length)], dir = () => R() < .5 ? 'L' : 'R', H = h => Math.round(h * k * 2) / 2;
   const st = ['station', { len: ri(12, 16), brake: ri(14, 20), sx: ri(-70, -40), sz: ri(-70, 70), dir0: pick([0, 0, 15, 345, 30, 330]), ret: +r(.7, 1).toFixed(2) }], out = [st];
   const turn = (a0 = 90, a1 = 180, r0 = 12, r1 = 20) => ['turn', { dir: dir(), ang: Math.round(r(a0, a1) / 5) * 5, r: ri(r0 * Math.sqrt(k), r1 * Math.sqrt(k)) }];
@@ -10290,6 +10316,7 @@ async function tuneAsync10(D0, opts, onStep) {
   for (let i = 0; i < iters; i++) {
     // the budget counts thinking time only (not the frames drawn in between), so a slow phone gets the same number of tries
     if (GEN10.run && GEN10.run.stop) break; if (work + performance.now() - sl > (opts.budgetMs || 4000) || performance.now() - t0 > 20000) break; if (bs.pen < .5 && !bs.crit && !bs.warn) break;
+    if (goal.pace && !bs.crit && !bs.warn && bs.m && bs.m.pace >= (goal.paceOK || 90) && bs.pen < 60) break;// 10.2: pacing is already great: stop early so easy coasters stay quick
     const amt = (cs.crit ? .16 : .07) * (1 - .6 * i / iters) + .01, C = tuneMutate10(cur, R, amt, cs.hot, opts.lock), s_ = tuneScore10(C, goal);
     if (s_.pen <= cs.pen) { cur = C; cs = s_; since = 0; if (s_.pen < bs.pen) { best = C; bs = s_ } } else if (++since > 60) { cur = best; cs = bs; since = 0 }
     if (performance.now() - sl > 45) { work += performance.now() - sl; if (onStep) onStep(i / iters); await yield86(); sl = performance.now() }
@@ -10299,11 +10326,12 @@ async function tuneAsync10(D0, opts, onStep) {
 async function genGo10() {
   if (GEN10.run || !editing) return; const run = GEN10.run = { stop: false, n: 0, of: 3, f: 0 }, t0 = performance.now(), base = GEN10.seed, size = (GSIZE10.find(q => q[0] === GEN10.size) || GSIZE10[1])[2]; GEN10.res = []; b8LibR();
   for (let c = 0; c < 8 && GEN10.res.length < 3 && !run.stop; c++) {
-    const seed = base * 7 + c * 101, R = rng10(seed), style = GEN10.style === 'any' ? GSTY10[Math.floor(R() * 6)][0] : GEN10.style, els = genEls10(style, R, size), D0 = genFit10(mkD('Generated', els));
+    const seed = base * 7 + c * 101, R = rng10(seed), style = GEN10.style === 'any' ? (GENX10.anyStyles && GENX10.anyStyles.length ? GENX10.anyStyles : GSTY10.slice(0, 6).map(q => q[0]))[Math.floor(R() * (GENX10.anyStyles && GENX10.anyStyles.length ? GENX10.anyStyles.length : 6))] : GEN10.style, els = genEls10(style, R, size), D0 = genFit10(mkD('Generated', els));
     if (style === 'woodie') D0.style = { mat: 'wood', train: 'woodie', rail: '#9a8f86', tie: '#8a5a33', body: '#7a1f1f' };
-    run.n = c; const r = await tuneAsync10(D0, { seed, goal: GGOAL10[style] || {}, lock: (e, key, k) => k === 0 && (key === 'len' || key === 'dir0') ? true : false, iters: 360, budgetMs: 4200 }, f => { run.f = f; genUI10() });
+    run.n = c; const r = await tuneAsync10(D0, { seed, goal: Object.assign({}, GGOAL10[style] || {}, GENX10.userGoal || {}), lock: (e, key, k) => k === 0 && (key === 'len' || key === 'dir0') ? true : false, iters: 360, budgetMs: 4200 }, f => { run.f = f; genUI10() });
     if (!r.crit && r.m) { r.D.style = D0.style; GEN10.res.push({ D: r.D, m: r.m, style, warn: r.warn, seed }) } genUI10();
   }
+  for (const f of GENX10.rank) { const o = safe10('generator rank', () => f(GEN10.res)); if (Array.isArray(o)) GEN10.res = o }// 10.2: plug-in re-sort / dedupe
   GEN10.last = { ms: Math.round(performance.now() - t0), stopped: run.stop, found: GEN10.res.length }; GEN10.run = null; GEN10.seed = 1 + Math.floor(Math.random() * 99999); b8LibR();
 }
 function genUI10() { const el = document.querySelector('#b8Lib .gen10p'); if (el && GEN10.run) el.textContent = '⏳ Coaster ' + (GEN10.run.n + 1) + ' · ' + Math.round(GEN10.run.f * 100) + '% · found ' + GEN10.res.length }
@@ -10312,7 +10340,8 @@ function genHTML10() {
   return `<p class="n8">Pick a style and a size: it writes a brand-new coaster from real track pieces, then fixes it until the ✓ Check is happy. Preview one, then ✓ Place it (Undo works).</p>
 <div class="b8seg gen10s">${GSTY10.map(q => chip('style', q[0], GEN10.style === q[0], q[1] + ' ' + q[2])).join('')}</div><div class="b8seg gen10s">${GSIZE10.map(q => chip('size', q[0], GEN10.size === q[0], q[1])).join('')}</div>
 ${R ? `<p class="n8 gen10p">⏳ Working…</p><button class="b8b" data-gen10="stop">■ Stop</button>` : `<button class="b8b pri" data-gen10="go">🎲 Generate 3 coasters</button>`}
-${GEN10.res.map((e, i) => `<div class="gen10r"><b>${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[1]} ${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[2]} #${i + 1}</b><small>${fL(e.m.len)} · ${fL(e.m.h)} tall · ${fV(e.m.vmax)} · ${e.m.inv} inversion${e.m.inv === 1 ? '' : 's'} · ${e.m.gMax.toFixed(1)} G · ${e.m.air.toFixed(1)} s airtime${e.warn ? ' · ' + e.warn + ' warning' + (e.warn > 1 ? 's' : '') : ''}</small><button class="b8b" data-gen10="pv" data-v="${i}">👁 Preview</button></div>`).join('')}
+${GEN10.res.map((e, i) => `<div class="gen10r"><b>${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[1]} ${(GSTY10.find(q => q[0] === e.style) || GSTY10[6])[2]} #${i + 1}</b><small>${fL(e.m.len)} · ${fL(e.m.h)} tall · ${fV(e.m.vmax)} · ${e.m.inv} inversion${e.m.inv === 1 ? '' : 's'} · ${e.m.gMax.toFixed(1)} G · ${e.m.air.toFixed(1)} s airtime${e.m.pace != null ? ' · pacing ' + e.m.pace + '/100' : ''}${e.warn ? ' · ' + e.warn + ' warning' + (e.warn > 1 ? 's' : '') : ''}</small><button class="b8b" data-gen10="pv" data-v="${i}">👁 Preview</button></div>`).join('')}
+${GENX10.html.map(f => safe10('generator html', f) || '').join('')}
 ${!R && GEN10.last && !GEN10.res.length ? `<p class="n8">${GEN10.last.stopped ? 'Stopped.' : 'Nothing passed the check this time. Try again (every try is different).'}</p>` : ''}`;
 }
 function genPreview10(i) { const e = GEN10.res[i]; if (!e || !editing) return; const keep = D.name; if (narrow80()) B8.sheet = ''; b8Begin('🎲 Generated ' + e.style + ' #' + (i + 1), () => { const n = clone(e.D); n.name = keep; if (e.D.style) n.style = clone(e.D.style); else if (D.style) n.style = clone(D.style); D = n }, null, 1, { kind: 'evo', nofocus: 1, note: '' }); fitAll(); b8Render() }
@@ -10468,6 +10497,72 @@ $('#own7').addEventListener('click', async e => {
   savePark10(); renderOwn();
 });
 DBG10.owner = { html: () => own10HTML(), open: () => { ownTab = 'own10'; openOwner() }, act: (a, v_) => { const b = document.createElement('button'); b.dataset.a = 'x10:' + a; if (v_ != null) b.dataset.v = v_; $('#own7B').appendChild(b); b.click(); b.remove() } };
+
+// ---- [32_pace.js]
+// ---- 10.2 PACING SCORE: "is this coaster fun to ride?", not just "does it pass the check?"
+// The ✓ Check only says a coaster is safe-to-simulate (no stall, no kinks, G inside limits). That makes a coaster legal,
+// not good. This module reads the numbers the inspector already computed (the simulated lap's speed trace and the list
+// of ride elements) and scores the *shape of the ride*. It is read-only: it never builds a track or changes a design.
+//
+//   pace10(r)  → { score 0-100, pen, parts }   r = the result of inspect(design)
+//   paceOf10(D) → the same, for a design
+//
+// What a good ride looks like (all measured between the top of the lift and the start of the brake run):
+//   · it keeps moving       (little time spent crawling)             → parts.slow
+//   · something happens often (no long empty stretch)                 → parts.gap   (seconds of the longest quiet stretch)
+//   · it ends with a bang   (an element in the last third)            → parts.finale
+//   · it is not one trick   (different kinds of elements, no 3-in-a-row of the same) → parts.variety, parts.repeat
+//   · the last third still has speed (it does not coast home)         → parts.late
+//   · it is a real ride     (at least 5 elements; anti-gaming)         → parts.w
+// These are SIMULATED, game-design estimates. They are tuned against the 12 hand-built 10.0 rides, not against any real ride.
+const PACE10 = { slowFrac: .30, slowMin: 3, slowAllow: .04, gapMin: 8, gapShare: .16, lateV: .38 };
+function paceKind10(name) { return String(name || '').replace(/\s*\(.*\)\s*$/, '').replace(/\s+\d+$/, '').toLowerCase() }
+// weight of an element for pacing (0 = not an "event": station, lift, brake run, tunnel)
+function paceW10(e) {
+  const n = String(e.name || ''), l = n.toLowerCase();
+  if (/station|lift hill|top-hat climb|brake run|tunnel/.test(l) || /\((brake run|before lift)\)/.test(l)) return 0;
+  if (/flat turn/.test(l)) return .5;
+  if (/speed hill/.test(l)) return .7;
+  return 1;
+}
+function pace10(r, goal) {
+  if (!r || !r.c || !r.tr) return { score: 0, pen: 500, parts: { none: 1 } };
+  const c = r.c, tr = r.tr, P = Object.assign({}, PACE10, goal && goal.paceCfg), parts = {};
+  const kc = trIdx(tr.s, c.sCrest), kb = trIdx(tr.s, c.L - c.BR), t0 = tr.t[kc], t1 = tr.t[kb], span = t1 - t0;
+  if (!(span > 8) || !(kb > kc + 3)) return { score: 0, pen: 500, parts: { short: 1 } };
+  let pen = 0;
+  // 1. crawling: time spent far below top speed after the crest
+  const vref = Math.max(P.slowMin, P.slowFrac * tr.vmax); let slow = 0;
+  for (let k = kc + 1; k <= kb; k++) if (tr.v[k] < vref) slow += tr.t[k] - tr.t[k - 1];
+  parts.slow = +(slow / span).toFixed(3); pen += Math.max(0, parts.slow - P.slowAllow) * 500;
+  // 2. the events of the ride, placed on the clock
+  const EL = elementsOf(c, tr).E || [], ev = [];
+  for (const e of EL) { const w = paceW10(e); if (!w) continue; const t = tr.t[trIdx(tr.s, e.s)]; if (t >= t0 - 1 && t <= t1) ev.push({ t: Math.max(t0, t), w, kind: paceKind10(e.name) }) }
+  ev.sort((a, b) => a.t - b.t); parts.events = ev.length; parts.span = +span.toFixed(1); parts.w = +ev.reduce((a, e) => a + e.w, 0).toFixed(1);
+  // 2b. not a trivial ride: fewer than 5 real elements is penalised hard (stops a search from "winning" by shrinking the ride; the smallest hand-built ride has 5)
+  pen += Math.max(0, 5 - parts.w) * 70;
+  // 3. longest quiet stretch
+  const ts = [t0, ...ev.map(e => e.t), t1]; let gap = 0; for (let i = 1; i < ts.length; i++) gap = Math.max(gap, ts[i] - ts[i - 1]);
+  const allow = Math.max(P.gapMin, P.gapShare * span); parts.gap = +gap.toFixed(1); pen += Math.max(0, gap - allow) * 16;
+  // 4. a finale: something in the last third of the ride
+  const fin = ev.filter(e => e.t >= t0 + .67 * span).reduce((a, e) => a + e.w, 0); parts.finale = +fin.toFixed(1); if (fin < .5) pen += 130;
+  // 5. variety and repeats
+  const kinds = new Set(ev.map(e => e.kind)), need = Math.min(4, Math.ceil(ev.length * .6)); parts.variety = kinds.size; pen += Math.max(0, need - kinds.size) * 55;
+  let run = 1, rep = 0; for (let i = 1; i < ev.length; i++) { if (ev[i].kind === ev[i - 1].kind) { run++; if (run >= 3) rep++ } else run = 1 } parts.repeat = rep; pen += rep * 60;
+  // 6. still moving in the last third
+  const kl = trIdx(tr.s, tr.s[kc] + .67 * (tr.s[kb] - tr.s[kc])), vl = tr.v[kl] / Math.max(1, tr.vmax); parts.late = +vl.toFixed(2); pen += Math.max(0, P.lateV - vl) * 300;
+  pen = Math.round(pen);
+  return { score: Math.round(Math.max(0, Math.min(100, 100 - pen / 4))), pen, parts };
+}
+function paceOf10(D_) { return pace10(inspect(D_)) }
+// Generate tunes for pacing too (goal.pace). The switch lets the benchmark compare "off" and "on" inside ONE build, on one machine.
+for (const k in GGOAL10) GGOAL10[k].pace = 1;
+Object.assign(DBG10, {
+  paceTune: on => { for (const k in GGOAL10) GGOAL10[k].pace = on ? 1 : 0; return !!on },
+  paceOf: (els, name) => paceOf10(mkD(name || 'Pace', els)),
+  genPace: () => GEN10.res.map(e => paceOf10(clone(e.D))),
+  handPace: () => DBG10.rides().filter(r => DBG10.design(r.key)).map(r => { const o = paceOf10(mkD(r.name, DBG10.design(r.key))); return { name: r.name, style: r.style, score: o.score, pen: o.pen, parts: o.parts } })
+});
 
 // ---- [35_sound.js]
 // ---- 10.0 SOUND UPGRADE: rider screams on big drops, a My Park soundscape and a sound switch that remembers.
