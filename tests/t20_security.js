@@ -7,7 +7,7 @@
 const { open, tab } = require('./harness'), makeCloud = require('./tools/cloud_mock');
 const ROOT = require('path').join(__dirname, '..') + '/', F = process.env.CL_F || ROOT + 'coaster_lab_v10_1.html', OLD = ROOT + 'coaster_lab_v10_0.html', SH = __dirname + '/shots/';
 require('fs').mkdirSync(SH, { recursive: true });
-const ONLY = process.env.T20 || 'ABCDEFGHI';
+const ONLY = process.env.T20 || 'ABCDEFGHIJ';
 let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log((c ? 'PASS ' : 'FAIL ') + m) };
 const until = async (pg, f, a, ms = 12000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await pg.evaluate(f, a)) return true; await pg.waitForTimeout(150) } return false };
 const idle = pg => until(pg, () => { const s = window.__coasterDebug.v80.v10.acct.state(); return !s.busy && !s.syncing });
@@ -117,11 +117,11 @@ const code = o => 'CL10J' + Buffer.from(JSON.stringify(o)).toString('base64url')
     // and the owner panel is asked for through the game's own buttons: My Park → 🏢 Office → Park → ♛ Owner controls
     const run = async file => { const { browser, page } = await open(file, { w: 390, h: 844, skipStart: false, init: 'window.__coasterTestHarness = false;' });
       const hooks = await page.evaluate(() => { const h = !!window.__coasterDebug; window.__coasterTestHarness = true; return h });
-      await page.click('[data-go="ty10"]'); await page.waitForTimeout(1200); await page.click('#tyMenuB'); await page.waitForTimeout(600); await page.click('#pkTabs [data-pktab="park"]'); await page.waitForTimeout(400); await page.click('#pkB [data-x="owner"]'); await page.waitForTimeout(600);
-      const r = await page.evaluate(() => ({ own: !document.querySelector('#own7').hidden, pw: !document.querySelector('#pw7').hidden })); await browser.close(); return { hooks, ...r } };
+      await page.click('[data-go="ty10"]'); await page.waitForTimeout(1200); await page.click('#tyMenuB'); await page.waitForTimeout(600); await page.click('#pkTabs [data-pktab="park"]'); await page.waitForTimeout(400); const offered = await page.$('#pkB [data-x="owner"]') !== null; if (offered) await page.click('#pkB [data-x="owner"]'); await page.waitForTimeout(600);
+      const r = await page.evaluate(() => ({ own: !document.querySelector('#own7').hidden, pw: !document.querySelector('#pw7').hidden })); await browser.close(); return { hooks, offered, ...r } };
     const o = await run(OLD), n = await run(F);
     ok(!o.hooks && o.own && !o.pw, '(10.0, for comparison) with the test flag typed into the console, “♛ Owner controls” opens the Owner Control Center without the passcode');
-    ok(!n.hooks && !n.own && n.pw, '10.1: the same steps only bring up the passcode prompt (the flag is read once, when the page starts)');
+    ok(!n.hooks && !n.own && (n.pw || !n.offered), n.offered ? '10.1: the same steps only bring up the passcode prompt (the flag is read once, when the page starts)' : '10.16: the same steps do not even show the button: only the admin account is offered it');
   }
   // ---------- H. a pasted design that names a built-in property as a section type
   if (ONLY.includes('H')) {
@@ -185,6 +185,9 @@ const code = o => 'CL10J' + Buffer.from(JSON.stringify(o)).toString('base64url')
       for (const pg of [g.A.page, g.B.page]) { await pg.evaluate(() => window.__coasterDebug.v80.v10.acct.sync()); await idle(pg) }
       const a = await g.st(g.A.page), b = await g.st(g.B.page); await g.A.browser.close();
       ok(fl && !!hA && !!hB && heard && a.in && b.in && b.tk === 'yes' && !a.syncErr && !b.syncErr, '10.1: two tabs renewing at the same moment: the one that is refused uses the other’s new session, nobody is signed out and both keep syncing'); }
+  }
+  // ---------- J. (was the second half of I; its own letter so that the two can run side by side)
+  if (ONLY.includes('J')) {
     // a link from an email signs in to the LINK's account: nothing is synced until the player has confirmed it
     const { cloud, db } = makeCloud(); cloud('auth/signup', { email: 'mallory@example.test', password: PW, data: { username: 'Mallory' } }, { query: {} });
     const sess = cloud('auth/token', { email: 'mallory@example.test', password: PW }, { query: { grant_type: 'password' } }).json;
@@ -199,8 +202,11 @@ const code = o => 'CL10J' + Buffer.from(JSON.stringify(o)).toString('base64url')
     await L.browser.close();
     const s2 = cloud('auth/token', { email: 'mallory@example.test', password: PW }, { query: { grant_type: 'password' } }).json;
     const Y = await open(F, { w: 390, h: 844, cloud, storage: { 'coasterlab.v10.park.career': park }, hash: '#access_token=' + s2.access_token + '&expires_in=3600&refresh_token=' + s2.refresh_token + '&token_type=bearer&type=magiclink' });
-    await until(Y.page, () => window.__coasterDebug.v80.v10.acct.state().in, null, 8000); await Y.page.waitForTimeout(500); await Y.page.click('#acB [data-ac="linkyes"]'); await idle(Y.page); await until(Y.page, () => window.__coasterDebug.v80.v10.acct.state().synced, null, 8000);
-    ok(db.saves.length === 1 && db.saves[0].data.name === 'Victim Park', '“Yes, keep me signed in” carries on as before: the park is saved to the account'); await Y.browser.close();
+    await until(Y.page, () => window.__coasterDebug.v80.v10.acct.state().in, null, 8000); await Y.page.waitForTimeout(500); await Y.page.click('#acB [data-ac="linkyes"]'); // 10.10 and later then ask whether the parks played as a guest go into the account: nothing may be sent before that answer either
+    await until(Y.page, () => [...document.querySelectorAll('button')].some(b => b.offsetParent && b.textContent.trim() === 'Add them to my account'), null, 8000); const early = db.saves.length;
+    await Y.page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.offsetParent && b.textContent.trim() === 'Add them to my account').click()); await idle(Y.page); await until(Y.page, () => window.__coasterDebug.v80.v10.acct.state().synced, null, 8000);
+    ok(early === 0, '10.10: after “Yes” the player is still asked before parks played as a guest go into the account; nothing is sent until then');
+    ok(db.saves.length === 1 && db.saves[0].data.name === 'Victim Park', '“Yes, keep me signed in” and “Add them to my account”: the park is saved to the account'); await Y.browser.close();
     { // the question at the four screen sizes: it fits, a long address shows in full, both answers are on screen and big enough to tap
       const bad = [], mail = 'mallory.longer-address@example.test';
       for (const [w, h] of [[320, 568], [390, 844], [844, 390], [1200, 800]]) {

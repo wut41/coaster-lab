@@ -7,7 +7,7 @@ const open = require('./tools/open_dir'), DS = require('./fixtures/ci3_designs')
 const DIR = process.env.COASTER_DIR && path.resolve(process.env.COASTER_DIR), part = process.argv[2] || '1';
 if (!DIR) { console.log('SKIP t27: set COASTER_DIR to an unpacked 11.1 build'); process.exit(0) }
 let fails=0;const ok=(c,m,x='')=>{if(!c)fails++;console.log((c?'PASS ':'FAIL ')+m+(x!==''?'  ['+x+']':''))};
-(async()=>{const o=await open(DIR);const p=o.page;await p.evaluate(()=>window.__coasterDebug.v80.v86.openBuilder());await p.waitForTimeout(2500);
+(async()=>{const o=await open(DIR,{init:"try{localStorage.setItem('coasterlab.v1120.qs','1')}catch(e){}"});const p=o.page;await p.evaluate(()=>window.__coasterDebug.v80.v86.openBuilder());await p.waitForTimeout(2500);
 const load=n=>p.evaluate(els=>{window.__coasterDebug.bld.set({v:2,name:'T',els:els.map(([t,p],i)=>({id:'x'+i,t,p:p||{}}))});__ci3.clear()},DS[n]);
 const els=()=>p.evaluate(()=>JSON.stringify(__cc25.D().els));const sc=()=>p.evaluate(()=>__cc25.sc().sc);
 const send=async t=>{await p.fill('#cc25t',t);await p.click('[data-cc25="go"]');const t0=Date.now();let q;for(;;){await p.waitForTimeout(400);q=await p.evaluate(()=>({r:__cc25.st().run,m:(document.querySelector('.cpm25')||{}).textContent}));if(!q.r||Date.now()-t0>70000)break}console.log('   · '+t+' '+((Date.now()-t0)/1000).toFixed(0)+'s'+(q.r?' STILL RUNNING '+q.m:''));await p.waitForTimeout(200)};

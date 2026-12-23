@@ -13,6 +13,10 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### 11.1.1: security review
+- Backups leave out this device's private items, names cannot hide invisible or right-to-left characters, stricter headers.
+  Report: [`docs/security/REVIEW-11.1.1.md`](docs/security/REVIEW-11.1.1.md).
+
 ### 11.1.0: Coaster Intelligence 3
 - The 🧠 Coach grades every piece, answers questions, tries "what if" on a copy, edits one exact piece, aims for numbers or
   whole styles, leaves chosen pieces alone, and has a much stronger Improve search (average 6.6 → 8.7 on six test coasters).
