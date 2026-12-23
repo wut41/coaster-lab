@@ -13,6 +13,11 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### 11.1.0: Coaster Intelligence 3
+- The 🧠 Coach grades every piece, answers questions, tries "what if" on a copy, edits one exact piece, aims for numbers or
+  whole styles, leaves chosen pieces alone, and has a much stronger Improve search (average 6.6 → 8.7 on six test coasters).
+  Built on the 11.0.0 deploy with `build-v11.mjs`. Notes: [`docs/changes/CHANGES-11.1.md`](docs/changes/CHANGES-11.1.md).
+
 ### Repository
 - Security hardening (2026-11-27, in `main`): test dependencies locked (`tests/package-lock.json`, exact pins, `npm ci`);
   required `regression 10.10.1` job; `database` CI job attacking a copy of production (RLS, privileges, owner and VIP
