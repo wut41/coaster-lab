@@ -13,6 +13,10 @@ file (`builds/`) and from the 10.9 developer report. They are accurate summaries
 
 ## [Unreleased]
 
+### 11.1.2: admin security question
+- After signing in, the admin account answers a security question with one try. The game server checks it and does the
+  locking; the page only asks. Needs the matching server change, which the owner applies separately.
+
 ### 11.1.1: security review
 - Backups leave out this device's private items, names cannot hide invisible or right-to-left characters, stricter headers.
   Report: [`docs/security/REVIEW-11.1.1.md`](docs/security/REVIEW-11.1.1.md).
